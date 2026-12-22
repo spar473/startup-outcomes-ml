@@ -545,11 +545,12 @@ def within_groups(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: str):
         for m, colour in zip(keep, (viz.HONEST, viz.GREY), strict=True):
             g = d[d["model"] == m].set_index("group").loc[groups]
             viz.whiskers(ax, range(len(groups)), g["estimate"], g["lo"], g["hi"], colour, horizontal=True)
-            for y, r in enumerate(g.itertuples()):
-                ax.text(r.hi + 0.006, y, f"{r.estimate:.2f}", va="center", fontsize=9)
+            for y, r in enumerate(g.itertuples()):  # numbers sit outside the pair, so they never overlap
+                x, side = (r.hi + 0.006, "left") if m == keep[0] else (r.lo - 0.006, "right")
+                ax.text(x, y, f"{r.estimate:.2f}", va="center", ha=side, fontsize=9)
         ax.set_title(head, fontsize=10.5, loc="left")
         ax.set_xlabel("ROC AUC inside the group (0.5 = chance)")
-        ax.set_xlim(0.45, 0.85)
+        ax.set_xlim(0.42, 0.82)
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(range(len(groups)), groups, color=viz.INK)
     both = [d.set_index(["model", "group"]).loc[m] for d in (dev, sealed) for m in keep]

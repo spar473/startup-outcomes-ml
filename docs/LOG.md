@@ -183,5 +183,5 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   chosen model scores ROC AUC 0.670 to 0.713 on 2007 to 2009 and 0.685 to 0.751 on the saved sealed
   predictions. Inside groups with an equally old last round: 0.691 to 0.708 and 0.689 to 0.729.
 - **"The intervals ignore the training sample."** True, so the fixed-question comparison was fitted 30 times
-  again. The honest scores move by less than 0.01 either way, the leaky ones by less than 0.001, and the share of
+  again. The middle 95% of the honest scores is 0.013 to 0.014 wide, that of the leaky ones 0.001, and the share of
   skill lost stays between 49% and 53% (boosting) and between 42% and 46% (logistic regression).

@@ -84,7 +84,7 @@ investors.*
 - **Many records were typed in later.** In 2007 to 2009, companies already on file scored 0.027 lower than
   everyone; in 2010, 0.020 higher. The investor history helps less when only what was on file is counted.
 - **One sealed year is one draw.** The intervals cover which companies were tested, not which year. Fitting the
-  2007 to 2009 models again on resampled training companies moves their scores by less than 0.01 either way.
+  2007 to 2009 models again on resampled training companies spreads their ROC AUC over about 0.014.
 - **The held-back year was not fully untouched.** The 2009 outcomes, used to choose the model, overlap the
   sealed period by 12 months.
 - **If success were as rare as 1.9%,** the rate VCBench uses for its own, stricter definition, the same top tenth
