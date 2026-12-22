@@ -1,4 +1,4 @@
-"""Command line: `startup-outcomes synth | run | decompose | base-rates | report | registry`."""
+"""Command line: `startup-outcomes synth | run | decompose | base-rates | report | html | registry`."""
 
 from __future__ import annotations
 
@@ -99,6 +99,7 @@ def main(argv=None) -> None:
     g = sub.add_parser("registry", help="rebuild data_registry.yaml from the data root")
     g.add_argument("--root", default=None)
     sub.add_parser("report", help="rebuild docs/RESULTS.md from docs/results/*.json")
+    sub.add_parser("html", help="build docs/report.html, one page to share, from RESULT.md and the notebooks")
     a = p.parse_args(argv)
     if a.cmd == "registry":
         doc = build_registry(a.root or data_root())
@@ -106,6 +107,10 @@ def main(argv=None) -> None:
         print(update_datasets_doc(doc))
     elif a.cmd == "report":
         from .report import write  # needs matplotlib, which only the notebooks extra installs
+
+        print(write())
+    elif a.cmd == "html":
+        from .html_report import write  # needs mistune, installed with nbconvert
 
         print(write())
     elif a.cmd == "decompose":

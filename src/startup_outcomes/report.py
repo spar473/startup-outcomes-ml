@@ -200,6 +200,51 @@ def sealed_section(r: dict) -> str:
     ])
 
 
+def _lost_on_sealed(sealed: dict, decomposition: dict) -> str:
+    """How much of the leaky score is gone, with a cautious interval from the ends of the two intervals."""
+    path = pd.DataFrame(decomposition["path"]).query("metric == 'roc_auc' and order == 0")
+    a = path.set_index("learner").loc["boosting"]
+    m = pd.DataFrame(sealed["metrics"]).query("metric == 'roc_auc'").set_index("model")
+    rows = {}
+    for name in ("default_boosting", "logistic"):
+        b = m.loc[name]
+        rows[MODELS[name]] = (f"{b['estimate']:.3f}", *(1 - (x - 0.5) / (y - 0.5) for x, y in (
+            (b["estimate"], a["estimate"]), (b["hi"], a["lo"]), (b["lo"], a["hi"]))))
+    table = pd.DataFrame({k: [v[0], f"{v[1]:.0%} ({v[2]:.0%} to {v[3]:.0%})"] for k, v in rows.items()},
+                         index=["Sealed ROC AUC", "Share of skill above chance that is gone"]).T
+    return (f"Against the best leaky replication (boosting, {a['estimate']:.3f}). The interval takes the "
+            "widest combination of the two:\n\n" + markdown(table, "Sealed model"))
+
+
+def flat_section(r: dict) -> str:
+    def auc(records):
+        d = pd.DataFrame(records)
+        return d[(d["metric"] == "roc_auc") & (d["model"] != "base_rate")]
+
+    honest, leak = auc(r["honest"]), auc(r["with_types_seen"])
+    rows = pd.concat([auc(r["naive"]).assign(row="Leaky recipe: totals, final status, random folds"),
+                      honest.assign(row="Honest, " + honest["unknown"]),
+                      leak.assign(row="Leaky: round types seen by 2014 added, " + leak["unknown"])])
+    counts = pd.DataFrame(r["label_counts"]).set_index("year").loc[r["test_years"]]
+    unknown = counts["unknown"].sum() / counts.to_numpy().sum()
+    return "\n\n".join([
+        "## Outside check: a second Crunchbase export", _source(r),
+        "On the day of the first round, will the company raise again within 24 months? ROC AUC, test years "
+        f"{min(r['test_years'])} to {max(r['test_years'])}. For {unknown:.0%} of these companies the file "
+        "does not say.", markdown(_wide(rows, "row", "model").rename(columns=MODELS), "Version")])
+
+
+def then_section(r: dict) -> str:
+    periods = {"gaps_2008_13": "2008 to 2013, all sectors", "gaps_2021_26": "2021 to 2026, AI in the news"}
+    both = pd.concat([pd.DataFrame(r[k]).assign(period=name) for k, name in periods.items()])
+    return "\n\n".join([
+        "## Then and now (descriptive only)", _source(r),
+        "Share of rounds followed by another within 24 months, Kaplan-Meier. The periods, sectors and ways "
+        "of collecting differ, so the cause of a gap cannot be read from this. The recent file is by "
+        "Fliar BI (CC BY-NC 4.0, DOI 10.17632/p53tv2j78f.1).",
+        markdown(_wide(both.rename(columns={"rate": "estimate"}), "stage", "period"), "Stage of the round")])
+
+
 def base_rate_section(r: dict) -> str:
     d = pd.DataFrame(r["by_stage"]).dropna(subset="rate")
     counts = d["rows"].map(" ({:,} company-years, ".format) + d["companies"].map("{:,} companies)".format)
@@ -230,9 +275,12 @@ def build(results: Path) -> str:
     ]
     for name, section in {"sealed_test": sealed_section, "decomposition": decomposition_section,
                           "ladder": ladder_section, "calibration": calibration_section,
-                          "analysis": robustness_section, "base_rates": base_rate_section}.items():
+                          "analysis": robustness_section, "base_rates": base_rate_section,
+                          "flat_check": flat_section, "then_and_now": then_section}.items():
         if (r := load(name)) is not None:
             parts.append(section(r))
+            if name == "sealed_test" and load("decomposition"):
+                parts.append(_lost_on_sealed(r, load("decomposition")))
     if load("naive") and load("survivorship"):
         parts.append(naive_section(load("naive"), load("survivorship")))
     parts.append("Data credit: Crunchbase 2013 Snapshot © 2013 (CC-BY).")

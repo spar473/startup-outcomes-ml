@@ -141,7 +141,7 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None, n_s
              "once the leaks are fixed")
     if naive["boosting"] - naive["logistic"] > 0.03 and honest["boosting"] - honest["logistic"] < 0.01:
         title += ", and boosting loses its lead"
-    end = f" Sealed test: {n_sealed:,} other company rows." if sealed else ""
+    end = f" Sealed test: the {n_sealed:,} companies at risk in 2010." if sealed else ""
     viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "
                f"Steps 2 to 6 score the same {result['n_test_rows']:,} rows ({result['n_test_companies']:,} "
                f"companies, 2007 to 2009).{end} Lines: 95% intervals from resampling test companies. Even "
@@ -373,37 +373,46 @@ def development_and_sealed(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: 
     handles, labels = axes[0].get_legend_handles_labels()
     value = sealed.set_index(["model", "metric"])["estimate"]
     was = dev.set_index(["model", "metric"])["estimate"]
-    viz.titled(fig, f"On the sealed year the model scores a ROC AUC of {value['logistic', 'roc_auc']:.2f}, "
-               f"against {was['logistic', 'roc_auc']:.2f} in development", dataset_id,
+    now = value["logistic", "roc_auc"]
+    title = (f"The chosen model scores a ROC AUC of {now:.2f} on the sealed year, against "
+             f"{was['logistic', 'roc_auc']:.2f} before")
+    if sealed.set_index(["model", "metric"])["lo"]["boosting", "roc_auc"] > now:
+        title += f". Boosting, not chosen, does better ({value['boosting', 'roc_auc']:.2f})"
+    viz.titled(fig, title, dataset_id,
                f"Sealed test: {n_sealed:,} companies, scored once. Lines: 95% bootstrap intervals over "
                "companies.", legend={"handles": handles, "labels": labels})
     return fig
 
 
-def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, dataset_id: str):
-    """ROC AUC on the flat file: the leaky recipe, then the honest one for each reading of the labels."""
+def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, dataset_id: str):
+    """ROC AUC on the flat file: the leaky recipe, the honest one for each reading of the labels, and the
+    honest one with a single leaky column added."""
     rows = [("Leaky recipe\n(final status, random folds)", naive)]
     rows += [(f"Honest, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
-    fig, ax = viz.subplots(8.5, 4.0)
+    dropped = leak[leak["unknown"] == honest["unknown"].iloc[0]]
+    rows.insert(2, ("The same, plus round types seen\nby 2014 (one leaky column)", dropped))
+    fig, ax = viz.subplots(8.5, 4.6)
     for i, (_, g) in enumerate(rows):
         g = g[g["metric"] == "roc_auc"].set_index("model")
         for j, m in enumerate(("logistic", "boosting")):
             y = len(rows) - 1 - i + (0.12 if j == 0 else -0.12)
-            viz.whiskers(ax, y, g.loc[m, "estimate"], g.loc[m, "lo"], g.loc[m, "hi"],
-                         viz.LEAKY if i == 0 else viz.HONEST, horizontal=True, marker=viz.MODEL_MARKERS[m])
+            colour = viz.LEAKY if i in (0, 2) else viz.HONEST
+            viz.whiskers(ax, y, g.loc[m, "estimate"], g.loc[m, "lo"], g.loc[m, "hi"], colour,
+                         horizontal=True, marker=viz.MODEL_MARKERS[m])
             ax.text(g.loc[m, "hi"] + 0.006, y, f"{g.loc[m, 'estimate']:.2f}", va="center", fontsize=8.5)
     ax.set_yticks(range(len(rows)), [name for name, _ in rows][::-1], color=viz.INK)
     ax.set_xlim(0.5, 1.0)
     ax.set_xlabel("ROC AUC (0.5 = chance)")
     ax.grid(axis="y", visible=False)
+    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Honest about time")]
     marks = [Line2D([], [], color=viz.MUTED, linestyle="", marker=viz.MODEL_MARKERS[m],
                     label=viz.MODEL_NAMES[m]) for m in ("logistic", "boosting")]
-    best = honest[honest["metric"] == "roc_auc"]
-    best = best[best["model"] != "base_rate"].groupby("unknown")["estimate"].max()
-    viz.titled(fig, f"A second export: the honest score is also modest, {best.min():.2f} to {best.max():.2f}",
+    before, after = (g[(g["metric"] == "roc_auc") & (g["model"] == "logistic")]["estimate"].iloc[0]
+                     for g in (honest, dropped))
+    viz.titled(fig, f"A second export: one leaky column lifts an honest {before:.2f} to {after:.2f}",
                dataset_id, f"{int(naive['n'].iloc[0]):,} companies in the leaky row; "
                f"{int(honest['n'].min()):,} to {int(honest['n'].max()):,} in the honest rows. The two use "
-               "different labels. Lines: 95% intervals.", legend={"handles": marks})
+               "different labels. Lines: 95% intervals.", legend={"handles": [*marks, *colours]})
     return fig
 
 
@@ -425,7 +434,8 @@ def then_and_now(gaps: dict[str, pd.DataFrame], dataset_id: str):
     ax.set_xlabel("Share with a next round within 24 months of this one")
     ax.grid(axis="y", visible=False)
     handles, labels = ax.get_legend_handles_labels()
-    viz.titled(fig, "How often a round is followed by another, then and now", dataset_id,
-               "Kaplan-Meier estimates; n = rounds. Lines: 95% intervals over companies. Different sectors "
-               "and collection methods: descriptive only.", legend={"handles": handles, "labels": labels})
+    viz.titled(fig, "Follow-on rounds look rarer in the recent AI sample, but the sources differ", dataset_id,
+               "Kaplan-Meier estimates; n = rounds. Lines: 95% intervals over companies. The new "
+               "file misses rounds that made no news: descriptive only.",
+               legend={"handles": handles, "labels": labels})
     return fig

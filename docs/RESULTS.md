@@ -64,6 +64,13 @@ ROC AUC of each group minus that of everyone:
 
 Precision of the top tenth of scores: 71.4%. Restated for a 1.9% base rate: 9.0%.
 
+Against the best leaky replication (boosting, 0.806). The interval takes the widest combination of the two:
+
+| Sealed model | Sealed ROC AUC | Share of skill above chance that is gone |
+| --- | ---: | ---: |
+| Boosting, untuned base features | 0.752 | 18% (13% to 22%) |
+| Logistic regression | 0.741 | 21% (17% to 26%) |
+
 ## Leakage decomposition
 
 *Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit fd8cac8; 2026-12-23.*
