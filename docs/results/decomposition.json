@@ -1,0 +1,762 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "9c3cf3b",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "source": "notebooks/03_leakage_decomposition.ipynb"
+ },
+ "path": [
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "metric": "average_precision",
+   "estimate": 0.3264675124,
+   "lo": 0.2908138248,
+   "hi": 0.3648496881
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "metric": "roc_auc",
+   "estimate": 0.8065640902,
+   "lo": 0.7885665903,
+   "hi": 0.8218979047
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "metric": "base_rate",
+   "estimate": 0.0972879218,
+   "lo": 0.0901923683,
+   "hi": 0.1047027751
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "metric": "average_precision",
+   "estimate": 0.5256897239,
+   "lo": 0.4999692195,
+   "hi": 0.5524187662
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "metric": "roc_auc",
+   "estimate": 0.7944094946,
+   "lo": 0.7828198229,
+   "hi": 0.8057740688
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "metric": "average_precision",
+   "estimate": 0.4016910095,
+   "lo": 0.3774818895,
+   "hi": 0.4256714499
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "metric": "roc_auc",
+   "estimate": 0.7567193851,
+   "lo": 0.7449870152,
+   "hi": 0.7675751782
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 5,
+   "step": "+ walk-forward in time",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995
+  },
+  {
+   "order": 5,
+   "step": "+ walk-forward in time",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064
+  },
+  {
+   "order": 5,
+   "step": "+ walk-forward in time",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
+ "leaked_share": {
+  "estimate": 0.3711738579698976,
+  "lo": 0.3219282191244679,
+  "hi": 0.4119262054728695
+ },
+ "grid": [
+  {
+   "cell": "snapshot|final_status|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.5256897239,
+   "lo": 0.4999692195,
+   "hi": 0.5524187662,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|final_status|by_company",
+   "metric": "average_precision",
+   "estimate": 0.3103896833,
+   "lo": 0.2920392415,
+   "hi": 0.334420304,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.4580803975,
+   "lo": 0.432836521,
+   "hi": 0.4835177299,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "snapshot|window|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.7729893547,
+   "lo": 0.7616513996,
+   "hi": 0.784686004,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|window|by_company",
+   "metric": "average_precision",
+   "estimate": 0.7628229027,
+   "lo": 0.7514302346,
+   "hi": 0.775045604,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|window|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.6837231901,
+   "lo": 0.6699872285,
+   "hi": 0.6976566941,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.5966961738,
+   "lo": 0.5715279478,
+   "hi": 0.620295208,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company",
+   "metric": "average_precision",
+   "estimate": 0.3501983607,
+   "lo": 0.3272329525,
+   "hi": 0.3790360968,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.5541906842,
+   "lo": 0.5301695292,
+   "hi": 0.5786800954,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.8436485657,
+   "lo": 0.8346897578,
+   "hi": 0.852382763,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company",
+   "metric": "average_precision",
+   "estimate": 0.8440752394,
+   "lo": 0.8351254334,
+   "hi": 0.8528872365,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.3896435466,
+   "lo": 0.3792026739,
+   "hi": 0.4012684444,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.4016910095,
+   "lo": 0.3774818895,
+   "hi": 0.4256714499,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company",
+   "metric": "average_precision",
+   "estimate": 0.3062012896,
+   "lo": 0.2874540707,
+   "hi": 0.3269571582,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.3321958234,
+   "lo": 0.3106907076,
+   "hi": 0.3550205974,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size",
+   "metric": "average_precision",
+   "estimate": 0.5755768757,
+   "lo": 0.561779241,
+   "hi": 0.5914251425,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.7944094946,
+   "lo": 0.7828198229,
+   "hi": 0.8057740688,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|final_status|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.6974579525,
+   "lo": 0.685037893,
+   "hi": 0.7103236516,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.7741046746,
+   "lo": 0.7621122352,
+   "hi": 0.7851090543,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "snapshot|window|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.8744396839,
+   "lo": 0.8683356708,
+   "hi": 0.8797417101,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|window|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.8687667648,
+   "lo": 0.8627028741,
+   "hi": 0.8742074551,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|window|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.8366512567,
+   "lo": 0.8296249722,
+   "hi": 0.8427608618,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.8317699261,
+   "lo": 0.8210742919,
+   "hi": 0.8420290688,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.7202624063,
+   "lo": 0.7075247155,
+   "hi": 0.7331123997,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.8015304647,
+   "lo": 0.7903527856,
+   "hi": 0.8122941553,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.907421033,
+   "lo": 0.9024636385,
+   "hi": 0.9119160051,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.9038483658,
+   "lo": 0.898607848,
+   "hi": 0.908823493,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.5556014117,
+   "lo": 0.5465968545,
+   "hi": 0.5647096457,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.7567193851,
+   "lo": 0.7449870152,
+   "hi": 0.7675751782,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.6901328655,
+   "lo": 0.6771680144,
+   "hi": 0.7033408635,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.6919693672,
+   "lo": 0.6800821656,
+   "hi": 0.703536973,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size",
+   "metric": "roc_auc",
+   "estimate": 0.7327639624,
+   "lo": 0.7246768094,
+   "hi": 0.7404134105,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|final_status|by_company",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "snapshot|window|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "snapshot|window|by_company",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "snapshot|window|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size"
+  }
+ ],
+ "shapley": [
+  {
+   "fix": "features",
+   "auc_drop": 0.092495315,
+   "lo": 0.0858769056,
+   "hi": 0.099285352
+  },
+  {
+   "fix": "label",
+   "auc_drop": -0.0387057792,
+   "lo": -0.0487646656,
+   "hi": -0.028424924
+  },
+  {
+   "fix": "split",
+   "auc_drop": 0.0478444447,
+   "lo": 0.0445031067,
+   "hi": 0.0510208299
+  }
+ ],
+ "test_cutoffs": [
+  "2007-12-31",
+  "2008-12-31",
+  "2009-12-31"
+ ],
+ "n_test_rows": 23572,
+ "n_test_companies": 10525,
+ "n_boot": 1000
+}

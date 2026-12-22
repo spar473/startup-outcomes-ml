@@ -35,3 +35,16 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   0.522. Intervals follow in item 6.
 - **Naive replication** (not a result): ROC AUC 0.807. The README's "often above 0.9" is not what this
   replication gives.
+
+### 4, 5 and 10. Naive replication, leakage decomposition, survivorship demo
+- **Datasets:** `crunchbase2013`; `success923` for the survivorship demo only. **Commit run:** 9c3cf3b.
+  **Notebooks:** 02 and 03, also `startup-outcomes decompose crunchbase2013`.
+- **Naive (leaky, not a result):** ROC AUC 0.807 (0.789 to 0.822) against everyone, 0.816 (0.790 to
+  0.841) against closed companies only.
+- **Decomposition, ROC AUC:** 0.807 naive; 0.794 same leaks on the study rows; 0.757 features as of the
+  cutoff; 0.765 24-month label; 0.750 no shared companies; 0.693 (0.683 to 0.701) walk-forward.
+  37% (32% to 41%) of the naive skill above chance is gone.
+- **Control:** training on other companies from any year, but with as few rows as walk-forward, gives
+  0.733. So of the last drop (0.057), about 0.018 is less data and 0.040 is time.
+- **Survivorship:** precision 79% on `success923`, 14% on all other funded companies.
+- **README claim dropped:** no source was found for "public notebooks often report ROC AUC above 0.9".

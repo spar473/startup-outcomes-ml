@@ -1,0 +1,193 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "9c3cf3b",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "source": "notebooks/02_naive_replication.ipynb"
+ },
+ "table": [
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.2404546401,
+   "lo": 0.210705624,
+   "hi": 0.2737884626,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9031851151
+  },
+  {
+   "model": "random_forest",
+   "metric": "average_precision",
+   "estimate": 0.2456161439,
+   "lo": 0.2172478837,
+   "hi": 0.2783183598,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.8915168716
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.3264675124,
+   "lo": 0.2908138248,
+   "hi": 0.3648496881,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9042888679
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7370576037,
+   "lo": 0.7177568763,
+   "hi": 0.7560521845,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9031851151
+  },
+  {
+   "model": "random_forest",
+   "metric": "roc_auc",
+   "estimate": 0.7547060364,
+   "lo": 0.7348791447,
+   "hi": 0.7733834394,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.8915168716
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8065640902,
+   "lo": 0.7885665903,
+   "hi": 0.8218979047,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9042888679
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.0972879218,
+   "lo": 0.0901923683,
+   "hi": 0.1047027751,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9031851151
+  },
+  {
+   "model": "random_forest",
+   "metric": "base_rate",
+   "estimate": 0.0972879218,
+   "lo": 0.0901923683,
+   "hi": 0.1047027751,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.8915168716
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.0972879218,
+   "lo": 0.0901923683,
+   "hi": 0.1047027751,
+   "variant": "all",
+   "n_test": 6342,
+   "accuracy": 0.9042888679
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.8596215636,
+   "lo": 0.8331239227,
+   "hi": 0.8838990934,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7381642512
+  },
+  {
+   "model": "random_forest",
+   "metric": "average_precision",
+   "estimate": 0.839613631,
+   "lo": 0.8108900163,
+   "hi": 0.8657293029,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7246376812
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.8658548859,
+   "lo": 0.8399902848,
+   "hi": 0.8877841368,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7439613527
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8036610238,
+   "lo": 0.7755286119,
+   "hi": 0.8303396869,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7381642512
+  },
+  {
+   "model": "random_forest",
+   "metric": "roc_auc",
+   "estimate": 0.7910013726,
+   "lo": 0.7636867321,
+   "hi": 0.8174713325,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7246376812
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8161752732,
+   "lo": 0.7899588041,
+   "hi": 0.8408807589,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7439613527
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.5961352657,
+   "lo": 0.5651932367,
+   "hi": 0.6251207729,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7381642512
+  },
+  {
+   "model": "random_forest",
+   "metric": "base_rate",
+   "estimate": 0.5961352657,
+   "lo": 0.5651932367,
+   "hi": 0.6251207729,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7246376812
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.5961352657,
+   "lo": 0.5651932367,
+   "hi": 0.6251207729,
+   "variant": "resolved",
+   "n_test": 1035,
+   "accuracy": 0.7439613527
+  }
+ ]
+}

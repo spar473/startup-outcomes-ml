@@ -1,0 +1,110 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702",
+   "success923": "c3bb25e6a923"
+  },
+  "commit": "9c3cf3b",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "source": "notebooks/02_naive_replication.ipynb"
+ },
+ "table": [
+  {
+   "population": "success923",
+   "n": 922,
+   "metric": "base_rate",
+   "estimate": 0.6464208243,
+   "lo": 0.6138828633,
+   "hi": 0.6757049892
+  },
+  {
+   "population": "success923",
+   "n": 922,
+   "metric": "precision",
+   "estimate": 0.7883435583,
+   "lo": 0.7557535068,
+   "hi": 0.8184615385
+  },
+  {
+   "population": "success923",
+   "n": 922,
+   "metric": "accuracy",
+   "estimate": 0.7613882863,
+   "lo": 0.7342733189,
+   "hi": 0.7885032538
+  },
+  {
+   "population": "success923",
+   "n": 922,
+   "metric": "roc_auc",
+   "estimate": 0.7929113312,
+   "lo": 0.7615035703,
+   "hi": 0.8237297894
+  },
+  {
+   "population": "resolved",
+   "n": 4250,
+   "metric": "base_rate",
+   "estimate": 0.5851764706,
+   "lo": 0.5701117647,
+   "hi": 0.5995352941
+  },
+  {
+   "population": "resolved",
+   "n": 4250,
+   "metric": "precision",
+   "estimate": 0.8334452653,
+   "lo": 0.8145372144,
+   "hi": 0.8518543443
+  },
+  {
+   "population": "resolved",
+   "n": 4250,
+   "metric": "accuracy",
+   "estimate": 0.6484705882,
+   "lo": 0.6343529412,
+   "hi": 0.6621235294
+  },
+  {
+   "population": "resolved",
+   "n": 4250,
+   "metric": "roc_auc",
+   "estimate": 0.7661427626,
+   "lo": 0.7527101969,
+   "hi": 0.780810087
+  },
+  {
+   "population": "all_funded",
+   "n": 30785,
+   "metric": "base_rate",
+   "estimate": 0.0807860971,
+   "lo": 0.0777001787,
+   "hi": 0.0835821017
+  },
+  {
+   "population": "all_funded",
+   "n": 30785,
+   "metric": "precision",
+   "estimate": 0.1381498386,
+   "lo": 0.1308865009,
+   "hi": 0.1452004903
+  },
+  {
+   "population": "all_funded",
+   "n": 30785,
+   "metric": "accuracy",
+   "estimate": 0.7080396297,
+   "lo": 0.7032613286,
+   "hi": 0.7127821991
+  },
+  {
+   "population": "all_funded",
+   "n": 30785,
+   "metric": "roc_auc",
+   "estimate": 0.6691942777,
+   "lo": 0.6591731878,
+   "hi": 0.6791149834
+  }
+ ]
+}

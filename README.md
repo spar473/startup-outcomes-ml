@@ -3,10 +3,9 @@
 How much of "startup success prediction" on public venture data is real once the model can only
 see what was known at the time?
 
-Public notebooks on the Crunchbase 2013 data often report ROC AUC above 0.9. Most of that comes
-from three habits: features measured at the end of the data (so they include rounds raised after
-the outcome), labels read from final status, and random train/test splits. This repository
-reproduces that number and then rebuilds the model so that it is honest about time:
+Typical public notebooks on this data share three habits: features measured at the end of the data (so
+they include rounds raised after the outcome), labels read from final status, and random train/test
+splits. This repository replicates that recipe, removes one habit at a time, and shows what is left:
 
 - **Point-in-time features.** `features_as_of(tables, t)` reads only events dated strictly before
   the cutoff t. A test adds events at and after t, changes final status and inflates snapshot
