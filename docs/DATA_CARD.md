@@ -1,7 +1,7 @@
 # Data card
 
 What the audit found and what was done about it. Main dataset: `crunchbase2013` (registry
-`e29f66a87702`). Every count comes from `src/startup_outcomes/audit.py`, run in
+`e29f66a87702`), read on 23 December 2026. Every count comes from `src/startup_outcomes/audit.py`, run in
 [`notebooks/01_dataset_registry_and_audit.ipynb`](../notebooks/01_dataset_registry_and_audit.ipynb).
 No outcome rates were computed during the audit. A separate read-only audit, using its own code,
 re-derived the counts; its corrections are included.
@@ -54,10 +54,11 @@ re-derived the counts; its corrections are included.
 | No investor recorded | 37% of rounds; 13% of the 2005 population, 25% of the 2010 population | Read as missing, not as zero investors |
 | Founded after its own first round | 1,642 funded companies | Founding date treated as missing |
 | Post-IPO round before the cutoff | 2 to 5 companies per cutoff | Treated as already public, so not at risk |
+| "Series A" also holds rounds coded as seed or angel | 1,419 seed and 413 angel rounds | Kept as the source files them. "Series A" rates are therefore a mix |
 | Debt, grants and secondary sales filed as rounds | Type "other": 3,393 debt, 773 grants, 16 secondary | They count as "raised again" under the fixed target. Equity-only sensitivity in notebook 6 |
-| Closures look incomplete | 272 closures dated before 2010; 145 share one date | Quiet companies stay at risk; the time since the last round carries this |
+| Closures look incomplete | 272 closures dated before 2010; 145 share one date | Quiet companies stay at risk; the model cannot tell a quiet company from a closed one |
 | Record dated before its event | 1,447 rounds | A creation date shows that a record existed, not what it said. "Already recorded" is an optimistic bound |
-| Category and country are as of 2013 | All companies | Assumed stable; the history is not in the data |
+| Category and country are as of 2013 | All companies | The history is not in the data. A blank sector is probably hindsight: companies without one have an event rate below 10%, against about a third for the rest, likely because nobody completed the profile of a company that went quiet. A sensitivity check hides the blanks |
 
 ![Missing fields](figures/01_missing_fields.png)
 

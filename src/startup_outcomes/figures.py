@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pandas as pd
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.ticker import PercentFormatter
 from sklearn.metrics import precision_recall_curve
@@ -109,7 +110,7 @@ def survivorship(df: pd.DataFrame, dataset_id: str):
     return fig
 
 
-def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
+def decomposition(result: dict, dataset_id: str, sealed: dict | None = None, n_sealed: int = 0):
     """The headline: ROC AUC after each fix, for a flexible and a simple learner side by side."""
     path = pd.DataFrame(result["path"]).query("metric == 'roc_auc'")
     heads = {"boosting": "Gradient boosting", "logistic": "Logistic regression"}
@@ -134,16 +135,17 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
     keys = [Patch(color=viz.LEAKY, label="Still leaking"), Patch(color=viz.HONEST, label="Honest about time")]
     auc = path.set_index(["learner", "order"])["estimate"]
     last = path["order"].max()
-    a, b = auc["boosting"][0], auc["logistic"][0]
-    c, d = auc["boosting"][last], auc["logistic"][last]
-    title = (f"Leaks flatter the flexible model ({a:.2f} vs {b:.2f}); an honest test reverses it "
-             f"({c:.2f} vs {d:.2f})" if a > b and c < d else
-             f"Best score falls from {max(a, b):.2f} to {max(c, d):.2f} once the leaks are fixed")
+    naive = {m: auc[m][0] for m in heads}
+    honest = {m: sealed[m][0] if sealed else auc[m][last] for m in heads}
+    title = (f"The best score falls from {max(naive.values()):.2f} to {max(honest.values()):.2f} "
+             "once the leaks are fixed")
+    if naive["boosting"] - naive["logistic"] > 0.03 and honest["boosting"] - honest["logistic"] < 0.01:
+        title += ", and boosting loses its lead"
+    end = f" Sealed test: {n_sealed:,} other company rows." if sealed else ""
     viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "
-               f"Then every step scores the same {result['n_test_rows']:,} rows "
-               f"({result['n_test_companies']:,} companies). "
-               f"Lines: 95% intervals from resampling test companies. Even the honest bars "
-               f"include companies that Crunchbase added after the cutoff.",
+               f"Steps 2 to 6 score the same {result['n_test_rows']:,} rows ({result['n_test_companies']:,} "
+               f"companies, 2007 to 2009).{end} Lines: 95% intervals from resampling test companies. Even "
+               "the honest bars include companies that Crunchbase added after the cutoff.",
                legend={"handles": keys})
     return fig
 
@@ -220,7 +222,8 @@ def precision_recall(preds: pd.DataFrame, dataset_id: str, title: str, rungs=("l
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     axes[0][0].set_ylabel("Precision")
     axes[0][-1].legend(loc="upper right", fontsize=8.5)
-    viz.titled(fig, title, dataset_id, "Development folds, one panel per test cutoff.")
+    viz.titled(fig, title, dataset_id, "Development folds, one panel per test cutoff. An event is a new "
+               "round, an acquisition or a listing within 24 months.")
     return fig
 
 
@@ -258,8 +261,8 @@ def reliability(tables: dict[str, dict[str, pd.DataFrame]], dataset_id: str, tit
                     label=label)
         ax.set_title(f"{year} (n = {int(pair['raw']['n'].sum()):,})", fontsize=10, loc="left")
         ax.set_xlabel("Predicted probability")
-        ax.set_xlim(0, 0.95)
-        ax.set_ylim(0, 0.95)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
         ax.set_aspect("equal")
         ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
@@ -335,7 +338,7 @@ def base_rates(df: pd.DataFrame, dataset_id: str, title: str, detail: str, refer
     fig, ax = viz.subplots(8.5, 0.42 * len(d) + 1.9)
     viz.whiskers(ax, y, d["rate"], d["lo"], d["hi"], viz.HONEST, horizontal=True)
     for i, r in zip(y, d.itertuples(), strict=True):
-        ax.text(1.01, i, f"n = {r.companies:,}", transform=ax.get_yaxis_transform(), va="center",
+        ax.text(1.01, i, f"n = {r.rows:,}", transform=ax.get_yaxis_transform(), va="center",
                 fontsize=8.5, color=viz.MUTED)
         ax.text(r.rate, i + 0.2, f"{r.rate:.0%}", ha="center", fontsize=9, color=viz.INK)
     ax.axvline(reference, color=viz.INK, linewidth=1, linestyle=(0, (4, 3)))
@@ -344,7 +347,7 @@ def base_rates(df: pd.DataFrame, dataset_id: str, title: str, detail: str, refer
     ax.set_ylim(-0.5, len(d))
     ax.set_xlim(0, max(0.6, d["hi"].max() + 0.03))
     ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    ax.set_xlabel("Share of companies that raised a new round within 24 months")
+    ax.set_xlabel("Share with a new round within 24 months of the cutoff")
     ax.grid(axis="y", visible=False)
     viz.titled(fig, title, dataset_id, detail)
     return fig
@@ -374,4 +377,55 @@ def development_and_sealed(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: 
                f"against {was['logistic', 'roc_auc']:.2f} in development", dataset_id,
                f"Sealed test: {n_sealed:,} companies, scored once. Lines: 95% bootstrap intervals over "
                "companies.", legend={"handles": handles, "labels": labels})
+    return fig
+
+
+def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, dataset_id: str):
+    """ROC AUC on the flat file: the leaky recipe, then the honest one for each reading of the labels."""
+    rows = [("Leaky recipe\n(final status, random folds)", naive)]
+    rows += [(f"Honest, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
+    fig, ax = viz.subplots(8.5, 4.0)
+    for i, (_, g) in enumerate(rows):
+        g = g[g["metric"] == "roc_auc"].set_index("model")
+        for j, m in enumerate(("logistic", "boosting")):
+            y = len(rows) - 1 - i + (0.12 if j == 0 else -0.12)
+            viz.whiskers(ax, y, g.loc[m, "estimate"], g.loc[m, "lo"], g.loc[m, "hi"],
+                         viz.LEAKY if i == 0 else viz.HONEST, horizontal=True, marker=viz.MODEL_MARKERS[m])
+            ax.text(g.loc[m, "hi"] + 0.006, y, f"{g.loc[m, 'estimate']:.2f}", va="center", fontsize=8.5)
+    ax.set_yticks(range(len(rows)), [name for name, _ in rows][::-1], color=viz.INK)
+    ax.set_xlim(0.5, 1.0)
+    ax.set_xlabel("ROC AUC (0.5 = chance)")
+    ax.grid(axis="y", visible=False)
+    marks = [Line2D([], [], color=viz.MUTED, linestyle="", marker=viz.MODEL_MARKERS[m],
+                    label=viz.MODEL_NAMES[m]) for m in ("logistic", "boosting")]
+    best = honest[honest["metric"] == "roc_auc"]
+    best = best[best["model"] != "base_rate"].groupby("unknown")["estimate"].max()
+    viz.titled(fig, f"A second export: the honest score is also modest, {best.min():.2f} to {best.max():.2f}",
+               dataset_id, f"{int(naive['n'].iloc[0]):,} companies in the leaky row; "
+               f"{int(honest['n'].min()):,} to {int(honest['n'].max()):,} in the honest rows. The two use "
+               "different labels. Lines: 95% intervals.", legend={"handles": marks})
+    return fig
+
+
+def then_and_now(gaps: dict[str, pd.DataFrame], dataset_id: str):
+    """Share with a next round within 24 months of a round, by stage, for the two periods."""
+    fig, ax = viz.subplots(8.5, 4.2)
+    looks = {"2008-13": (viz.GREY, "s", "2008 to 2013, all sectors"),
+             "2021-26": (viz.HONEST, "o", "2021 to 2026, AI companies in the news")}
+    stages = list(next(iter(gaps.values()))["stage"])
+    for j, (period, g) in enumerate(gaps.items()):
+        colour, marker, label = looks[period]
+        y = [len(stages) - 1 - i + (0.13 if j == 0 else -0.13) for i in range(len(stages))]
+        viz.whiskers(ax, y, g["rate"], g["lo"], g["hi"], colour, horizontal=True, label=label, marker=marker)
+        for yi, r in zip(y, g.itertuples(), strict=True):
+            ax.text(r.hi + 0.008, yi, f"{r.rate:.0%} (n = {r.rounds:,})", va="center", fontsize=8.5)
+    ax.set_yticks(range(len(stages)), stages[::-1], color=viz.INK)
+    ax.set_xlim(0, max(0.7, max(g["hi"].max() for g in gaps.values()) + 0.15))
+    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.set_xlabel("Share with a next round within 24 months of this one")
+    ax.grid(axis="y", visible=False)
+    handles, labels = ax.get_legend_handles_labels()
+    viz.titled(fig, "How often a round is followed by another, then and now", dataset_id,
+               "Kaplan-Meier estimates; n = rounds. Lines: 95% intervals over companies. Different sectors "
+               "and collection methods: descriptive only.", legend={"handles": handles, "labels": labels})
     return fig

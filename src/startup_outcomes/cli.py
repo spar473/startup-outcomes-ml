@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import report, synthetic
+from . import synthetic
 from .base_rates import LABEL, export
 from .bootstrap import N_BOOT
 from .decompose import decompose, path_table
@@ -105,7 +105,9 @@ def main(argv=None) -> None:
         print(write_registry(doc))
         print(update_datasets_doc(doc))
     elif a.cmd == "report":
-        print(report.write())
+        from .report import write  # needs matplotlib, which only the notebooks extra installs
+
+        print(write())
     elif a.cmd == "decompose":
         print(run_decompose(a.data))
     elif a.cmd == "base-rates":

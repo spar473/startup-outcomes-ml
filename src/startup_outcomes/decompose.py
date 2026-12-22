@@ -20,6 +20,7 @@ from .evaluate import panel
 from .features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, features_from_view, view_before
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, usable_cutoffs
+from .ladder import differences_by_fold
 from .models import SEED, boosting, logistic
 from .naive import NAIVE_FEATURES, naive_frame
 from .splits import Fold, seal, walk_forward, yearly_cutoffs
@@ -206,6 +207,17 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
     # Some companies are in both test sets, so treating the two sets of draws as independent is
     # approximate here. The same-rows shares above are properly paired.
     best_naive = max(LEARNERS, key=lambda m: start.loc[-1, m])
+    def gap(frame, a, b):
+        return _summary(frame[a] - frame[b])
+
+    lead = [{"step": "Public-notebook replication", **gap(start, "boosting", "logistic")}]
+    lead += [{"step": name, **gap(auc, *(replace(c, learner=m).key for m in ("boosting", "logistic")))}
+             for name, c in PATH]
+    control = Cell("as_of_cutoff", "window", SAME_SIZE)
+    lead.append({"step": "Control: any year, but as few training rows as walk-forward",
+                 **gap(auc, *(replace(control, learner=m).key for m in ("boosting", "logistic")))})
+    by_year = differences_by_fold(reps, *(replace(PATH[-1][1], learner=m).key
+                                          for m in ("boosting", "logistic")))
     finals = {m: auc[replace(PATH[-1][1], learner=m).key] for m in LEARNERS}
     best_honest = max(LEARNERS, key=lambda m: finals[m].loc[-1])
     a, b = start[best_naive], finals[best_honest]
@@ -213,6 +225,7 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
                  **_summary((a - b) / (a - 0.5))})
     return {"path": path.reset_index(drop=True), "skill_lost": pd.DataFrame(lost), "grid": grid,
             "shapley": pd.DataFrame(shares), "controls": pd.DataFrame(controls),
+            "boosting_lead": pd.DataFrame(lead), "boosting_lead_by_year": by_year,
             "test_cutoffs": [f.test_cutoff for f in folds], "n_test_rows": len(test),
             "n_test_companies": int(test["company_id"].nunique()), "n_replication": len(naive),
             "n_boot": n_boot}

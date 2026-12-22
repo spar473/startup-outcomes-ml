@@ -79,12 +79,12 @@ Average precision by test cutoff:
 
 Paired differences between models:
 
-| Average precision | Difference | Clear of zero |
-| --- | ---: | ---: |
-| Logistic regression minus Base rate | 0.212 (0.199 to 0.225) | yes |
-| Gradient boosting minus Logistic regression | -0.011 (-0.019 to -0.002) | yes |
-| Discrete-time hazard minus Gradient boosting | 0.012 (0.003 to 0.020) | yes |
-| Discrete-time hazard minus Logistic regression | 0.001 (-0.002 to 0.004) | no |
+| Models | Metric | Difference | Clear of zero |
+| --- | ---: | ---: | ---: |
+| Logistic regression minus Base rate | Average precision | 0.2120 (0.1994 to 0.2251) | yes |
+| Gradient boosting minus Logistic regression | Average precision | -0.0106 (-0.0188 to -0.0020) | yes |
+| Discrete-time hazard minus Gradient boosting | Average precision | 0.0117 (0.0033 to 0.0198) | yes |
+| Discrete-time hazard minus Logistic regression | Average precision | 0.0012 (-0.0018 to 0.0039) | no |
 
 Change in average precision when one group of features is added to the base set:
 
@@ -136,7 +136,7 @@ By what was on file at the cutoff:
 
 ROC AUC of each group minus that of everyone:
 
-| Record group | Gap |
+| Record group | Mean |
 | --- | ---: |
 | Added to Crunchbase after the cutoff | -0.010 (-0.017 to -0.002) |
 | Company on file at the cutoff | -0.027 (-0.043 to -0.012) |
@@ -160,11 +160,13 @@ One choice changed at a time:
 
 | Highest stage so far | New round in 24 months | Acquired or listed in 24 months |
 | --- | ---: | ---: |
-| Angel or seed (n = 2,326) | 0.217 (0.202 to 0.233) | 0.044 (0.037 to 0.052) |
-| Series A (n = 3,124) | 0.328 (0.313 to 0.343) | 0.069 (0.061 to 0.077) |
-| Series B (n = 2,025) | 0.346 (0.327 to 0.366) | 0.106 (0.095 to 0.119) |
-| Series C or later (n = 1,483) | 0.342 (0.321 to 0.363) | 0.143 (0.129 to 0.159) |
-| Stage not recorded (n = 2,754) | 0.171 (0.159 to 0.184) | 0.061 (0.054 to 0.069) |
+| Angel or seed (4,284 company-years, 2,326 companies) | 0.217 (0.202 to 0.233) | 0.044 (0.037 to 0.052) |
+| Series A (6,171 company-years, 3,124 companies) | 0.328 (0.313 to 0.343) | 0.069 (0.061 to 0.077) |
+| Series B (4,000 company-years, 2,025 companies) | 0.346 (0.327 to 0.366) | 0.106 (0.095 to 0.119) |
+| Series C or later (3,386 company-years, 1,483 companies) | 0.342 (0.321 to 0.363) | 0.143 (0.129 to 0.159) |
+| Stage not recorded (5,683 company-years, 2,754 companies) | 0.171 (0.159 to 0.184) | 0.061 (0.054 to 0.069) |
+
+Rates are per company-year: a company at risk in all three years counts three times. The intervals allow for that.
 
 ## Naive replication (leaky, not a result)
 

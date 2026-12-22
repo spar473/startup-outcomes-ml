@@ -1,58 +1,85 @@
 # startup-outcomes-ml
 
-How much of "startup success prediction" on public venture data is real once the model can only
-see what was known at the time?
+How much of "startup success prediction" on public venture data is real once the model can only see what
+was known at the time?
 
-Typical public notebooks on this data share three habits: features measured at the end of the data (so
-they include rounds raised after the outcome), labels read from final status, and random train/test
-splits. This repository replicates that recipe, removes one habit at a time, and shows what is left:
+![Leaky and honest scores for two models](docs/figures/07_decomposition_with_sealed.png)
 
-- **Point-in-time features.** `features_as_of(tables, t)` reads only events dated strictly before
-  the cutoff t. A test adds events at and after t, changes final status and inflates snapshot
-  aggregates, and checks that no feature moves.
-- **Fixed-horizon labels.** A company at risk at t is positive if it raises again, is acquired or
-  goes public within 24 months. Cutoffs whose window runs past the data end are refused.
-- **Walk-forward splits.** Training cutoffs are used only once their label window has closed.
-- **A model ladder.** Base rate, logistic regression, gradient boosting; each rung has to beat the
-  one below.
+<!-- headline -->
 
-The plan is fixed in [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) before any real result is
-read. Data sources and licences are in [docs/DATA.md](docs/DATA.md).
+**Start here:** [the one-page result](docs/RESULT.md).
 
-## Quick start
+## What was done
+
+Public notebooks on this kind of data often share three habits: features measured at the end of the data,
+success read from the final status, and a random train/test split. This repository repeats that recipe,
+removes one habit at a time, and shows what is left.
+
+- **Point-in-time features.** Every feature comes from events dated strictly before the prediction date.
+  Tests change every later event and check that nothing moves.
+- **Fixed 24-month outcome.** Did the company raise again, get acquired or go public? Dates whose window runs
+  past the end of the data are refused.
+- **Walk-forward testing.** A model is trained only on years whose outcomes were already known.
+- **A sealed test year.** 2010 was held back and scored once, after every choice was fixed.
+- **Two independent checks.** A red team tried to leak the future into the features, and a reviewer checked the
+  numbers with their own code. Their findings are in the [work log](docs/LOG.md).
+
+## Read more
+
+| Page | What is in it |
+| --- | --- |
+| [RESULT.md](docs/RESULT.md) | One page: what survives, and what this does and does not show |
+| [RESULTS.md](docs/RESULTS.md) | Every table, generated from the saved runs |
+| [EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) | The plan, fixed first, with dated changes |
+| [DATA_CARD.md](docs/DATA_CARD.md) | What is wrong with the data, and what was done about it |
+| [DATASETS.md](docs/DATASETS.md) | Every file, its source, licence and hash |
+| [MODEL_CARD.md](docs/MODEL_CARD.md) and [MODEL_INFO_SHEET.md](docs/MODEL_INFO_SHEET.md) | Intended use, limits, and the argument against leakage |
+| [RELATED_WORK.md](docs/RELATED_WORK.md) | Sources, and what each one contributed |
+| [QUESTIONS.md](docs/QUESTIONS.md) | Open questions |
+
+The notebooks in [`notebooks/`](notebooks) run in order and show aggregates only:
+registry and audit (01), naive replication (02), leakage decomposition (03), model ladder (04), calibration
+(05), error analysis (06), sealed test (07), base rates (08), a second Crunchbase export (09), and recent AI
+rounds (10).
+
+## Run it
+
+Python 3.12 on Linux or Windows.
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,notebooks]"
 python -m pytest
-
-# Synthetic demo (made-up data in the Crunchbase layout; says nothing about real startups)
-startup-outcomes synth ./outputs/synth
-startup-outcomes run ./outputs/synth ./outputs/synth-run
-
-# Real data: download the Crunchbase 2013 Snapshot tables to a folder outside the repo
-startup-outcomes run "$STARTUP_DATA/crunchbase2013" ./outputs/cb2013
 ```
 
-`run` writes `summary.json` (naive replication beside the walk-forward means),
-`walk_forward_metrics.csv` (per fold and model) and `test_predictions.csv`.
+The tests and all notebooks run on made-up data, so no download is needed. For the real data, follow
+[DATA.md](docs/DATA.md), then:
+
+```bash
+startup-outcomes run crunchbase2013 outputs/cb2013        # honest scores on the development years
+startup-outcomes decompose crunchbase2013                 # the leakage decomposition
+startup-outcomes base-rates crunchbase2013                # how often companies raise again, as a CSV
+startup-outcomes report                                   # rebuild docs/RESULTS.md
+```
+
+To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 
 ## Layout
 
 | Path | What it does |
 | --- | --- |
-| `src/startup_outcomes/ingest.py` | Loads and checks the five source tables |
-| `src/startup_outcomes/features.py` | `view_before` gate and point-in-time features |
-| `src/startup_outcomes/labels.py` | 24-month outcome labels; refuses censored cutoffs |
-| `src/startup_outcomes/splits.py` | Walk-forward folds |
-| `src/startup_outcomes/models.py` | Model ladder |
-| `src/startup_outcomes/evaluate.py` | Metrics, reliability table, evaluation loop |
-| `src/startup_outcomes/naive.py` | The leaky replication, kept to be explained |
-| `src/startup_outcomes/synthetic.py` | Synthetic data for tests |
+| `src/startup_outcomes/registry.py`, `ingest.py` | Load data by id, check file hashes, clean |
+| `src/startup_outcomes/features.py`, `features_extra.py` | The `view_before` gate and the features |
+| `src/startup_outcomes/labels.py`, `splits.py` | 24-month labels, walk-forward folds, the sealed year |
+| `src/startup_outcomes/models.py`, `ladder.py`, `final.py` | Models, nested tuning, what was chosen |
+| `src/startup_outcomes/bootstrap.py`, `calibrate.py`, `analysis.py`, `sensitivity.py` | Intervals, calibration, error analysis, robustness |
+| `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
+| `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |
+| `src/startup_outcomes/base_rates.py`, `flat.py`, `then_and_now.py` | Base rates and the two outside checks |
+| `src/startup_outcomes/figures.py`, `viz.py`, `report.py` | Figures and the generated results page |
 
-## Status
+## Limits
 
-Baseline (December 2026): pipeline, tests and CI on synthetic data. Not yet run on the real
-download. Next: data card from the real tables, calibration, a discrete-time hazard model, and a
-one-page result.
+This is US-heavy data that ends in 2013. It says nothing about New Zealand ventures or about any live
+company, and it is not investment advice.
 
-Data credit: Crunchbase 2013 Snapshot © 2013 (CC-BY), when used.
+Data credit: Crunchbase 2013 Snapshot © 2013 (CC-BY).

@@ -89,3 +89,20 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Dataset:** `crunchbase2013`. **Commit run:** 5a97152. **Notebook:** 08. **Command:**
   `startup-outcomes base-rates crunchbase2013`; the CSV is not committed.
 - A new round within 24 months: angel or seed 22%, Series A 33%, Series B 35%, Series C or later 34%.
+
+### 05:30 Second independent review (read at 07fe3f6)
+- **Verdicts:** data card and notebook 01 PASS WITH NOTES; loader and first run PASS WITH NOTES;
+  decomposition FAIL; ladder, calibration, error analysis, candidate features and base rates PASS WITH
+  NOTES; sealed-test readiness FAIL. The reviewer rebuilt the main numbers with their own code and they
+  matched.
+- **Correction to the entry above:** "the honest one ranks logistic regression first" says too much. By
+  year, only 2007 favours logistic regression on both metrics; in 2009 boosting is slightly ahead on ROC
+  AUC. The finding is that boosting's lead goes away, not that the order reverses. Titles, notebooks and
+  the plan now say so, with the differences by year.
+- **Sealed run:** it now saves its predictions first, refuses an unclean or unknown commit, cannot be
+  repeated silently after a crash, and keeps the first result if a bug fix ever forces a re-run. The figure
+  title is built from the sealed scores, whichever way they go.
+- **Disclosed and measured:** part of the investor history was typed in after the cutoff; a blank sector or
+  country is probably hindsight. Both are now checks in notebook 6.
+- **Also fixed:** the calibration title gave one cause where there are two; base rates are per company-year;
+  the README was still stale although an earlier entry said it was fixed.

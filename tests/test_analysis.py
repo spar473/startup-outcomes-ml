@@ -1,3 +1,5 @@
+import hashlib
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -102,17 +104,73 @@ def test_sealed_score_covers_only_the_sealed_cutoff(tables):
     assert {"logistic", "calibrated", "default_boosting", "default_logistic"} <= set(r["metrics"]["model"])
 
 
-def test_sealed_result_is_never_overwritten(tmp_path, monkeypatch):
-    monkeypatch.setattr(sealed, "RESULTS", tmp_path)
-    monkeypatch.setattr("startup_outcomes.provenance.RESULTS", tmp_path)
-    (tmp_path / "sealed_test.json").write_text('{"kept": true}')
-    monkeypatch.setattr(sealed, "score", lambda *a, **k: pytest.fail("the sealed test was re-scored"))
-    monkeypatch.setattr(sealed, "stamp", lambda *_: {"synthetic": False, "commit": "abc"})
-    assert sealed.run_once("crunchbase2013") == {"kept": True}
+@pytest.fixture
+def real_run(tables, tmp_path, monkeypatch):
+    """The real-data path of `run_once`, on synthetic tables and in a scratch folder."""
+    monkeypatch.setattr(sealed, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(sealed, "SCRATCH", tmp_path / "scratch")
+    monkeypatch.setattr("startup_outcomes.provenance.RESULTS", tmp_path / "results")
+    s = {"synthetic": False, "commit": "abc", "datasets": {}}
+    monkeypatch.setattr(sealed, "stamp", lambda *_: s)
+    monkeypatch.setattr("startup_outcomes.provenance.stamp", lambda *_: s)
+    monkeypatch.setattr(sealed, "_uncommitted", lambda: "")
+    monkeypatch.setattr(sealed, "load_dataset", lambda _: tables)
+    return tmp_path
 
 
-def test_sealed_run_needs_committed_code(tmp_path, monkeypatch):
-    monkeypatch.setattr(sealed, "RESULTS", tmp_path)
-    monkeypatch.setattr(sealed, "stamp", lambda *_: {"synthetic": False, "commit": "abc+uncommitted code"})
-    with pytest.raises(SealedError, match="Commit"):
-        sealed.run_once("crunchbase2013")
+def test_sealed_run_scores_once_and_keeps_its_predictions(real_run, monkeypatch):
+    first = sealed.run_once("crunchbase2013", 5)
+    saved = real_run / "scratch" / "sealed" / "sealed_test_predictions.csv"
+    assert hashlib.sha256(saved.read_bytes()).hexdigest() == first["predictions_sha256"]
+    monkeypatch.setattr(sealed, "predict", lambda *a: pytest.fail("the sealed test was scored again"))
+    assert sealed.run_once("crunchbase2013", 5) == first
+
+
+def test_bug_fix_rerun_keeps_the_first_result(real_run):
+    first = sealed.run_once("crunchbase2013", 5)
+    again = sealed.run_once("crunchbase2013", 5, bugfix="a reason")
+    assert again["bugfix_rerun"] == "a reason"
+    assert sealed.run_once("crunchbase2013", 5) == first
+    assert {p.name for p in (real_run / "results").iterdir()} == {"sealed_test.json",
+                                                                  "sealed_test_rerun1.json"}
+
+
+def test_a_run_that_broke_halfway_is_not_silently_repeated(real_run, monkeypatch):
+    monkeypatch.setattr(sealed, "summarise", lambda *a: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        sealed.run_once("crunchbase2013", 5)
+    with pytest.raises(SealedError, match="started"):
+        sealed.run_once("crunchbase2013", 5)
+
+
+@pytest.mark.parametrize("commit, left", [("unknown", ""), ("abc", " M docs/EVALUATION_PLAN.md")])
+def test_sealed_run_needs_a_known_and_clean_commit(real_run, monkeypatch, commit, left):
+    monkeypatch.setattr(sealed, "stamp", lambda *_: {"synthetic": False, "commit": commit})
+    monkeypatch.setattr(sealed, "_uncommitted", lambda: left)
+    with pytest.raises(SealedError, match="Commit everything"):
+        sealed.run_once("crunchbase2013", 5)
+    assert not (real_run / "scratch").exists()
+
+
+def test_small_record_groups_are_listed_not_dropped(dev):
+    _, _, preds = dev
+    few = pd.Series(np.arange(len(preds)) < 5, index=preds.index)
+    t = an.subgroup_scores(preds, FINAL_MODEL, {"few": few}, n_boot=5, show_small=True)
+    assert t["estimate"].isna().all()
+    assert (t["n"] == 5).all()
+
+
+def test_track_record_check_only_removes_history(tables, dev):
+    folds, data, _ = dev
+    t = sensitivity.track_record_check(tables, data, folds, n_boot=5)
+    wide = t[t["companies"] == "everyone"].pivot(index="year", columns="history", values="missing")
+    assert (wide["recorded"] >= wide["dated"]).all()
+
+
+def test_hidden_blanks_leave_no_blank_and_touch_nothing_else(tables):
+    c = tables.companies.assign(category=tables.companies["category"].where(
+        np.arange(len(tables.companies)) % 3 > 0, "unknown"))
+    out = sensitivity.hide_blanks(type(tables)(**{**vars(tables), "companies": c})).companies
+    assert not (out[["category", "country"]] == "unknown").any().any()
+    keep = c["category"] != "unknown"
+    assert (out.loc[keep, "category"] == c.loc[keep, "category"]).all()

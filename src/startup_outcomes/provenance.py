@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import platform
 import subprocess
+from importlib import metadata
 from pathlib import Path
 
 import numpy as np
@@ -28,10 +30,16 @@ def commit() -> str:
     return head + ("+uncommitted code" if git("status", "--porcelain", "--", "src") else "")
 
 
+def versions() -> dict[str, str]:
+    """The libraries that can move a number."""
+    return {"python": platform.python_version()} | {p: metadata.version(p)
+                                                    for p in ("numpy", "pandas", "scikit-learn")}
+
+
 def stamp(*dataset_ids: str) -> dict:
     ids = dataset_ids or (main_dataset_id(),)
     return {"datasets": {i: fingerprint(i) for i in ids}, "commit": commit(),
-            "date": dt.date.today().isoformat(), "synthetic": SYNTHETIC in ids}
+            "date": dt.date.today().isoformat(), "synthetic": SYNTHETIC in ids, "versions": versions()}
 
 
 def n_boot() -> int:

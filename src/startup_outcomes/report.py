@@ -16,6 +16,7 @@ RESULTS_DOC = REPO / "docs" / "RESULTS.md"
 METRICS = {"average_precision": "Average precision", "roc_auc": "ROC AUC", 
            "brier": "Brier score (lower is better)", "precision_at_k": "Precision at k",
            "top_decile_lift": "Top-decile lift", "base_rate": "Base rate"}
+SHORT = {"average_precision": "Average precision", "roc_auc": "ROC AUC", "brier": "Brier score"}
 MODELS = MODEL_NAMES | {"calibrated": "Logistic, calibrated",
                         "default_boosting": "Boosting, untuned base features",
                         "default_logistic": "Logistic, untuned base features"}
@@ -54,9 +55,21 @@ def _scores(records, models) -> str:
 def _steps(records) -> str:
     s = pd.DataFrame(records)
     names = [f"{MODELS[a]} minus {MODELS[b]}" for a, b in zip(s["model"], s["than"], strict=True)]
-    return markdown(pd.DataFrame({"Difference": with_interval(s).to_numpy(),
+    metric = s["metric"].map(SHORT) if "metric" in s else ["Average precision"] * len(s)
+    return markdown(pd.DataFrame({"Metric": list(metric), "Difference": with_interval(s, 4).to_numpy(),
                                   "Clear of zero": s["clear"].map({True: "yes", False: "no"}).to_numpy()},
-                                 index=names), "Average precision")
+                                 index=names), "Models")
+
+
+def _by_year(records) -> str:
+    """Boosting minus logistic in each test year."""
+    return markdown(_wide(records, "fold", "metric").rename(columns=SHORT), "31 December")
+
+
+def _gaps(records) -> str:
+    g = pd.DataFrame(records).rename(columns={"gap": "estimate"})
+    g = g.assign(group=g["group"].map(GROUP_NAMES), year=g["year"] if "year" in g else "Mean")
+    return markdown(_wide(g, "group", "year"), "Record group")
 
 
 def decomposition_section(r: dict) -> str:
@@ -72,6 +85,11 @@ def decomposition_section(r: dict) -> str:
         "The same steps in average precision. The label step changes the base rate, so compare only rows "
         "with the same label.",
         markdown(path_table(r, "average_precision").rename(columns=heads), "Step"),
+        *(["Boosting minus logistic, ROC AUC, at each step:",
+           markdown(pd.DataFrame({"Lead": with_interval(pd.DataFrame(r["boosting_lead"])).to_numpy()},
+                                 index=[x["step"] for x in r["boosting_lead"]]), "Step"),
+           "The same under walk-forward, by test year:", _by_year(r["boosting_lead_by_year"])]
+          if "boosting_lead" in r else []),
         "Controls, as differences in ROC AUC:",
         markdown(_wide(r["controls"], "difference", "learner").rename(columns=heads), "Difference"),
         "Average ROC AUC lost to each fix over every order of applying them (Shapley values; negative means "
@@ -90,6 +108,8 @@ def ladder_section(r: dict) -> str:
         _scores(m[m["fold"] == "mean"], RUNGS), "Average precision by test cutoff:",
         markdown(_wide(folds, "fold", "model")[RUNGS].rename(columns=MODELS), "31 December"),
         "Paired differences between models:", _steps(r["steps"]),
+        *(["Boosting minus logistic, by test year. The ranking is not stable:",
+           _by_year(r["boosting_minus_logistic"])] if "boosting_minus_logistic" in r else []),
         "Change in average precision when one group of features is added to the base set:",
         markdown(_wide(trials, "group", "model", 4).rename(columns=MODELS), "Group"),
     ])
@@ -110,21 +130,29 @@ def calibration_section(r: dict) -> str:
     ])
 
 
+def _track_record(records) -> str:
+    t = pd.DataFrame(records)
+    t["row"] = t["year"].astype(str) + ", " + t["companies"] + t["n"].map(" (n = {:,})".format)
+    t["history"] = t["history"].map({"dated": "Investments dated before the cutoff (as used)",
+                                     "recorded": "Only investments on file at the cutoff"})
+    return ("Gain in average precision from the investor track record, by how much of the history may be "
+            "used at test time:\n\n" + markdown(_wide(t, "row", "history", 4), "Test cutoff"))
+
+
 def robustness_section(r: dict) -> str:
     rec = pd.DataFrame(r["records"])
     rec["group"] = rec["group"].map(GROUP_NAMES) + rec["n"].map(" (n = {:,})".format)
-    gaps = pd.DataFrame(r["record_gaps"]).rename(columns={"gap": "estimate"})
     sens = pd.DataFrame(r["sensitivity"])
     return "\n\n".join([
         "## Robustness (development folds, logistic regression)", _source(r),
         "By what was on file at the cutoff:",
         markdown(_wide(rec, "group", "metric").rename(columns=METRICS), "Record group"),
         "ROC AUC of each group minus that of everyone:",
-        markdown(pd.DataFrame({"Gap": with_interval(gaps).to_numpy()}, index=gaps["group"].map(GROUP_NAMES)),
-                 "Record group"),
+        _gaps(r["record_gaps"]),
         "One choice changed at a time:",
         markdown(_wide(sens, "variant", "metric").rename(columns=METRICS), "Variant"),
         "\\* Uses final status, so it bounds a problem and is not point in time.",
+        *([_track_record(r["track_record_check"])] if "track_record_check" in r else []),
     ])
 
 
@@ -166,6 +194,7 @@ def sealed_section(r: dict) -> str:
             "Mean over test cutoffs", "Sealed test"),
         "Paired differences between models:", _steps(r["steps"]), "By what was on file at the cutoff:",
         markdown(_wide(g, "group", "metric").rename(columns=METRICS), "Record group"),
+        "ROC AUC of each group minus that of everyone:", _gaps(r["record_gaps"]),
         f"Precision of the top tenth of scores: {rare['observed_precision']:.1%}. Restated for a 1.9% base "
         f"rate: {rare['restated_precision']:.1%}.",
     ])
@@ -173,7 +202,8 @@ def sealed_section(r: dict) -> str:
 
 def base_rate_section(r: dict) -> str:
     d = pd.DataFrame(r["by_stage"]).dropna(subset="rate")
-    d["stage"] = d["stage"] + d["companies"].map(" (n = {:,})".format)
+    counts = d["rows"].map(" ({:,} company-years, ".format) + d["companies"].map("{:,} companies)".format)
+    d["stage"] = d["stage"] + counts
     d["text"] = with_interval(d, value="rate")
     text = d.pivot(index="stage", columns="outcome", values="text")
     text = text.loc[list(dict.fromkeys(d["stage"])), ["new_round", "exit"]]
@@ -181,6 +211,8 @@ def base_rate_section(r: dict) -> str:
         "## Base rates by stage: US-heavy Crunchbase data, outside view only", _source(r),
         markdown(text.rename(columns={"new_round": "New round in 24 months",
                                       "exit": "Acquired or listed in 24 months"}), "Highest stage so far"),
+        "Rates are per company-year: a company at risk in all three years counts three times. The intervals "
+        "allow for that.",
     ])
 
 

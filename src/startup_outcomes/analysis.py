@@ -57,37 +57,47 @@ def record_group(tables: Tables, frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def subgroup_scores(preds: pd.DataFrame, score: str, groups: dict[str, pd.Series],
-                    n_boot: int = N_BOOT) -> pd.DataFrame:
-    """Metrics with intervals inside each group. Folds are averaged; small groups are left out."""
-    out = []
+                    n_boot: int = N_BOOT, show_small: bool = False) -> pd.DataFrame:
+    """Metrics with intervals inside each group. Folds are averaged. Groups with too few events are left
+    out, or listed with their counts and no scores if `show_small`."""
+    out, shown = [], ["average_precision", "roc_auc", "base_rate"]
     for name, mask in groups.items():
-        g = preds[mask.to_numpy()]
+        g = everything = preds[mask.to_numpy()]
         counts = g.groupby("cutoff")["y"].agg(["sum", "size"])
         g = g[g["cutoff"].isin(counts.index[(counts["sum"] >= 10) & (counts["size"] > counts["sum"])])]
         if g["y"].sum() < MIN_POSITIVES:
+            if show_small:
+                out.append(pd.DataFrame({"metric": shown, "estimate": np.nan, "lo": np.nan, "hi": np.nan,
+                                         "group": name, "n": len(everything),
+                                         "positives": int(everything["y"].sum())}))
             continue
         ci = intervals(replicate(g, [score], n_boot=n_boot))
-        ci = ci[(ci["fold"] == "mean") & ci["metric"].isin(["average_precision", "roc_auc", "base_rate"])]
+        ci = ci[(ci["fold"] == "mean") & ci["metric"].isin(shown)].drop(columns=["fold", "model"])
         out.append(ci.assign(group=name, n=len(g), positives=int(g["y"].sum())))
-    return pd.concat(out, ignore_index=True).drop(columns=["fold", "model"])
+    return pd.concat(out, ignore_index=True)
 
 
 def gap_to_everyone(preds: pd.DataFrame, score: str, groups: dict[str, pd.Series],
                     metric: str = "roc_auc", n_boot: int = N_BOOT) -> pd.DataFrame:
-    """Score inside each group minus the score on everyone, on the same draws of companies."""
+    """Score inside each group minus the score on everyone, on the same draws of companies: the mean over
+    test years first, then each year."""
     parts = [preds.assign(block="everyone")]
     parts += [preds[m.to_numpy()].assign(block=name) for name, m in groups.items()]
     both = pd.concat(parts, ignore_index=True)
     both["cell"] = both["block"] + "|" + both["cutoff"].dt.year.astype(str)
     reps = replicate(both, [score], fold="cell", n_boot=n_boot)
-    reps = reps[(reps["metric"] == metric) & (reps["fold"] != "mean")]
-    block = reps["fold"].str.split("|").str[0]
-    mean = reps.assign(block=block).groupby(["block", "replicate"])["value"].mean().unstack("block")
+    reps = reps[(reps["metric"] == metric) & (reps["fold"] != "mean")].copy()
+    reps[["block", "year"]] = reps["fold"].str.split("|", expand=True).to_numpy()
+    years = {"Mean": reps, **{y: g for y, g in reps.groupby("year")}}
     out = []
-    for name in groups:
-        d = mean[name] - mean["everyone"]
-        lo, hi = d[d.index >= 0].quantile([0.025, 0.975])
-        out.append({"group": name, "metric": metric, "gap": d.loc[-1], "lo": lo, "hi": hi})
+    for year, r in years.items():
+        value = r.groupby(["block", "replicate"])["value"].mean().unstack("block")
+        for name in groups:
+            if name in value:
+                d = value[name] - value["everyone"]
+                lo, hi = d[d.index >= 0].quantile([0.025, 0.975])
+                out.append({"group": name, "metric": metric, "year": year, "gap": d.loc[-1], "lo": lo,
+                            "hi": hi})
     return pd.DataFrame(out)
 
 

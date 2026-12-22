@@ -158,3 +158,27 @@ sealed test.
 - What would count against the study's story, fixed in advance: a sealed mean ROC AUC above 0.78 (within
   0.03 of the naive 0.81) would mean that leakage is not the main story. A boosting score clearly above
   logistic would mean that the choice made on the development folds did not hold.
+
+### 2026-12-23: after the second independent review, before the sealed test
+
+- **The ranking of the two learners is not stable.** Boosting minus logistic, final features, by test year:
+
+  | 31 December | Average precision | ROC AUC |
+  | --- | ---: | ---: |
+  | 2007 | -0.036 (-0.054 to -0.017) | -0.028 (-0.038 to -0.018) |
+  | 2008 | -0.002 (-0.014 to 0.010) | -0.010 (-0.017 to -0.002) |
+  | 2009 | +0.007 (-0.002 to 0.016) | +0.0065 (0.0019 to 0.0110) |
+
+  Only 2007 is clearly in favour of logistic on both metrics, and there the training set is small and
+  untuned. The sealed year looks more like 2009. *The* model stays logistic regression, because the rule
+  was fixed first and boosting does not clear it. A small boosting lead on the sealed test would agree with
+  2009, and would not by itself overturn the study.
+- **The 0.78 line, made exact.** It applies to the best of the two default models of the decomposition and
+  to *the* model: if any of the three has a sealed ROC AUC above 0.78, leakage is not the main story.
+- **What the sealed run saves.** The predictions go to the git-ignored `outputs/sealed/` before any metric
+  is computed, and their SHA-256 goes into the result. The run needs a clean and known commit, a run that
+  breaks halfway cannot be repeated silently, and a bug-fix re-run never replaces the first result.
+- **Added to the sealed summary**, all from the same predictions: paired differences in ROC AUC, calibrated
+  minus raw, the gap between companies on file and everyone, and precision at fixed recall.
+- **Added to the sensitivity checks** (development only): blank sector and country hidden, and the investor
+  track record limited to rounds on file at the cutoff.

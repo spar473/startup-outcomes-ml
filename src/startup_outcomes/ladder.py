@@ -127,7 +127,17 @@ def compare(preds: pd.DataFrame, rungs=tuple(RUNGS), n_boot: int = N_BOOT) -> di
              for a, b in zip(rungs[:-1], rungs[1:], strict=True)]
     if "hazard" in rungs and "logistic" in rungs:
         steps.append({"model": "hazard", "than": "logistic", **difference(reps, "hazard", "logistic")})
-    return {"metrics": intervals(reps), "steps": pd.DataFrame(steps), "n_boot": n_boot}
+    out = {"metrics": intervals(reps), "steps": pd.DataFrame(steps), "n_boot": n_boot}
+    if {"boosting", "logistic"} <= set(rungs):
+        out["boosting_minus_logistic"] = differences_by_fold(reps, "boosting", "logistic")
+    return out
+
+
+def differences_by_fold(reps: pd.DataFrame, a: str, b: str) -> pd.DataFrame:
+    """Paired difference in each test year and on average, for both ranking metrics."""
+    return pd.DataFrame([{"fold": "Mean" if f == "mean" else str(pd.Timestamp(f).year), "metric": metric,
+                          **difference(reps, a, b, metric, f)}
+                         for metric in ("average_precision", "roc_auc") for f in reps["fold"].unique()])
 
 
 def choose(preds: pd.DataFrame, rungs=("logistic", "boosting", "hazard"), n_boot: int = N_BOOT) -> str:
