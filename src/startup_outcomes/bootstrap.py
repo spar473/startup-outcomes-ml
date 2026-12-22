@@ -133,10 +133,13 @@ def precision_at_prevalence(y, p, prevalence: float = 0.019, share: float = 0.10
     Assumes the true and false positive rates at that cut-off carry over, which is a strong
     assumption: it moves the base rate, not the definition of success.
     """
-    y, p = np.asarray(y), np.asarray(p)
-    top = np.argsort(-p, kind="stable")[: max(1, int(len(y) * share))]
-    tpr = y[top].sum() / y.sum()
-    fpr = (1 - y[top]).sum() / (1 - y).sum()
+    y, p = np.asarray(y, dtype=float), np.asarray(p, dtype=float)
+    order = np.argsort(-p, kind="stable")
+    ends = np.flatnonzero(np.r_[p[order][1:] != p[order][:-1], True])
+    k = max(1, int(len(y) * share))
+    # Ties at the cut-off count as if broken at random, never by row order.
+    hits = float(np.interp(k, np.r_[0, ends + 1], np.r_[0, np.cumsum(y[order])[ends]]))
+    tpr, fpr = hits / y.sum(), (k - hits) / (1 - y).sum()
     flagged = tpr * prevalence + fpr * (1 - prevalence)
-    return {"tpr": float(tpr), "fpr": float(fpr), "observed_precision": float(y[top].mean()),
+    return {"tpr": float(tpr), "fpr": float(fpr), "observed_precision": hits / k,
             "restated_precision": float(tpr * prevalence / flagged) if flagged else float("nan")}

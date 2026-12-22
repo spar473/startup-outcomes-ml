@@ -1,0 +1,71 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from startup_outcomes import decompose as dc
+from startup_outcomes.naive import naive_table
+
+
+@pytest.fixture(scope="module")
+def result(tables):
+    return dc.decompose(tables, n_boot=30)
+
+
+def test_every_step_after_the_replication_uses_the_same_rows(tables):
+    folds = dc.development_folds(tables)
+    data = dc.leaky_panel(tables, folds)
+    test = data["cutoff"].isin([f.test_cutoff for f in folds])
+    for _, cell in dc.PATH:
+        assert dc.cell_predictions(data, folds, cell)[test].notna().all()
+
+
+def test_sealed_cutoff_never_enters_the_panel(tables):
+    folds = dc.development_folds(tables)
+    data = dc.leaky_panel(tables, folds)
+    assert data["cutoff"].max() == max(f.test_cutoff for f in folds)
+    assert data["cutoff"].max() < pd.Timestamp("2010-12-31")
+
+
+def test_company_split_keeps_companies_apart():
+    """A label that is constant per company and pure noise: only a split that puts the same company
+    on both sides can 'predict' it."""
+    rng = np.random.default_rng(0)
+    n = 400
+    data = pd.DataFrame({"company_id": np.repeat(np.arange(n), 3),
+                         "cutoff": np.tile(pd.to_datetime(["2005-12-31", "2007-12-31", "2009-12-31"]), n)})
+    for c in dc.NUMERIC_FEATURES:
+        data[c] = np.repeat(rng.normal(size=n), 3)
+    for c in dc.CATEGORICAL_FEATURES:
+        data[c] = "x"
+    data["y"] = np.repeat(rng.integers(0, 2, n), 3)
+
+    def auc(split):
+        p = dc.cell_predictions(data, [], dc.Cell("as_of_cutoff", "window", split))
+        return dc.replicate(data.assign(p=p), ["p"], n_boot=0).query("metric == 'roc_auc' and fold == 'mean'")
+
+    assert auc("random_rows")["value"].iloc[0] > 0.8
+    # One-sided: pooled out-of-fold scores on pure noise sit a little below 0.5, because a fold with
+    # more positives is scored by a model trained on fewer.
+    assert auc("by_company")["value"].iloc[0] < 0.55
+
+
+def test_shapley_shares_add_up_to_the_total_drop():
+    v = {frozenset(): 0.9, frozenset("a"): 0.7, frozenset("b"): 0.8, frozenset("ab"): 0.6}
+    s = dc.shapley(v, ("a", "b"))
+    assert s["a"] + s["b"] == pytest.approx(0.3)
+    assert s["a"] == pytest.approx(0.2)
+
+
+def test_decomposition_output(result):
+    path = result["path"]
+    assert path["order"].nunique() == 6
+    auc = path[path["metric"] == "roc_auc"].set_index("order")
+    assert (auc["lo"] <= auc["estimate"]).all() and (auc["estimate"] <= auc["hi"]).all()
+    total = auc.loc[1, "estimate"] - auc.loc[5, "estimate"]
+    assert result["shapley"]["auc_drop"].sum() == pytest.approx(total)
+
+
+def test_naive_table_covers_both_definitions_of_failure(tables):
+    t = naive_table(tables, n_boot=10)
+    assert set(t["variant"]) == {"all", "resolved"}
+    assert set(t["model"]) == {"logistic", "random_forest", "boosting"}

@@ -5,7 +5,7 @@ import pytest
 
 from startup_outcomes import synthetic
 from startup_outcomes.features import features_as_of
-from startup_outcomes.ingest import load
+from startup_outcomes.ingest import SchemaError, load
 
 T = pd.Timestamp("2009-12-31")
 
@@ -43,6 +43,16 @@ def test_exact_duplicate_round_counts_once_and_keeps_its_investors(dirty):
 def test_rounds_of_companies_missing_from_objects_are_dropped(dirty):
     tables, _ = dirty
     assert "c:999999" not in set(tables.rounds["company_id"])
+
+
+def test_text_that_is_not_a_date_is_an_error(tmp_path):
+    files = synthetic.generate(n_companies=80, seed=5)
+    files["acquisitions.csv"] = pd.DataFrame([{"acquisition_id": 1, "acquired_object_id": "c:1",
+                                               "acquired_at": "sometime in 2009", "price_amount": 1}])
+    for name, df in files.items():
+        df.to_csv(tmp_path / name, index=False)
+    with pytest.raises(SchemaError, match="acquired_at"):
+        load(tmp_path)
 
 
 def test_recording_dates_are_kept_for_audit_but_never_reach_features(tables):

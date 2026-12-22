@@ -95,3 +95,39 @@ because it did well. The target, population and headline metric stay as they are
   before the cutoff and on those added later. No model is refitted or chosen on this basis.
 - If the score on already-recorded companies is lower, the write-up says that the headline honest
   score is itself flattered, and by how much.
+
+**Extended the same day, after the first development run but before any backfill score was read.** An
+independent audit found that a recorded company can still have rounds that were typed in later. At the
+2009 cutoff, 6,566 of 9,885 companies were on file, but only 5,074 were on file with every round. So
+three groups are scored: *added later*, *company on file*, and *company and all its rounds on file*.
+
+### 2026-12-23: how the leakage decomposition is built (an addition, not a change)
+
+Written before any model had been fitted to real data.
+
+- **Same rows, same learner.** Every step after the first is scored on the same rows: the companies at
+  risk at the development test cutoffs (2007, 2008, 2009). All steps use the same gradient boosting
+  settings. The metric is the mean over the three cutoffs, with intervals from resampling companies.
+- **The path:** (0) public-notebook replication, one row per company, on its own random test set;
+  (1) the same leaky features and final-status label on the study rows, random split; (2) features as
+  of the cutoff; (3) the 24-month label; (4) no company on both sides of the split; (5) walk-forward.
+  The sealed score is added at the end, after everything else is fixed.
+- **Metric for the figure: ROC AUC.** Step 3 changes the label and so the base rate, and average
+  precision moves with the base rate even when ranking skill does not. Average precision, the
+  headline metric for the honest models, is in the table beside its base rate.
+- **Order matters**, so the share of the drop given to each fix is also averaged over every order of
+  applying them (Shapley values over features, label and split).
+
+### 2026-12-23: corrections after the first development run
+
+The first development run (commit 3b72ffd plus uncommitted code) was read before these were made. They
+come from the red team and the data audit, not from the scores, and all of them were made before the
+sealed test.
+
+- The sealed cutoff is now a fixed date in the code. Before this, a 12-month horizon would have made
+  2011 the held-back year and scored 2010. That never happened on real data.
+- Three feature definitions did not follow "missing is not zero": unrecorded investors were 0, an
+  undisclosed last round was replaced by an older amount, and impossible founding dates were used.
+- A company with a post-IPO round before t is public before t, so it is not at risk.
+- Early stopping in gradient boosting is off. The library switched it on only for larger folds and
+  then validated on random rows.

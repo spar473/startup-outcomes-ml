@@ -9,9 +9,14 @@ Never use it as a model.
 from __future__ import annotations
 
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
+from .bootstrap import N_BOOT, intervals, replicate
 from .evaluate import metrics
 from .ingest import Tables
 from .models import SEED
@@ -36,4 +41,47 @@ def run_naive(tables: Tables, test_size: float = 0.2) -> dict[str, float]:
     return metrics(yte, model.predict_proba(Xte)[:, 1]) | {"split": "random", "label": "final status"}
 
 
-__all__ = ["run_naive", "naive_frame", "NAIVE_FEATURES"]
+# --- the range of choices found in public notebooks -------------------------------------------------
+
+VARIANTS = {
+    "all": "Acquired or IPO against every other funded company",
+    "resolved": "Acquired or IPO against closed only (operating companies dropped)",
+}
+
+
+def naive_models() -> dict:
+    fill = SimpleImputer(strategy="median")
+    return {
+        "logistic": make_pipeline(fill, StandardScaler(), LogisticRegression(max_iter=2000)),
+        "random_forest": make_pipeline(fill, RandomForestClassifier(300, n_jobs=-1, random_state=SEED)),
+        "boosting": HistGradientBoostingClassifier(random_state=SEED),
+    }
+
+
+def naive_predictions(tables: Tables, variant: str = "all", test_size: float = 0.2) -> pd.DataFrame:
+    """Leaky test-set predictions of each naive model for one choice of who counts as a failure."""
+    df = naive_frame(tables)
+    if variant == "resolved":
+        df = df[df["status"].isin(["acquired", "ipo", "closed"])]
+    X, y = df[NAIVE_FEATURES].astype(float), df["y"]
+    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=test_size, stratify=y, random_state=SEED)
+    out = pd.DataFrame({"company_id": df.loc[Xte.index, "company_id"], "y": yte, "cutoff": "random split"})
+    for name, model in naive_models().items():
+        out[name] = model.fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+    return out
+
+
+def naive_table(tables: Tables, n_boot: int = N_BOOT) -> pd.DataFrame:
+    """Every variant and model with intervals. These are the numbers to explain, not results."""
+    parts = []
+    for variant in VARIANTS:
+        preds = naive_predictions(tables, variant)
+        models = list(naive_models())
+        ci = intervals(replicate(preds, models, n_boot=n_boot))
+        ci = ci[(ci["fold"] == "mean") & ci["metric"].isin(["roc_auc", "average_precision", "base_rate"])]
+        accuracy = {m: float(((preds[m] >= 0.5) == preds["y"]).mean()) for m in models}
+        parts.append(ci.assign(variant=variant, n_test=len(preds), accuracy=ci["model"].map(accuracy)))
+    return pd.concat(parts, ignore_index=True).drop(columns="fold")
+
+
+__all__ = ["run_naive", "naive_frame", "naive_predictions", "naive_table", "NAIVE_FEATURES", "VARIANTS"]

@@ -22,3 +22,16 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   before any model was fitted.
 - **Changed:** `audit.py`, `bootstrap.py` (company-level intervals, checked against scikit-learn),
   `viz.py`, `figures.py`, `provenance.py`, `notebooks/01`, `docs/DATA_CARD.md`.
+
+### 3. First development run, then two independent attacks on it
+- **Dataset:** `crunchbase2013`. **Command:** `startup-outcomes run crunchbase2013 outputs/cb2013`.
+- **Data auditor:** 5 wording or count errors in the data card (fixed) and 12 missed traps, of which
+  four changed the code and the rest are disclosed or became sensitivity checks.
+- **Leakage red team:** 6 attacks got through, 2 were blocked. All six are fixed and stay as tests in
+  `tests/test_redteam_leaks.py`. The worst: `--horizon 12` would have scored the sealed year. No real
+  run ever used it.
+- **Honest development scores after the fixes** (mean of test cutoffs 2007 to 2009, base rate 0.340):
+  logistic AP 0.537, ROC AUC 0.707; boosting AP 0.517, ROC AUC 0.693. Before the fixes: 0.537 and
+  0.522. Intervals follow in item 6.
+- **Naive replication** (not a result): ROC AUC 0.807. The README's "often above 0.9" is not what this
+  replication gives.

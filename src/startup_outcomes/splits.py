@@ -13,6 +13,9 @@ import pandas as pd
 
 from .labels import HORIZON_MONTHS, window_end
 
+# Fixed in docs/EVALUATION_PLAN.md on 2026-12-23, before any result was read.
+SEALED_CUTOFF = pd.Timestamp("2010-12-31")
+
 
 @dataclass(frozen=True)
 class Fold:
@@ -38,8 +41,20 @@ def yearly_cutoffs(first_year: int, last_year: int) -> list[pd.Timestamp]:
 def seal(folds: list[Fold]) -> tuple[list[Fold], Fold | None]:
     """Split folds into (development folds, sealed test fold).
 
-    The sealed fold is the most recent one. Development code must only ever see the first item;
-    `sealed.py` is the only caller that may score the second.
+    The sealed cutoff is a date fixed in the evaluation plan, not "the last fold": a shorter horizon
+    makes later cutoffs usable, and they must not push the sealed year into development. Everything
+    from the sealed cutoff on is held back.
     """
     folds = sorted(folds, key=lambda f: f.test_cutoff)
-    return folds[:-1], (folds[-1] if folds else None)
+    dev = [f for f in folds if f.test_cutoff < SEALED_CUTOFF]
+    return dev, next((f for f in folds if f.test_cutoff == SEALED_CUTOFF), None)
+
+
+class SealedError(RuntimeError):
+    """Something tried to read the sealed test period during development."""
+
+
+def refuse_sealed(cutoffs) -> None:
+    late = [str(pd.Timestamp(c).date()) for c in cutoffs if pd.Timestamp(c) >= SEALED_CUTOFF]
+    if late:
+        raise SealedError(f"Cutoffs {late} are sealed until the final test (docs/EVALUATION_PLAN.md).")

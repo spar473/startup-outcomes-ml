@@ -3,7 +3,8 @@
 What the audit found and what was done about it. Main dataset: `crunchbase2013` (registry
 `e29f66a87702`). Every count comes from `src/startup_outcomes/audit.py`, run in
 [`notebooks/01_dataset_registry_and_audit.ipynb`](../notebooks/01_dataset_registry_and_audit.ipynb).
-No outcome rates were computed during the audit.
+No outcome rates were computed during the audit. A separate read-only audit, using its own code,
+re-derived the counts; its corrections are included.
 
 ## In short
 
@@ -43,20 +44,27 @@ No outcome rates were computed during the audit.
 
 | Problem | Size | Handling |
 | --- | --- | --- |
-| Undisclosed amounts written as 0 | 6,000 of 52,928 rounds | Read as missing |
+| Amounts written as 0 | 6,000 of 52,928 rounds: 5,638 undisclosed, 362 given only in another currency | Read as missing |
 | Rounds of companies that are not in `objects.csv` | 302 rounds | Dropped: nothing is known about their exits |
-| Exact duplicate rounds | 108 | Counted once, investors merged |
+| Exact duplicate rounds | 108 (38 of them with no amount on either copy) | Counted once, investors merged |
 | Rounds with no date | 248 | Dropped |
 | IPOs with no date | 600 of 1,259 rows; 188 funded companies | Dropped as events, so those companies stay in the population. Sensitivity check in notebook 6 |
-| Rounds dated 1 January | 5% to 26% a year | Probably year-only dates. A 31 December cutoff keeps them on the right side of the line |
+| Rounds dated 1 January | 2% to 26% a year since 2000 | Probably year-only dates. A 31 December cutoff keeps them on the right side of the line |
 | Records entered after the event | See above | Cannot be removed by event dates. Predictions are re-scored on records that already existed |
+| No investor recorded | 37% of rounds; 13% of the 2005 population, 25% of the 2010 population | Read as missing, not as zero investors |
+| Founded after its own first round | 1,642 funded companies | Founding date treated as missing |
+| Post-IPO round before the cutoff | About 25 companies at 2009 | Treated as already public, so not at risk |
+| Debt, grants and secondary sales filed as rounds | Type "other": 3,393 debt, 773 grants, 16 secondary | They count as "raised again" under the fixed target. Equity-only sensitivity in notebook 6 |
+| Closures look incomplete | 272 closures dated before 2010; 145 share one date | Quiet companies stay at risk; the time since the last round carries this |
+| Record dated before its event | 1,447 rounds | A creation date shows that a record existed, not what it said. "Already recorded" is an optimistic bound |
 | Category and country are as of 2013 | All companies | Assumed stable; the history is not in the data |
 
 ![Missing fields](figures/01_missing_fields.png)
 
 ## `crunchbase_flat`
 
-- 54,294 rows, of which **4,856 are blank**. That leaves 49,438 companies.
+- 54,294 rows, of which **4,856 are blank**. That leaves 49,438 rows for
+  49,436 distinct companies.
 - Status: 41,829 operating, 3,692 acquired, 2,603 closed, 1,314 missing (6,170 when the blank rows are
   counted). There is no IPO status, and exits carry no date.
 - `founded_at` is missing for 22% of companies (29% of rows when blanks are counted).
@@ -66,6 +74,7 @@ No outcome rates were computed during the audit.
 
 ## Other files
 
-- `success923`: 923 companies that were acquired or closed. Companies still operating were left out,
-  which is the survivorship problem that notebook 2 shows.
+- `success923`: 923 rows (922 distinct ids) of companies that were acquired or closed. Companies still
+  operating were left out, which is the survivorship problem that notebook 2 shows. Every row matches a
+  company in `crunchbase2013` with the same final status, so it is **not independent evidence**.
 - `ai_rounds_2021_2026`: a 5,000-round sample drawn from news, January 2021 to June 2026. CC BY-NC 4.0.

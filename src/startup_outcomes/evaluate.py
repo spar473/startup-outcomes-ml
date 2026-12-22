@@ -10,7 +10,7 @@ from .features import features_as_of
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, labels_at
 from .models import LADDER
-from .splits import Fold
+from .splits import Fold, refuse_sealed
 
 
 def metrics(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
@@ -27,8 +27,12 @@ def reliability(y, p, bins: int = 10) -> pd.DataFrame:
     return df.groupby("bin").agg(mean_predicted=("p", "mean"), observed=("y", "mean"), n=("y", "size"))
 
 
-def panel(tables: Tables, cutoffs, horizon_months: int = HORIZON_MONTHS) -> pd.DataFrame:
-    """Stack (company, cutoff) rows with features and labels."""
+def panel(tables: Tables, cutoffs, horizon_months: int = HORIZON_MONTHS, *,
+          unseal: bool = False) -> pd.DataFrame:
+    """Stack (company, cutoff) rows with features and labels. Refuses the sealed cutoff and anything
+    later; only the final test passes `unseal=True`."""
+    if not unseal:
+        refuse_sealed(cutoffs)
     parts = []
     for t in cutoffs:
         X = features_as_of(tables, t)
