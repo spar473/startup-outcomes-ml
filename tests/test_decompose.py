@@ -49,6 +49,25 @@ def test_company_split_keeps_companies_apart():
     assert auc("by_company")["value"].iloc[0] < 0.55
 
 
+def test_size_control_trains_on_as_many_rows_as_walk_forward(tables, monkeypatch):
+    folds = dc.development_folds(tables)
+    data = dc.leaky_panel(tables, folds)
+    sizes = []
+
+    class Spy:
+        def fit(self, X, y):
+            sizes.append(len(X))
+            return self
+
+        def predict_proba(self, X):
+            return np.zeros((len(X), 2))
+
+    monkeypatch.setattr(dc, "boosting", lambda *a, **k: Spy())
+    dc.cell_predictions(data, folds, dc.Cell("as_of_cutoff", "window", dc.SIZE_CONTROL))
+    walk = [int(data["cutoff"].isin(f.train_cutoffs).sum()) for f in folds]
+    assert sizes == [n for n in walk for _ in range(5)]
+
+
 def test_shapley_shares_add_up_to_the_total_drop():
     v = {frozenset(): 0.9, frozenset("a"): 0.7, frozenset("b"): 0.8, frozenset("ab"): 0.6}
     s = dc.shapley(v, ("a", "b"))
@@ -63,6 +82,8 @@ def test_decomposition_output(result):
     assert (auc["lo"] <= auc["estimate"]).all() and (auc["estimate"] <= auc["hi"]).all()
     total = auc.loc[1, "estimate"] - auc.loc[5, "estimate"]
     assert result["shapley"]["auc_drop"].sum() == pytest.approx(total)
+    share = (auc.loc[0, "estimate"] - auc.loc[5, "estimate"]) / (auc.loc[0, "estimate"] - 0.5)
+    assert result["leaked_share"]["estimate"] == pytest.approx(share)
 
 
 def test_naive_table_covers_both_definitions_of_failure(tables):

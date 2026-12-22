@@ -6,6 +6,7 @@ three hues are from the Okabe-Ito set and stay apart under the common forms of c
 
 from __future__ import annotations
 
+import textwrap
 from pathlib import Path
 
 import matplotlib as mpl
@@ -45,10 +46,11 @@ def titled(fig: Figure, title: str, dataset_id: str, detail: str) -> None:
     h = fig.get_figheight()
     lines = title.count("\n") + 1
     note = "SYNTHETIC DATA, not evidence. " if dataset_id == SYNTHETIC else ""
-    fig.tight_layout(rect=(0, 0, 1, 1 - (0.42 + 0.25 * lines) / h))
+    below = textwrap.wrap(f"{note}Dataset: {dataset_id}. {detail}", int(14 * fig.get_figwidth()))
+    fig.tight_layout(rect=(0, 0, 1, 1 - (0.28 + 0.25 * lines + 0.16 * len(below)) / h))
     fig.text(0.012, 1 - 0.12 / h, title, fontsize=13, fontweight="bold", va="top", color=INK)
-    fig.text(0.012, 1 - (0.20 + 0.235 * lines) / h, f"{note}Dataset: {dataset_id}. {detail}",
-             fontsize=8.5, va="top", color=MUTED)
+    fig.text(0.012, 1 - (0.20 + 0.235 * lines) / h, "\n".join(below), fontsize=8.5, linespacing=1.3,
+             va="top", color=MUTED)
 
 
 def save(fig: Figure, name: str, dataset_id: str) -> list[Path]:

@@ -7,10 +7,13 @@ import json
 from pathlib import Path
 
 from . import synthetic
+from .bootstrap import N_BOOT
+from .decompose import decompose, path_table
 from .evaluate import run_walk_forward
 from .ingest import Tables, load
 from .labels import HORIZON_MONTHS, usable_cutoffs
 from .naive import run_naive
+from .provenance import save_result
 from .registry import (
     SYNTHETIC,
     build_registry,
@@ -63,6 +66,14 @@ def run(data_dir: str, out_dir: str, first_year: int, last_year: int, horizon: i
     return summary
 
 
+def run_decompose(dataset_id: str) -> str:
+    """Write docs/results/decomposition.json (outputs/ for synthetic data) and return the table."""
+    tables = load_dataset(dataset_id)
+    result = decompose(tables, n_boot=60 if dataset_id == SYNTHETIC else N_BOOT)
+    save_result("decomposition", result, dataset_id, source=f"startup-outcomes decompose {dataset_id}")
+    return path_table(result).to_string(index=False)
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="startup-outcomes")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -76,6 +87,8 @@ def main(argv=None) -> None:
     r.add_argument("--first-year", type=int, default=2005)
     r.add_argument("--last-year", type=int, default=2011)
     r.add_argument("--horizon", type=int, default=HORIZON_MONTHS)
+    d = sub.add_parser("decompose", help="how much of the naive score survives each leakage fix")
+    d.add_argument("data", help="registered dataset id, or `synthetic`")
     g = sub.add_parser("registry", help="rebuild data_registry.yaml from the data root")
     g.add_argument("--root", default=None)
     a = p.parse_args(argv)
@@ -83,6 +96,8 @@ def main(argv=None) -> None:
         doc = build_registry(a.root or data_root())
         print(write_registry(doc))
         print(update_datasets_doc(doc))
+    elif a.cmd == "decompose":
+        print(run_decompose(a.data))
     elif a.cmd == "synth":
         print(synthetic.write(a.out, n_companies=a.companies, seed=a.seed))
     else:

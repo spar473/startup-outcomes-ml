@@ -31,6 +31,9 @@ FEATURE_SETS = {
 }
 LABELS = {"final_status": "y_final", "window": "y"}
 SPLITS = ("random_rows", "by_company", "walk_forward")
+# A control, not a step: other companies from any year, but only as many training rows as walk-forward
+# has. It separates "trained on the past" from "trained on less".
+SIZE_CONTROL = "by_company_same_size"
 
 
 @dataclass(frozen=True)
@@ -48,7 +51,7 @@ PATH = [
     ("Leaky features, final-status label, random split", Cell("snapshot", "final_status", "random_rows")),
     ("+ features as of the cutoff", Cell("as_of_cutoff", "final_status", "random_rows")),
     ("+ 24-month outcome label", Cell("as_of_cutoff", "window", "random_rows")),
-    ("+ no company on both sides", Cell("as_of_cutoff", "window", "by_company")),
+    ("+ no company in both train and test", Cell("as_of_cutoff", "window", "by_company")),
     ("+ walk-forward in time", Cell("as_of_cutoff", "window", "walk_forward")),
 ]
 
@@ -75,6 +78,16 @@ def cell_predictions(data: pd.DataFrame, folds: list[Fold], cell: Cell) -> pd.Se
     if cell.split == "walk_forward":
         pairs = [(np.flatnonzero(data["cutoff"].isin(f.train_cutoffs)),
                   np.flatnonzero(data["cutoff"] == f.test_cutoff)) for f in folds]
+    elif cell.split == SIZE_CONTROL:
+        rng = np.random.default_rng(SEED)
+        groups = list(GroupKFold(5, shuffle=True, random_state=SEED).split(X, groups=data["company_id"]))
+        pairs = []
+        for f in folds:
+            here = np.flatnonzero(data["cutoff"] == f.test_cutoff)
+            size = int(data["cutoff"].isin(f.train_cutoffs).sum())
+            for train, test in groups:
+                pairs.append((rng.choice(train, min(size, len(train)), replace=False),
+                              np.intersect1d(test, here)))
     elif cell.split == "random_rows":
         pairs = list(KFold(5, shuffle=True, random_state=SEED).split(X))
     else:
@@ -103,6 +116,7 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
     folds = development_folds(tables, first, last)
     data = leaky_panel(tables, folds)
     cells = [Cell(f, y, s) for f in FEATURE_SETS for y in LABELS for s in SPLITS]
+    cells.append(Cell("as_of_cutoff", "window", SIZE_CONTROL))
     for c in cells:
         data[c.key] = cell_predictions(data, folds, c)
     test = data[data["cutoff"].isin([f.test_cutoff for f in folds])]
@@ -113,7 +127,8 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
     grid = grid.drop(columns="fold").rename(columns={"model": "cell"}).reset_index(drop=True)
     grid[["features", "label", "split"]] = grid["cell"].str.split("|", expand=True)
 
-    notebook = intervals(replicate(naive_predictions(tables), ["boosting"], n_boot=n_boot))
+    notebook_reps = replicate(naive_predictions(tables), ["boosting"], n_boot=n_boot)
+    notebook = intervals(notebook_reps)
     notebook = notebook[(notebook["fold"] == "mean")].assign(step="Public-notebook replication", order=0)
     steps = [notebook[notebook["metric"].isin(["roc_auc", "average_precision", "base_rate"])]]
     for i, (name, c) in enumerate(PATH, start=1):
@@ -134,6 +149,23 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
     for name, d in shapley(value, ("features", "label", "split")).items():
         lo, hi = np.quantile(d[d.index >= 0], [0.025, 0.975])
         shares.append({"fix": name, "auc_drop": float(d.loc[-1]), "lo": float(lo), "hi": float(hi)})
-    return {"path": path, "grid": grid, "shapley": pd.DataFrame(shares),
+    # The two scores come from different test sets, so their draws are independent.
+    n = notebook_reps[(notebook_reps["fold"] == "mean") & (notebook_reps["metric"] == "roc_auc")]
+    n = n.set_index("replicate")["value"]
+    lost = (n - auc[PATH[-1][1].key]) / (n - 0.5)
+    lo, hi = np.quantile(lost[lost.index >= 0], [0.025, 0.975])
+    share = {"estimate": float(lost.loc[-1]), "lo": float(lo), "hi": float(hi)}
+    return {"path": path, "leaked_share": share, "grid": grid, "shapley": pd.DataFrame(shares),
             "test_cutoffs": [f.test_cutoff for f in folds], "n_test_rows": len(test),
             "n_test_companies": int(test["company_id"].nunique()), "n_boot": n_boot}
+
+
+def path_table(result: dict) -> pd.DataFrame:
+    """The headline table: one row per step, estimate and 95% interval as text."""
+    p = result["path"]
+    text = p.assign(text=[f"{e:.3f} ({a:.3f} to {b:.3f})" for e, a, b in zip(p["estimate"], p["lo"], p["hi"],
+                                                                         strict=True)])
+    wide = text.pivot(index=["order", "step"], columns="metric", values="text").reset_index()
+    names = {"step": "Step", "roc_auc": "ROC AUC", "average_precision": "Average precision",
+             "base_rate": "Base rate"}
+    return wide.rename(columns=names)[list(names.values())].rename_axis(columns=None)

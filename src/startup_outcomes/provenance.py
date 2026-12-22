@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .bootstrap import N_BOOT
 from .registry import REPO, SYNTHETIC, fingerprint, main_dataset_id
 
 RESULTS = REPO / "docs" / "results"
@@ -31,6 +32,11 @@ def stamp(*dataset_ids: str) -> dict:
     ids = dataset_ids or (main_dataset_id(),)
     return {"datasets": {i: fingerprint(i) for i in ids}, "commit": commit(),
             "date": dt.date.today().isoformat(), "synthetic": SYNTHETIC in ids}
+
+
+def n_boot() -> int:
+    """1,000 resamples for real results; fewer when notebooks only have to run on synthetic data."""
+    return 60 if main_dataset_id() == SYNTHETIC else N_BOOT
 
 
 def notebook_header(*dataset_ids: str) -> pd.DataFrame:
