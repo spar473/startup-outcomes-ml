@@ -367,7 +367,7 @@ The saved sealed predictions, described further. No model was fitted:
 
 ## Outside check: a second Crunchbase export
 
-*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 9aaeb65; 2026-12-23.*
+*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 4dc3f7f; 2026-12-23.*
 
 On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say. Market, place and founding date are as the file states them in 2014, so a blank is probably hindsight.
 
