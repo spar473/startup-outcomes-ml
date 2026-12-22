@@ -132,8 +132,8 @@ sealed test.
   undisclosed last round was replaced by an older amount, and impossible founding dates were used.
 - A company with a post-IPO round before t is public before t, so it is not at risk. This narrows the
   population by 2 to 5 companies per cutoff. It applies the rule "not public before t" to a second kind
-  of evidence, but development scores had been read, so the owner is asked to confirm it
-  (`docs/QUESTIONS.md`).
+  of evidence, but development scores had been read, so the owner was asked. The
+  owner confirmed it on 2026-12-23 (`docs/QUESTIONS.md`).
 - Early stopping in gradient boosting is off. The library switched it on only for larger folds and
   then validated on random rows.
 

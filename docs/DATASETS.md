@@ -13,7 +13,7 @@ present and would not be loaded: its terms have not been read.
 ### `crunchbase2013`: Crunchbase 2013 Snapshot (multi-table)
 
 - **Source:** https://www.kaggle.com/datasets/justinas/startup-investments, a copy of https://data.crunchbase.com/docs/2013-snapshot
-- **Licence:** CC BY 4.0. *read from the Kaggle page on 2026-12-23; the owner still has to confirm that this is the copy downloaded. The official snapshot page returned 404 that day.*
+- **Licence:** CC BY 4.0. *confirmed: read from the Kaggle page, and the owner named this copy (2026-12-23). Crunchbase's policy before 12 December 2013 was also CC-BY. The official snapshot page returned 404 that day.*
 - **Used for:** Main dataset: every honest result, the decomposition and the sealed test.
 - **Cite as:** Crunchbase 2013 Snapshot © 2013. https://data.crunchbase.com/docs/2013-snapshot
 - **Registry fingerprint:** `e29f66a87702`
@@ -89,15 +89,15 @@ present and would not be loaded: its terms have not been read.
 
 ### `success923`: Startup Success Prediction (923 companies)
 
-- **Source:** https://www.kaggle.com/datasets/manishkc06/startup-success-prediction (file name and size match)
-- **Licence:** CC0: Public Domain, as the Kaggle page states. *unconfirmed: read from the Kaggle page on 2026-12-23, owner to confirm. The uploader may not hold the rights to Crunchbase data.*
+- **Source:** https://www.kaggle.com/datasets/manishkc06/startup-success-prediction (the copy the owner named on 2026-12-23)
+- **Licence:** CC0: Public Domain, as the Kaggle page states. *unconfirmed: the copy is confirmed, the licence is not. The uploader may not hold the rights to Crunchbase data.*
 - **Used for:** Survivorship demonstration only.
 - **Cite as:** Startup Success Prediction, Kaggle (manishkc06/startup-success-prediction).
 - **Registry fingerprint:** `c3bb25e6a923`
 
 | File | Match | Rows | Columns | Encoding | Size (bytes) | SHA-256 (first 12) |
 | --- | --- | ---: | ---: | --- | ---: | --- |
-| startup data.csv | inferred (columns match) | 923 | 49 | utf-8 | 210,063 | `48fb89d773ad` |
+| startup data.csv | confirmed (dataset named by the owner; expected columns present) | 923 | 49 | utf-8 | 210,063 | `48fb89d773ad` |
 
 | File | Date column | First | Last | Valid | Missing | Before 1900 |
 | --- | --- | --- | --- | ---: | ---: | ---: |

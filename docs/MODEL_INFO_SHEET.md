@@ -10,8 +10,8 @@ asks for the arguments that a model does not suffer from leakage.
 2. **Title:** startup-outcomes-ml: how much startup success prediction survives an honest test. See
    [RESULT.md](RESULT.md).
 3. **Link:** this repository. There is no paper and no DOI.
-4. **Licences:** the main data is the Crunchbase 2013 Snapshot © 2013, CC-BY. The licence of the exact
-   copy still has to be confirmed by the owner ([QUESTIONS.md](QUESTIONS.md)). No trained model is shared.
+4. **Licences:** the main data is the Crunchbase 2013 Snapshot © 2013, CC-BY. The owner confirmed
+   which copy it is ([DATASETS.md](DATASETS.md)). No trained model is shared.
 5. **Contact:** through the issues of this repository.
 
 ## 2. The claim

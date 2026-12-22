@@ -5,8 +5,9 @@ datasets:
     name: Crunchbase 2013 Snapshot (multi-table)
     source: https://www.kaggle.com/datasets/justinas/startup-investments, a copy of https://data.crunchbase.com/docs/2013-snapshot
     licence: CC BY 4.0
-    licence_status: read from the Kaggle page on 2026-12-23; the owner still has to confirm that this
-      is the copy downloaded. The official snapshot page returned 404 that day.
+    licence_status: 'confirmed: read from the Kaggle page, and the owner named this copy (2026-12-23).
+      Crunchbase''s policy before 12 December 2013 was also CC-BY. The official snapshot page returned
+      404 that day.'
     citation: Crunchbase 2013 Snapshot © 2013. https://data.crunchbase.com/docs/2013-snapshot
     use: 'Main dataset: every honest result, the decomposition and the sealed test.'
     files:
@@ -649,11 +650,11 @@ datasets:
       evidence: file named by the owner; expected columns present
   success923:
     name: Startup Success Prediction (923 companies)
-    source: https://www.kaggle.com/datasets/manishkc06/startup-success-prediction (file name and size
-      match)
+    source: https://www.kaggle.com/datasets/manishkc06/startup-success-prediction (the copy the owner
+      named on 2026-12-23)
     licence: 'CC0: Public Domain, as the Kaggle page states'
-    licence_status: 'unconfirmed: read from the Kaggle page on 2026-12-23, owner to confirm. The uploader
-      may not hold the rights to Crunchbase data.'
+    licence_status: 'unconfirmed: the copy is confirmed, the licence is not. The uploader may not hold
+      the rights to Crunchbase data.'
     citation: Startup Success Prediction, Kaggle (manishkc06/startup-success-prediction).
     use: Survivorship demonstration only.
     files:
@@ -742,5 +743,5 @@ datasets:
           missing: 0
           unparsed: 0
           before_1900: 0
-      match: inferred
-      evidence: columns match
+      match: confirmed
+      evidence: dataset named by the owner; expected columns present

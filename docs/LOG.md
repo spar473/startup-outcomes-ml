@@ -231,3 +231,10 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Slip:** commit 3c4e2fa was made with one over-long line that ruff rejects. The next commit fixes it; the two
   were pushed together.
 - **Stopped early:** the usage limit was reached, so the six hours were not completed.
+
+### 23 December, later: the owner's answers
+- Copies of `crunchbase2013`, `success923` and `ai_rounds_2021_2026` confirmed; the "post-IPO" population rule
+  approved; the ignored data folder stays. Still open: the source page of `crunchbase_flat`.
+- Read about.crunchbase.com's licensing policy from before 12 December 2013 (CC-BY) and the Creative Commons post
+  of 13 December 2013. The official snapshot page still returns 404. No result changes.
+- The branch `overnight/2026-12-23` is now `feature/leakage-aware-study`.

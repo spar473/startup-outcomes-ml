@@ -45,3 +45,14 @@ check fails and lists the missing columns.
 
 `startup-outcomes synth OUT` writes a small dataset in the same layout, used by the tests. It is
 generated from a made-up model and says nothing about real companies.
+
+## Why the data is not in the repository
+
+The repository gives references, hashes and aggregates, never the files. This is a cautious reading of public
+pages, not legal advice.
+
+- `crunchbase2013`: CC-BY allows sharing with credit. But the files name real people, some media are not CC-BY, the
+  official snapshot page is gone, and `objects.csv` (285 MB) is above GitHub's 100 MB limit for one file.
+- `crunchbase_flat` and `success923`: Kaggle says CC0, but an uploader cannot give away rights they do not hold. The
+  flat file also runs to December 2014, after Crunchbase changed its terms.
+- `ai_rounds_2021_2026`: CC BY-NC 4.0 allows non-commercial sharing with credit.

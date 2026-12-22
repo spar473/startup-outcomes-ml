@@ -40,8 +40,9 @@ SOURCES: dict[str, dict] = {
         "source": "https://www.kaggle.com/datasets/justinas/startup-investments, a copy of "
                   "https://data.crunchbase.com/docs/2013-snapshot",
         "licence": "CC BY 4.0",
-        "licence_status": "read from the Kaggle page on 2026-12-23; the owner still has to confirm that "
-                          "this is the copy downloaded. The official snapshot page returned 404 that day.",
+        "licence_status": "confirmed: read from the Kaggle page, and the owner named this copy (2026-12-23). "
+                          "Crunchbase's policy before 12 December 2013 was also CC-BY. The official "
+                          "snapshot page returned 404 that day.",
         "citation": "Crunchbase 2013 Snapshot \u00a9 2013. https://data.crunchbase.com/docs/2013-snapshot",
         "use": "Main dataset: every honest result, the decomposition and the sealed test.",
     },
@@ -59,10 +60,10 @@ SOURCES: dict[str, dict] = {
     "success923": {
         "name": "Startup Success Prediction (923 companies)",
         "source": "https://www.kaggle.com/datasets/manishkc06/startup-success-prediction "
-                  "(file name and size match)",
+                  "(the copy the owner named on 2026-12-23)",
         "licence": "CC0: Public Domain, as the Kaggle page states",
-        "licence_status": "unconfirmed: read from the Kaggle page on 2026-12-23, owner to confirm. The "
-                          "uploader may not hold the rights to Crunchbase data.",
+        "licence_status": "unconfirmed: the copy is confirmed, the licence is not. The uploader may not "
+                          "hold the rights to Crunchbase data.",
         "citation": "Startup Success Prediction, Kaggle (manishkc06/startup-success-prediction).",
         "use": "Survivorship demonstration only.",
     },
@@ -153,7 +154,7 @@ def match_source(rel: str, columns: list[str] | None) -> tuple[str, str, str]:
     if name in _DUMP_TABLES and _DUMP_TABLES[name] <= cols:
         return "crunchbase2013", "inferred", "table name and columns match the 2013 dump"
     if _SUCCESS_COLUMNS <= cols:
-        return "success923", "inferred", "columns match"
+        return "success923", "confirmed", "dataset named by the owner; expected columns present"
     return "unknown", "unknown", "no known source matches"
 
 
