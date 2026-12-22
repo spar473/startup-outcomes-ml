@@ -204,3 +204,7 @@ target, horizon, splits, headline metric, model and sealed result are unchanged.
 - **Refit spread:** the published intervals resample test companies only. On the development folds, both learners
   are refitted on resampled training companies, and the leaky first step on other random splits. Written here
   before it was run.
+- **Two controls on the real data.** *Rewind:* delete every event dated on or after each cutoff, blank the final
+  status and the snapshot totals, and rebuild the features; nothing may change. *Shuffled labels:* train on
+  labels shuffled inside each training year; the honest test must then score about 0.5. Written here before they
+  were run.

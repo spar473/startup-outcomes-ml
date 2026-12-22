@@ -257,6 +257,19 @@ def then_section(r: dict) -> str:
         markdown(_wide(both.rename(columns={"rate": "estimate"}), "stage", "period"), "Stage of the round")])
 
 
+def controls_part(r: dict, names: dict) -> list[str]:
+    d = pd.DataFrame(r["rewind"]).set_index("cutoff")
+    t = pd.DataFrame({"Companies": d["companies"].map("{:,}".format), "Features": d["features"].astype(str),
+                      "Values changed": d["values_changed"].astype(str),
+                      "Companies changed if read at the end":
+                          d["companies_changed_at_the_end"].map("{:.0%}".format)})
+    s = pd.DataFrame(r["shuffled_labels"])
+    s = pd.DataFrame({"ROC AUC": with_interval(s).to_numpy()}, index=[names.get(m, m) for m in s["model"]])
+    return ["Control: features rebuilt after deleting everything dated on or after the cutoff:",
+            markdown(t, "Cutoff"), "Control: trained on shuffled labels (mean of 2007 to 2009; middle 95% of "
+            "shuffles; 0.5 = nothing learned):", markdown(s, "Model")]
+
+
 def spread_part(records: list[dict]) -> list[str]:
     d = pd.DataFrame(records)
     names = {"leaky": "Leaky first bar, other random splits",
@@ -320,6 +333,7 @@ def followup_section(r: dict) -> str:
         markdown(_wide(curve, "rows", "model"), "Training rows"),
         *(midyear_part(r["midyear"], table) if "midyear" in r else []),
         *(spread_part(r["refit_spread"]) if "refit_spread" in r else []),
+        *(controls_part(r, names) if "rewind" in r else []),
         *(within_part(r, names) if "within_groups" in r else []),
         "The saved sealed predictions, described further. No model was fitted:",
         table(sealed, ["companies", "model"], "Companies and score",

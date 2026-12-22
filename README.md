@@ -85,7 +85,7 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 | `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
 | `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |
 | `src/startup_outcomes/base_rates.py`, `flat.py`, `then_and_now.py` | Base rates and the two outside checks |
-| `src/startup_outcomes/followup.py` | Questions asked after the sealed test |
+| `src/startup_outcomes/followup.py`, `controls.py` | Questions asked after the sealed test, and two leak controls |
 | `src/startup_outcomes/figures.py`, `viz.py`, `report.py`, `html_report.py` | Figures and the generated pages |
 
 ## Limits
