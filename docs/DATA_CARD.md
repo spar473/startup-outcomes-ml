@@ -22,12 +22,12 @@ re-derived the counts; its corrections are included.
 
 | Cutoff (31 December) | Companies at risk | Added to Crunchbase later |
 | --- | ---: | ---: |
-| 2005 | 2,030 | 100% |
-| 2006 | 3,817 | 100% |
-| 2007 | 5,821 | 87% |
-| 2008 | 7,877 | 66% |
-| 2009 | 9,885 | 34% |
-| 2010 (sealed test) | 13,044 | 14% |
+| 2005 | 2,028 | 100% |
+| 2006 | 3,815 | 100% |
+| 2007 | 5,817 | 87% |
+| 2008 | 7,873 | 66% |
+| 2009 | 9,882 | 34% |
+| 2010 (sealed test) | 13,039 | 14% |
 
 ## Final status of funded companies
 
@@ -53,7 +53,7 @@ re-derived the counts; its corrections are included.
 | Records entered after the event | See above | Cannot be removed by event dates. Predictions are re-scored on records that already existed |
 | No investor recorded | 37% of rounds; 13% of the 2005 population, 25% of the 2010 population | Read as missing, not as zero investors |
 | Founded after its own first round | 1,642 funded companies | Founding date treated as missing |
-| Post-IPO round before the cutoff | About 25 companies at 2009 | Treated as already public, so not at risk |
+| Post-IPO round before the cutoff | 2 to 5 companies per cutoff | Treated as already public, so not at risk |
 | Debt, grants and secondary sales filed as rounds | Type "other": 3,393 debt, 773 grants, 16 secondary | They count as "raised again" under the fixed target. Equity-only sensitivity in notebook 6 |
 | Closures look incomplete | 272 closures dated before 2010; 145 share one date | Quiet companies stay at risk; the time since the last round carries this |
 | Record dated before its event | 1,447 rounds | A creation date shows that a record existed, not what it said. "Already recorded" is an optimistic bound |

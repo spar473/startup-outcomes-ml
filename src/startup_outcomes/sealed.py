@@ -71,6 +71,12 @@ def score(tables: Tables, n_boot: int = N_BOOT) -> dict:
     }
 
 
+def default_scores(result: dict) -> dict[str, tuple[float, float, float]]:
+    """ROC AUC (estimate, low, high) of the decomposition's two default models on the sealed test."""
+    m = pd.DataFrame(result["metrics"]).query("metric == 'roc_auc'").set_index("model")
+    return {k: tuple(m.loc[f"default_{k}", ["estimate", "lo", "hi"]].astype(float)) for k in LEARNERS}
+
+
 def run_once(dataset_id: str, n_boot: int = N_BOOT, *, bugfix: str | None = None) -> dict:
     """Score the sealed test if it has never been scored; otherwise return the recorded result."""
     from .provenance import load_result

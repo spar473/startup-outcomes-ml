@@ -1,0 +1,947 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "a014140",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "source": "notebooks/04_model_ladder_walk_forward.ipynb"
+ },
+ "metrics": [
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5603391266,
+   "lo": 0.5373751939,
+   "hi": 0.5844851752
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5226369984,
+   "lo": 0.5024459721,
+   "hi": 0.5439836577
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5732171892,
+   "lo": 0.5545306952,
+   "hi": 0.5920851137
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5520644381,
+   "lo": 0.5376926704,
+   "hi": 0.5679890317
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5239372875,
+   "lo": 0.5021130889,
+   "hi": 0.5484104562
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5205410811,
+   "lo": 0.5007762035,
+   "hi": 0.5433083857
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5800421824,
+   "lo": 0.5616310354,
+   "hi": 0.5996024183
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5415068503,
+   "lo": 0.5269844101,
+   "hi": 0.5568558007
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "average_precision",
+   "estimate": 0.5629354606,
+   "lo": 0.5404819562,
+   "hi": 0.5863640052
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "average_precision",
+   "estimate": 0.5290766251,
+   "lo": 0.5090448441,
+   "hi": 0.5503769664
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "average_precision",
+   "estimate": 0.5676333475,
+   "lo": 0.5485131102,
+   "hi": 0.5873162004
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "average_precision",
+   "estimate": 0.5532151444,
+   "lo": 0.5389332149,
+   "hi": 0.5694818062
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7092521236,
+   "lo": 0.6947297763,
+   "hi": 0.7226857525
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7079934284,
+   "lo": 0.6949966912,
+   "hi": 0.7199821581
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7287038604,
+   "lo": 0.718152492,
+   "hi": 0.7388935676
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7153164708,
+   "lo": 0.7056974789,
+   "hi": 0.7241311862
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6817056998,
+   "lo": 0.6667528516,
+   "hi": 0.6958818653
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6982706936,
+   "lo": 0.6849387102,
+   "hi": 0.7101123587
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7351610619,
+   "lo": 0.7243374907,
+   "hi": 0.7450713716
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7050458184,
+   "lo": 0.6958398086,
+   "hi": 0.7134787964
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "roc_auc",
+   "estimate": 0.7083268357,
+   "lo": 0.6942815297,
+   "hi": 0.7220855959
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "roc_auc",
+   "estimate": 0.7055564273,
+   "lo": 0.6930007852,
+   "hi": 0.7173891355
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "roc_auc",
+   "estimate": 0.7224779457,
+   "lo": 0.7119704696,
+   "hi": 0.7326939838
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "roc_auc",
+   "estimate": 0.7121204029,
+   "lo": 0.7027889663,
+   "hi": 0.7208130471
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.2351147193,
+   "lo": 0.2333277332,
+   "hi": 0.236811075
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.2279918931,
+   "lo": 0.2263112811,
+   "hi": 0.2297300818
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.2257919182,
+   "lo": 0.2236661356,
+   "hi": 0.2280506557
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.2296328435,
+   "lo": 0.2281763249,
+   "hi": 0.2311336389
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.2165667357,
+   "lo": 0.2122086525,
+   "hi": 0.2210440369
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.2148827937,
+   "lo": 0.2109850694,
+   "hi": 0.2189112658
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1942329387,
+   "lo": 0.1910717112,
+   "hi": 0.1975944807
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.2085608227,
+   "lo": 0.2056660941,
+   "hi": 0.2117236514
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.2333692856,
+   "lo": 0.2276487637,
+   "hi": 0.2392388525
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.2177027753,
+   "lo": 0.2134499114,
+   "hi": 0.2223234816
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1905166642,
+   "lo": 0.1875454874,
+   "hi": 0.1939809272
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.2138629084,
+   "lo": 0.2107076975,
+   "hi": 0.2172361206
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "brier",
+   "estimate": 0.216144076,
+   "lo": 0.211713225,
+   "hi": 0.2207374763
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "brier",
+   "estimate": 0.2147012317,
+   "lo": 0.2107836416,
+   "hi": 0.2186579542
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "brier",
+   "estimate": 0.1961014411,
+   "lo": 0.1929136688,
+   "hi": 0.1993942671
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "brier",
+   "estimate": 0.2089822496,
+   "lo": 0.2061087876,
+   "hi": 0.212101742
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5482643842,
+   "lo": 0.5301112319,
+   "hi": 0.5670898545
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5188235294,
+   "lo": 0.499995014,
+   "hi": 0.538733224
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5593834995,
+   "lo": 0.5443138373,
+   "hi": 0.5756604619
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5421571377,
+   "lo": 0.5291024216,
+   "hi": 0.5553124721
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.5221112696,
+   "lo": 0.5009703789,
+   "hi": 0.5399287476
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.5074509804,
+   "lo": 0.4901095793,
+   "hi": 0.5255492871
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.5560592324,
+   "lo": 0.541662851,
+   "hi": 0.5738562787
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.5285404941,
+   "lo": 0.5160911043,
+   "hi": 0.5411545926
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "precision_at_k",
+   "estimate": 0.5525439848,
+   "lo": 0.533988804,
+   "hi": 0.5707641267
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "precision_at_k",
+   "estimate": 0.5164705882,
+   "lo": 0.4977037617,
+   "hi": 0.5348386185
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "precision_at_k",
+   "estimate": 0.5518283469,
+   "lo": 0.5374559466,
+   "hi": 0.5671556248
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "precision_at_k",
+   "estimate": 0.5402809733,
+   "lo": 0.5279715357,
+   "hi": 0.5523657561
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.8186411839,
+   "lo": 1.7171613993,
+   "hi": 1.9232317048
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.9301472457,
+   "lo": 1.825441229,
+   "hi": 2.0300333442
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 2.0705308672,
+   "lo": 1.9792232119,
+   "hi": 2.1592044345
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.9397730989,
+   "lo": 1.8690558329,
+   "hi": 2.007247942
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.7472285719,
+   "lo": 1.637401152,
+   "hi": 1.8478878938
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.9419164362,
+   "lo": 1.8391381262,
+   "hi": 2.0516788768
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 2.0947122496,
+   "lo": 2.0093338573,
+   "hi": 2.1809238839
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.9279524193,
+   "lo": 1.8578137747,
+   "hi": 1.9945765371
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "top_decile_lift",
+   "estimate": 1.8329237062,
+   "lo": 1.716690702,
+   "hi": 1.9268632336
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "top_decile_lift",
+   "estimate": 1.9497625632,
+   "lo": 1.8476599651,
+   "hi": 2.0528005405
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "top_decile_lift",
+   "estimate": 2.043326812,
+   "lo": 1.9545574409,
+   "hi": 2.1298879372
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "top_decile_lift",
+   "estimate": 1.9420043605,
+   "lo": 1.8703443843,
+   "hi": 2.0080020113
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "hazard",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "hazard",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
+ "steps": [
+  {
+   "model": "logistic",
+   "than": "base_rate",
+   "estimate": 0.2119745758,
+   "lo": 0.199442572,
+   "hi": 0.2250998688,
+   "clear": true
+  },
+  {
+   "model": "boosting",
+   "than": "logistic",
+   "estimate": -0.0105575877,
+   "lo": -0.0188090315,
+   "hi": -0.0020330536,
+   "clear": true
+  },
+  {
+   "model": "hazard",
+   "than": "boosting",
+   "estimate": 0.0117082941,
+   "lo": 0.0032963004,
+   "hi": 0.0197705797,
+   "clear": true
+  },
+  {
+   "model": "hazard",
+   "than": "logistic",
+   "estimate": 0.0011507063,
+   "lo": -0.0017901477,
+   "hi": 0.0038810233,
+   "clear": false
+  }
+ ],
+ "n_boot": 1000,
+ "feature_trials": [
+  {
+   "model": "logistic",
+   "group": "investor_track_record",
+   "estimate": 0.0130956256,
+   "lo": 0.0083738448,
+   "hi": 0.0176886171,
+   "clear": true,
+   "keep": true
+  },
+  {
+   "model": "logistic",
+   "group": "round_velocity",
+   "estimate": -0.0039260718,
+   "lo": -0.0076411967,
+   "hi": 2.58791e-05,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "logistic",
+   "group": "region",
+   "estimate": 0.0004746298,
+   "lo": -0.00341882,
+   "hi": 0.0041482991,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "logistic",
+   "group": "market_group",
+   "estimate": 0.001812642,
+   "lo": -7.55249e-05,
+   "hi": 0.0036654277,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "logistic",
+   "group": "first_round",
+   "estimate": -0.0016898909,
+   "lo": -0.0040051134,
+   "hi": 0.0007579147,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "boosting",
+   "group": "investor_track_record",
+   "estimate": 0.0160716549,
+   "lo": 0.0099721261,
+   "hi": 0.0220781053,
+   "clear": true,
+   "keep": true
+  },
+  {
+   "model": "boosting",
+   "group": "round_velocity",
+   "estimate": 0.0034694884,
+   "lo": -0.0020998804,
+   "hi": 0.0092786897,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "boosting",
+   "group": "region",
+   "estimate": 0.0042390765,
+   "lo": 0.0001445119,
+   "hi": 0.0084645385,
+   "clear": true,
+   "keep": true
+  },
+  {
+   "model": "boosting",
+   "group": "market_group",
+   "estimate": 0.0010549487,
+   "lo": -0.0018135781,
+   "hi": 0.004023946,
+   "clear": false,
+   "keep": false
+  },
+  {
+   "model": "boosting",
+   "group": "first_round",
+   "estimate": 0.0015698415,
+   "lo": -0.0024126319,
+   "hi": 0.0057725862,
+   "clear": false,
+   "keep": false
+  }
+ ],
+ "chosen": [
+  {
+   "test_cutoff": "2007-12-31T00:00:00.000",
+   "model": "logistic",
+   "tuned": false,
+   "params": "defaults"
+  },
+  {
+   "test_cutoff": "2007-12-31T00:00:00.000",
+   "model": "boosting",
+   "tuned": false,
+   "params": "defaults"
+  },
+  {
+   "test_cutoff": "2008-12-31T00:00:00.000",
+   "model": "logistic",
+   "tuned": false,
+   "params": "defaults"
+  },
+  {
+   "test_cutoff": "2008-12-31T00:00:00.000",
+   "model": "boosting",
+   "tuned": false,
+   "params": "defaults"
+  },
+  {
+   "test_cutoff": "2009-12-31T00:00:00.000",
+   "model": "logistic",
+   "tuned": true,
+   "params": "{'C': 0.1}"
+  },
+  {
+   "test_cutoff": "2009-12-31T00:00:00.000",
+   "model": "boosting",
+   "tuned": true,
+   "params": "{'max_leaf_nodes': 7, 'min_samples_leaf': 100, 'max_iter': 100}"
+  }
+ ],
+ "n_test_rows": 23572
+}

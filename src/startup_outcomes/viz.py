@@ -43,14 +43,20 @@ def subplots(width=8.0, height=4.5, **kwargs):
     return plt.subplots(figsize=(width, height), **kwargs)
 
 
-def titled(fig: Figure, title: str, dataset_id: str, detail: str) -> None:
-    """The finding as the title; dataset id and sample size underneath."""
+def titled(fig: Figure, title: str, dataset_id: str, detail: str, legend: dict | None = None) -> None:
+    """The finding as the title; dataset id and sample size underneath; an optional legend in one row
+    along the bottom."""
     h = fig.get_figheight()
+    title = "\n".join(textwrap.fill(part, int(9.4 * fig.get_figwidth())) for part in title.split("\n"))
     lines = title.count("\n") + 1
     note = "SYNTHETIC DATA, not evidence. " if dataset_id == SYNTHETIC else ""
     below = textwrap.wrap(f"{note}Dataset: {dataset_id}. {detail}", int(14 * fig.get_figwidth()),
                           break_on_hyphens=False)
-    fig.tight_layout(rect=(0, 0, 1, 1 - (0.28 + 0.25 * lines + 0.16 * len(below)) / h))
+    bottom = 0.0
+    if legend:
+        bottom = 0.34 / h
+        fig.legend(**legend, loc="lower center", ncols=len(legend["handles"]), fontsize=9, handletextpad=0.4)
+    fig.tight_layout(rect=(0, bottom, 1, 1 - (0.28 + 0.25 * lines + 0.16 * len(below)) / h))
     fig.text(0.012, 1 - 0.12 / h, title, fontsize=13, fontweight="bold", va="top", color=INK)
     fig.text(0.012, 1 - (0.20 + 0.235 * lines) / h, "\n".join(below), fontsize=8.5, linespacing=1.3,
              va="top", color=MUTED)

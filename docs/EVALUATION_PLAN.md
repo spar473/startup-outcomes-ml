@@ -98,12 +98,14 @@ because it did well. The target, population and headline metric stay as they are
 
 **Extended the same day, after the first development run but before any backfill score was read.** An
 independent audit found that a recorded company can still have rounds that were typed in later. At the
-2009 cutoff, 6,566 of 9,885 companies were on file, but only 5,074 were on file with every round. So
+2009 cutoff, 6,566 of 9,885 companies were on file, but only 5,074 were on file with every round (counts
+before the post-IPO rule below; the population is now 9,882). So
 three groups are scored: *added later*, *company on file*, and *company and all its rounds on file*.
 
 ### 2026-12-23: how the leakage decomposition is built (an addition, not a change)
 
-Written before any model had been fitted to real data.
+Drafted before the first real run, but first committed after it (in bb76b7b), so the history cannot
+prove the order. Read it as a design note, not as pre-registration.
 
 - **Same rows, same learner.** Every step after the first is scored on the same rows: the companies at
   risk at the development test cutoffs (2007, 2008, 2009). All steps use the same gradient boosting
@@ -128,6 +130,31 @@ sealed test.
   2011 the held-back year and scored 2010. That never happened on real data.
 - Three feature definitions did not follow "missing is not zero": unrecorded investors were 0, an
   undisclosed last round was replaced by an older amount, and impossible founding dates were used.
-- A company with a post-IPO round before t is public before t, so it is not at risk.
+- A company with a post-IPO round before t is public before t, so it is not at risk. This narrows the
+  population by 2 to 5 companies per cutoff. It applies the rule "not public before t" to a second kind
+  of evidence, but development scores had been read, so the owner is asked to confirm it
+  (`docs/QUESTIONS.md`).
 - Early stopping in gradient boosting is off. The library switched it on only for larger folds and
   then validated on random rows.
+
+### 2026-12-23: after the independent review, before the sealed test
+
+- **Two learners in the decomposition.** The review showed that the size of the leak depends on the
+  model. So the path is now run for gradient boosting and for logistic regression, both with default
+  settings and base features, and step 0 uses the same settings as the rest. This was chosen after the
+  boosting path had been read.
+- **The last development fold overlaps the sealed window.** Labels for the 2009 test cutoff run to
+  31 December 2011, and the sealed window opens on 31 December 2010. So 12 months of the sealed
+  outcome period had already been seen, indirectly, when the 2009 fold was used for choices. The sealed
+  training cutoffs (2005 to 2008) close on 31 December 2010, so nothing overlaps in training. The
+  sealed test is therefore clean for fitting, and close to clean, but not perfectly so, for choices.
+
+**Frozen for the sealed run** (`src/startup_outcomes/final.py`, `src/startup_outcomes/sealed.py`):
+
+- *The* model is logistic regression on the base features plus the investor track record. On the
+  development folds neither boosting nor the hazard model beat it by the rule above.
+- Also scored in the same run: the base rate, boosting and the hazard model on the same features; the
+  model after isotonic calibration; the two default models of the decomposition; the three record groups.
+- What would count against the study's story, fixed in advance: a sealed mean ROC AUC above 0.78 (within
+  0.03 of the naive 0.81) would mean that leakage is not the main story. A boosting score clearly above
+  logistic would mean that the choice made on the development folds did not hold.

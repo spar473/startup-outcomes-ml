@@ -34,7 +34,9 @@ SPLITS = ("random_rows", "by_company", "walk_forward")
 # A control, not a step: other companies from any year, but only as many training rows as walk-forward
 # has. It separates "trained on the past" from "trained on less".
 SAME_SIZE = "by_company_same_size"
-# And a check: walk-forward trained only on companies that are not in that year's test set.
+# And a check: walk-forward by company folds, so no company is ever scored by a model that saw it in an
+# earlier year. (Simply dropping the test year's companies from training would leave only companies that
+# had already exited or closed, which is survivorship bias in reverse.)
 NEW_COMPANIES = "walk_forward_new_companies"
 CONTROLS = (SAME_SIZE, NEW_COMPANIES)
 LEARNERS = {"boosting": boosting, "logistic": logistic}
@@ -84,11 +86,10 @@ def cell_predictions(data: pd.DataFrame, folds: list[Fold], cell: Cell) -> pd.Se
         pairs = [(np.flatnonzero(data["cutoff"].isin(f.train_cutoffs)),
                   np.flatnonzero(data["cutoff"] == f.test_cutoff)) for f in folds]
     elif cell.split == NEW_COMPANIES:
-        pairs = []
-        for f in folds:
-            test = np.flatnonzero(data["cutoff"] == f.test_cutoff)
-            new = ~data["company_id"].isin(data["company_id"].iloc[test])
-            pairs.append((np.flatnonzero(data["cutoff"].isin(f.train_cutoffs) & new), test))
+        groups = list(GroupKFold(5, shuffle=True, random_state=SEED).split(X, groups=data["company_id"]))
+        pairs = [(np.intersect1d(train, np.flatnonzero(data["cutoff"].isin(f.train_cutoffs))),
+                  np.intersect1d(test, np.flatnonzero(data["cutoff"] == f.test_cutoff)))
+                 for f in folds for train, test in groups]
     elif cell.split == SAME_SIZE:
         rng = np.random.default_rng(SEED)
         groups = list(GroupKFold(5, shuffle=True, random_state=SEED).split(X, groups=data["company_id"]))
@@ -198,7 +199,7 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
                 - col("as_of_cutoff", "final_status", "random_rows"),
             "Walk-forward step, part due to fewer training rows": by_company - same_size,
             "Walk-forward step, part not explained by training size": same_size - honest,
-            "Walk-forward, effect of companies seen in earlier years":
+            "Walk-forward, gain from having seen the same company earlier":
                 honest - col("as_of_cutoff", "window", NEW_COMPANIES),
         }
         controls += [{"learner": m, "difference": k, **_summary(d)} for k, d in rows.items()]
@@ -217,10 +218,10 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
             "n_boot": n_boot}
 
 
-def with_interval(df: pd.DataFrame, digits: int = 3) -> pd.Series:
+def with_interval(df: pd.DataFrame, digits: int = 3, value: str = "estimate") -> pd.Series:
     """Estimate and 95% interval as text."""
     return pd.Series([f"{e:.{digits}f} ({a:.{digits}f} to {b:.{digits}f})" for e, a, b in
-                      zip(df["estimate"], df["lo"], df["hi"], strict=True)], index=df.index)
+                      zip(df[value], df["lo"], df["hi"], strict=True)], index=df.index)
 
 
 def path_table(result: dict, metric: str = "roc_auc") -> pd.DataFrame:

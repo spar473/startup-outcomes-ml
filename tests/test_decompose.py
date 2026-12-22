@@ -110,7 +110,10 @@ def test_new_company_check_shares_no_company_with_the_test_year(tables, monkeypa
 
     monkeypatch.setitem(dc.LEARNERS, "boosting", lambda *a, **k: Spy())
     dc.cell_predictions(data, folds, dc.Cell("as_of_cutoff", "window", dc.NEW_COMPANIES))
-    assert len(seen) == len(folds)
+    assert len(seen) == 5 * len(folds)
+    # Training must still hold companies that are alive in the test year, not only those that left.
+    alive = set(data.loc[data["cutoff"] == folds[0].test_cutoff, "company_id"])
+    assert len(alive & set().union(*seen[:5])) > 0.5 * len(alive)
 
 
 def test_naive_table_covers_both_definitions_of_failure(tables):

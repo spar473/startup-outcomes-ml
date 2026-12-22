@@ -1,0 +1,212 @@
+"""Build `docs/RESULTS.md` from the saved results, so no number in it is typed by hand."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from .analysis import GROUP_NAMES
+from .decompose import path_table, with_interval
+from .registry import REPO
+from .viz import MODEL_NAMES
+
+RESULTS_DOC = REPO / "docs" / "RESULTS.md"
+METRICS = {"average_precision": "Average precision", "roc_auc": "ROC AUC", 
+           "brier": "Brier score (lower is better)", "precision_at_k": "Precision at k",
+           "top_decile_lift": "Top-decile lift", "base_rate": "Base rate"}
+MODELS = MODEL_NAMES | {"calibrated": "Logistic, calibrated",
+                        "default_boosting": "Boosting, untuned base features",
+                        "default_logistic": "Logistic, untuned base features"}
+RUNGS = list(MODEL_NAMES)
+
+
+def markdown(df: pd.DataFrame, first: str = "") -> str:
+    """A frame as a Markdown table, index in the first column."""
+    head = [first, *map(str, df.columns)]
+    rows = [[str(i), *("" if pd.isna(v) else str(v) for v in r)]
+            for i, r in zip(df.index, df.to_numpy(), strict=True)]
+    align = ["---", *["---:"] * len(df.columns)]
+    return "\n".join("| " + " | ".join(r) + " |" for r in [head, align, *rows])
+
+
+def _wide(records, index: str, columns: str, digits: int = 3) -> pd.DataFrame:
+    df = pd.DataFrame(records)
+    wide = df.assign(text=with_interval(df, digits)).pivot(index=index, columns=columns, values="text")
+    return wide.loc[list(dict.fromkeys(df[index])), list(dict.fromkeys(df[columns]))]
+
+
+def _source(r: dict) -> str:
+    p = r["provenance"]
+    ids = ", ".join(f"`{k}` ({v})" for k, v in p["datasets"].items())
+    return f"*Dataset {ids}; `{p['source']}`; commit {p['commit']}; {p['date']}.*"
+
+
+def _scores(records, models) -> str:
+    df = pd.DataFrame(records)
+    wide = _wide(df[df["model"].isin(models)], "metric", "model")
+    wide = wide.loc[[m for m in METRICS if m in wide.index], [m for m in models if m in wide.columns]]
+    # The base rate is a property of the test rows, so it is the same for every model.
+    return markdown(wide.rename(index=METRICS, columns=MODELS), "Mean over test cutoffs")
+
+
+def _steps(records) -> str:
+    s = pd.DataFrame(records)
+    names = [f"{MODELS[a]} minus {MODELS[b]}" for a, b in zip(s["model"], s["than"], strict=True)]
+    return markdown(pd.DataFrame({"Difference": with_interval(s).to_numpy(),
+                                  "Clear of zero": s["clear"].map({True: "yes", False: "no"}).to_numpy()},
+                                 index=names), "Average precision")
+
+
+def decomposition_section(r: dict) -> str:
+    lost = pd.DataFrame(r["skill_lost"])
+    share = pd.DataFrame({"Share of skill above chance that is lost": with_interval(lost, 2).to_numpy()},
+                         index=lost["from"] + " → " + lost["to"])
+    heads = {"boosting": MODEL_NAMES["boosting"], "logistic": MODEL_NAMES["logistic"]}
+    return "\n\n".join([
+        "## Leakage decomposition", _source(r),
+        "The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.",
+        markdown(path_table(r).rename(columns=heads), "Step"),
+        "A negative share means that the honest score is the higher one.", markdown(share, "From → to"),
+        "The same steps in average precision. The label step changes the base rate, so compare only rows "
+        "with the same label.",
+        markdown(path_table(r, "average_precision").rename(columns=heads), "Step"),
+        "Controls, as differences in ROC AUC:",
+        markdown(_wide(r["controls"], "difference", "learner").rename(columns=heads), "Difference"),
+        "Average ROC AUC lost to each fix over every order of applying them (Shapley values; negative means "
+        "the score rose):", markdown(_wide(r["shapley"], "fix", "learner").rename(columns=heads), "Fix"),
+    ])
+
+
+def ladder_section(r: dict) -> str:
+    m = pd.DataFrame(r["metrics"])
+    folds = m[(m["metric"] == "average_precision")]
+    folds = folds.assign(fold=[f[:4] if f != "mean" else "Mean" for f in folds["fold"]])
+    trials = pd.DataFrame(r["feature_trials"])
+    trials["group"] = trials["group"].str.replace("_", " ").str.capitalize()
+    return "\n\n".join([
+        "## Honest model ladder (development folds)", _source(r),
+        _scores(m[m["fold"] == "mean"], RUNGS), "Average precision by test cutoff:",
+        markdown(_wide(folds, "fold", "model")[RUNGS].rename(columns=MODELS), "31 December"),
+        "Paired differences between models:", _steps(r["steps"]),
+        "Change in average precision when one group of features is added to the base set:",
+        markdown(_wide(trials, "group", "model", 4).rename(columns=MODELS), "Group"),
+    ])
+
+
+def calibration_section(r: dict) -> str:
+    y = pd.DataFrame(r["by_year"]).set_index("test year").round(3)
+    rare = pd.DataFrame(r["at_1.9_percent"]).set_index("test year")
+    return "\n\n".join([
+        "## Calibration (development folds, logistic regression)", _source(r),
+        markdown(y.rename(columns=str.capitalize), "Test cutoff"),
+        "Change after isotonic calibration:",
+        markdown(pd.DataFrame({"Change": with_interval(pd.DataFrame(r["change"]), 4).to_numpy()},
+                              index=[METRICS[c["metric"]] for c in r["change"]]), "Metric"),
+        "Precision of the top tenth of scores, and the same scores restated for a 1.9% base rate:",
+        markdown(rare[["observed_precision", "restated_precision"]].map("{:.1%}".format).rename(
+            columns={"observed_precision": "Observed", "restated_precision": "At 1.9%"}), "Test cutoff"),
+    ])
+
+
+def robustness_section(r: dict) -> str:
+    rec = pd.DataFrame(r["records"])
+    rec["group"] = rec["group"].map(GROUP_NAMES) + rec["n"].map(" (n = {:,})".format)
+    gaps = pd.DataFrame(r["record_gaps"]).rename(columns={"gap": "estimate"})
+    sens = pd.DataFrame(r["sensitivity"])
+    return "\n\n".join([
+        "## Robustness (development folds, logistic regression)", _source(r),
+        "By what was on file at the cutoff:",
+        markdown(_wide(rec, "group", "metric").rename(columns=METRICS), "Record group"),
+        "ROC AUC of each group minus that of everyone:",
+        markdown(pd.DataFrame({"Gap": with_interval(gaps).to_numpy()}, index=gaps["group"].map(GROUP_NAMES)),
+                 "Record group"),
+        "One choice changed at a time:",
+        markdown(_wide(sens, "variant", "metric").rename(columns=METRICS), "Variant"),
+        "\\* Uses final status, so it bounds a problem and is not point in time.",
+    ])
+
+
+def naive_section(naive: dict, surv: dict) -> str:
+    t = pd.DataFrame(naive["table"])
+    t = t[t["metric"].isin(["roc_auc", "average_precision", "accuracy", "base_rate"])]
+    label = {"all": "failure = everyone else", "resolved": "failure = closed only"}
+    t["row"] = t["model"].str.replace("_", " ").str.capitalize() + ", " + t["variant"].map(label)
+    luck = naive["split_luck"]
+    s = pd.DataFrame(surv["table"])
+    names = {"success923": "The 923-company file", "resolved": "Other companies with a known ending",
+             "all_funded": "All other funded companies"}
+    s["population"] = s["population"].map(names) + s["n"].map(" (n = {:,})".format)
+    cols = METRICS | {"accuracy": "Accuracy", "precision": "Precision"}
+    return "\n\n".join([
+        "## Naive replication (leaky, not a result)", _source(naive),
+        markdown(_wide(t, "row", "metric").rename(columns=cols), "Model and label"),
+        f"Boosting ROC AUC over ten random 80/20 splits: {luck['min']:.3f} to {luck['max']:.3f}, "
+        f"mean {luck['mean']:.3f}.",
+        "## Survivorship demo (leaky, not a result)", _source(surv),
+        "One model trained on the 923-company file, which leaves out operating companies:",
+        markdown(_wide(s, "population", "metric").rename(columns=cols), "Scored on"),
+    ])
+
+
+def sealed_section(r: dict) -> str:
+    g = pd.DataFrame(r["record_groups"])
+    g["group"] = g["group"].map(GROUP_NAMES) + g["n"].map(" (n = {:,})".format)
+    rare = r["at_market_base_rate"]
+    rerun = f" **Re-run after a bug fix: {r['bugfix_rerun']}**" if r.get("bugfix_rerun") else ""
+    return "\n\n".join([
+        "## Sealed test: 31 December 2010, scored once", _source(r) + rerun,
+        f"{r['n']:,} companies at risk, {r['positives']:,} with an event. Trained on cutoffs "
+        f"{r['train_cutoffs'][0][:4]} to {r['train_cutoffs'][-1][:4]}. *The* model is "
+        f"{MODELS[r['final_model']].lower()}.",
+        _scores(r["metrics"], [*RUNGS, "calibrated"]).replace("Mean over test cutoffs", "Sealed test"),
+        "The two untuned models of the decomposition:",
+        _scores(r["metrics"], ["default_boosting", "default_logistic"]).replace(
+            "Mean over test cutoffs", "Sealed test"),
+        "Paired differences between models:", _steps(r["steps"]), "By what was on file at the cutoff:",
+        markdown(_wide(g, "group", "metric").rename(columns=METRICS), "Record group"),
+        f"Precision of the top tenth of scores: {rare['observed_precision']:.1%}. Restated for a 1.9% base "
+        f"rate: {rare['restated_precision']:.1%}.",
+    ])
+
+
+def base_rate_section(r: dict) -> str:
+    d = pd.DataFrame(r["by_stage"]).dropna(subset="rate")
+    d["stage"] = d["stage"] + d["companies"].map(" (n = {:,})".format)
+    d["text"] = with_interval(d, value="rate")
+    text = d.pivot(index="stage", columns="outcome", values="text")
+    text = text.loc[list(dict.fromkeys(d["stage"])), ["new_round", "exit"]]
+    return "\n\n".join([
+        "## Base rates by stage: US-heavy Crunchbase data, outside view only", _source(r),
+        markdown(text.rename(columns={"new_round": "New round in 24 months",
+                                      "exit": "Acquired or listed in 24 months"}), "Highest stage so far"),
+    ])
+
+
+def build(results: Path) -> str:
+    """The whole document from the JSON files in one folder. Sections without a result are left out."""
+    def load(name):
+        path = results / f"{name}.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    parts = [
+        "# Results", "Generated by `startup-outcomes report` from `docs/results/*.json`. Do not edit by "
+        "hand. The one-page reading of these tables is [RESULT.md](RESULT.md).",
+        "Numbers in brackets are 95% intervals from resampling test companies 1,000 times. They do not cover "
+        "refitting the model or differences between calendar years.",
+    ]
+    for name, section in {"sealed_test": sealed_section, "decomposition": decomposition_section,
+                          "ladder": ladder_section, "calibration": calibration_section,
+                          "analysis": robustness_section, "base_rates": base_rate_section}.items():
+        if (r := load(name)) is not None:
+            parts.append(section(r))
+    if load("naive") and load("survivorship"):
+        parts.append(naive_section(load("naive"), load("survivorship")))
+    parts.append("Data credit: Crunchbase 2013 Snapshot © 2013 (CC-BY).")
+    return "\n\n".join(parts) + "\n"
+
+
+def write(results: Path = REPO / "docs" / "results", out: Path = RESULTS_DOC) -> Path:
+    out.write_text(build(results), encoding="utf-8", newline="\n")
+    return out

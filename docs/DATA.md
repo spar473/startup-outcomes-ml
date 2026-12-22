@@ -1,7 +1,13 @@
 # Data
 
-Raw data never enters this repository. Keep it in a folder outside the clone and point
-`STARTUP_DATA` (or the `run` command's first argument) at it.
+Raw data never enters this repository's history. Keep it in a folder outside the clone and point
+`STARTUP_DATA` at it. If that is not set, the loader looks for `startup-data/` in the clone (ignored by
+git), then `/startup-data`.
+
+Real data is loaded by its dataset id only, for example `startup-outcomes run crunchbase2013 OUT`. The
+file hashes are checked against [`data_registry.yaml`](../data_registry.yaml) first.
+[DATASETS.md](DATASETS.md) lists every file, its source and its licence, and
+[DATA_CARD.md](DATA_CARD.md) says what is wrong with the data.
 
 ## Main source: Crunchbase 2013 Snapshot
 
@@ -25,8 +31,8 @@ Raw data never enters this repository. Keep it in a folder outside the clone and
 | acquisitions.csv | acquisition_id, acquired_object_id, acquired_at, price_amount |
 | ipos.csv | ipo_id, object_id, public_at |
 
-These names follow the 2013 MySQL dump. They have not yet been checked against a real download;
-if a download differs, the schema check fails with the list, and the loader gets a column map.
+These names were checked against the real download on 2026-12-23. If another copy differs, the schema
+check fails and lists the missing columns.
 
 ## Known limits of this source
 

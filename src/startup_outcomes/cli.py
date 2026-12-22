@@ -1,4 +1,4 @@
-"""Command line: `startup-outcomes synth OUT` and `startup-outcomes run DATA OUT`."""
+"""Command line: `startup-outcomes synth | run | decompose | base-rates | report | registry`."""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import argparse
 import json
 from pathlib import Path
 
-from . import synthetic
+from . import report, synthetic
+from .base_rates import LABEL, export
 from .bootstrap import N_BOOT
 from .decompose import decompose, path_table
 from .evaluate import run_walk_forward
@@ -92,15 +93,24 @@ def main(argv=None) -> None:
     r.add_argument("--horizon", type=int, default=HORIZON_MONTHS)
     d = sub.add_parser("decompose", help="how much of the naive score survives each leakage fix")
     d.add_argument("data", help="registered dataset id, or `synthetic`")
+    b = sub.add_parser("base-rates", help="24-month next-round rates by stage and market group (CSV)")
+    b.add_argument("data", help="registered dataset id, or `synthetic`")
+    b.add_argument("out", nargs="?", default="outputs/base_rates.csv")
     g = sub.add_parser("registry", help="rebuild data_registry.yaml from the data root")
     g.add_argument("--root", default=None)
+    sub.add_parser("report", help="rebuild docs/RESULTS.md from docs/results/*.json")
     a = p.parse_args(argv)
     if a.cmd == "registry":
         doc = build_registry(a.root or data_root())
         print(write_registry(doc))
         print(update_datasets_doc(doc))
+    elif a.cmd == "report":
+        print(report.write())
     elif a.cmd == "decompose":
         print(run_decompose(a.data))
+    elif a.cmd == "base-rates":
+        df = export(load_dataset(a.data), a.data, a.out)
+        print(f"{len(df)} rows written to {a.out}. {LABEL if a.data != SYNTHETIC else 'SYNTHETIC data'}.")
     elif a.cmd == "synth":
         print(synthetic.write(a.out, n_companies=a.companies, seed=a.seed))
     else:

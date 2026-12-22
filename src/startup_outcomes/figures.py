@@ -84,7 +84,7 @@ def survivorship(df: pd.DataFrame, dataset_id: str):
     names = {"success923": "The 923-company file\n(acquired or closed only)",
              "resolved": "Other companies\nwith a known ending",
              "all_funded": "All other funded\ncompanies"}
-    fig, ax = viz.subplots(8, 4.2)
+    fig, ax = viz.subplots(8, 4.7)
     for x, key in enumerate(names):
         r = d.loc[key]
         colour = viz.GREY if key == "all_funded" else viz.LEAKY
@@ -115,7 +115,8 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
     heads = {"boosting": "Gradient boosting", "logistic": "Logistic regression"}
     steps = list(path.sort_values("order")["step"].drop_duplicates())
     names = steps + (["Sealed test (2010), scored once"] if sealed else [])
-    fig, axes = viz.subplots(10.5, 0.5 * len(names) + 2.4, ncols=2, sharey=True, sharex=True)
+    fig, axes = viz.subplots(10.5, 0.5 * len(names) + 2.7, ncols=2, sharey=True, sharex=True)
+    right = max(0.87, path["hi"].max() + 0.07)
     for ax, (learner, head) in zip(axes, heads.items(), strict=True):
         g = path[path["learner"] == learner].set_index("step").loc[steps]
         values = [*zip(g["estimate"], g["lo"], g["hi"], strict=True)] + ([sealed[learner]] if sealed else [])
@@ -126,12 +127,11 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
             ax.hlines(y, lo, hi, color=viz.INK, linewidth=1.4)
             ax.text(hi + 0.006, y, f"{est:.3f}", va="center", fontsize=9.5, fontweight="bold")
         ax.set_yticks(range(len(names)), names[::-1], color=viz.INK)
-        ax.set_xlim(0.5, 0.87)
+        ax.set_xlim(0.5, right)
         ax.set_title(head, fontsize=10.5, loc="left")
         ax.set_xlabel("ROC AUC (0.5 = chance)")
         ax.grid(axis="y", visible=False)
     keys = [Patch(color=viz.LEAKY, label="Still leaking"), Patch(color=viz.HONEST, label="Honest about time")]
-    axes[1].legend(handles=keys, loc="lower right", bbox_to_anchor=(1, 1), ncols=2, fontsize=9)
     auc = path.set_index(["learner", "order"])["estimate"]
     last = path["order"].max()
     a, b = auc["boosting"][0], auc["logistic"][0]
@@ -143,7 +143,8 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
                f"Then every step scores the same {result['n_test_rows']:,} rows "
                f"({result['n_test_companies']:,} companies). "
                f"Lines: 95% intervals from resampling test companies. Even the honest bars "
-               f"include companies that Crunchbase added after the cutoff.")
+               f"include companies that Crunchbase added after the cutoff.",
+               legend={"handles": keys})
     return fig
 
 
@@ -245,7 +246,8 @@ def feature_trials(df: pd.DataFrame, dataset_id: str, title: str, n_rows: int):
 
 def reliability(tables: dict[str, dict[str, pd.DataFrame]], dataset_id: str, title: str, n_rows: int):
     """Reliability curves per test year, before and after isotonic calibration."""
-    fig, axes = viz.subplots(9.8, 4.3, ncols=len(tables), sharey=True, sharex=True, squeeze=False)
+    width = 9.8 if len(tables) > 1 else 6.4
+    fig, axes = viz.subplots(width, 4.9, ncols=len(tables), sharey=True, sharex=True, squeeze=False)
     for ax, (year, pair) in zip(axes[0], tables.items(), strict=True):
         ax.plot([0, 1], [0, 1], color=viz.INK, linewidth=1, linestyle=(0, (4, 3)))
         for key, colour, label in (("raw", viz.GREY, "As fitted"),
@@ -323,4 +325,53 @@ def group_scores(blocks: dict[str, pd.DataFrame], dataset_id: str, title: str, d
     ax.set_xlabel({"roc_auc": "ROC AUC (0.5 = chance)"}.get(metric, metric))
     ax.grid(axis="y", visible=False)
     viz.titled(fig, title, dataset_id, detail)
+    return fig
+
+
+def base_rates(df: pd.DataFrame, dataset_id: str, title: str, detail: str, reference: float):
+    """Rate of a new round within 24 months, by stage."""
+    d = df[df["outcome"] == "new_round"].dropna(subset="rate").iloc[::-1]
+    y = list(range(len(d)))
+    fig, ax = viz.subplots(8.5, 0.42 * len(d) + 1.9)
+    viz.whiskers(ax, y, d["rate"], d["lo"], d["hi"], viz.HONEST, horizontal=True)
+    for i, r in zip(y, d.itertuples(), strict=True):
+        ax.text(1.01, i, f"n = {r.companies:,}", transform=ax.get_yaxis_transform(), va="center",
+                fontsize=8.5, color=viz.MUTED)
+        ax.text(r.rate, i + 0.2, f"{r.rate:.0%}", ha="center", fontsize=9, color=viz.INK)
+    ax.axvline(reference, color=viz.INK, linewidth=1, linestyle=(0, (4, 3)))
+    ax.text(reference, len(d) - 0.35, f" all stages {reference:.0%}", fontsize=8.5, color=viz.MUTED)
+    ax.set_yticks(y, d["stage"].astype(str), color=viz.INK)
+    ax.set_ylim(-0.5, len(d))
+    ax.set_xlim(0, max(0.6, d["hi"].max() + 0.03))
+    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.set_xlabel("Share of companies that raised a new round within 24 months")
+    ax.grid(axis="y", visible=False)
+    viz.titled(fig, title, dataset_id, detail)
+    return fig
+
+
+def development_and_sealed(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: str, n_sealed: int,
+                           rungs=("base_rate", "logistic", "boosting", "hazard")):
+    """Average precision and ROC AUC: mean of the development folds beside the sealed test."""
+    fig, axes = viz.subplots(9.5, 4.3, ncols=2)
+    dev = dev[dev["fold"] == "mean"]
+    names = {"average_precision": "Average precision", "roc_auc": "ROC AUC (0.5 = chance)"}
+    for ax, (metric, label) in zip(axes, names.items(), strict=True):
+        shown = [r for r in rungs if not (metric == "roc_auc" and r == "base_rate")]
+        for j, rung in enumerate(shown):
+            r = [d[(d["metric"] == metric) & (d["model"] == rung)].iloc[0] for d in (dev, sealed)]
+            x = [i + (j - (len(shown) - 1) / 2) * 0.15 for i in range(2)]
+            viz.whiskers(ax, x, [q["estimate"] for q in r], [q["lo"] for q in r], [q["hi"] for q in r],
+                         viz.MODEL_COLOURS[rung], label=viz.MODEL_NAMES[rung], marker=viz.MODEL_MARKERS[rung])
+        ax.set_xticks([0, 1], ["Development\n(mean of 2007 to 2009)", "Sealed test\n(2010)"], color=viz.INK)
+        ax.set_xlim(-0.5, 1.5)
+        ax.set_title(label, fontsize=10.5, loc="left")
+        ax.grid(axis="x", visible=False)
+    handles, labels = axes[0].get_legend_handles_labels()
+    value = sealed.set_index(["model", "metric"])["estimate"]
+    was = dev.set_index(["model", "metric"])["estimate"]
+    viz.titled(fig, f"On the sealed year the model scores a ROC AUC of {value['logistic', 'roc_auc']:.2f}, "
+               f"against {was['logistic', 'roc_auc']:.2f} in development", dataset_id,
+               f"Sealed test: {n_sealed:,} companies, scored once. Lines: 95% bootstrap intervals over "
+               "companies.", legend={"handles": handles, "labels": labels})
     return fig
