@@ -5,13 +5,16 @@ was known at the time?
 
 ![Leaky and honest scores for two models](docs/figures/07_decomposition_with_sealed.png)
 
-<!-- headline -->
+**Most of the skill survives, but less than the usual recipe shows.** A replication of the usual
+public-notebook recipe on Crunchbase 2013 scores a ROC AUC of 0.806. When the model may only use what was known
+at the time, the same model scores 0.693 on average over 2007 to 2009 and 0.752 on a sealed test year. About a
+fifth to a third of the apparent skill above chance was leakage.
 
 **Start here:** [the one-page result](docs/RESULT.md).
 
 ## What was done
 
-Public notebooks on this kind of data often share three habits: features measured at the end of the data,
+Public notebooks on this kind of data can share three habits: features measured at the end of the data,
 success read from the final status, and a random train/test split. This repository repeats that recipe,
 removes one habit at a time, and shows what is left.
 
@@ -29,6 +32,7 @@ removes one habit at a time, and shows what is left.
 | Page | What is in it |
 | --- | --- |
 | [RESULT.md](docs/RESULT.md) | One page: what survives, and what this does and does not show |
+| [report.html](docs/report.html) | The result and all notebooks on one page, to download and share |
 | [RESULTS.md](docs/RESULTS.md) | Every table, generated from the saved runs |
 | [EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) | The plan, fixed first, with dated changes |
 | [DATA_CARD.md](docs/DATA_CARD.md) | What is wrong with the data, and what was done about it |
@@ -59,6 +63,7 @@ startup-outcomes run crunchbase2013 outputs/cb2013        # honest scores on the
 startup-outcomes decompose crunchbase2013                 # the leakage decomposition
 startup-outcomes base-rates crunchbase2013                # how often companies raise again, as a CSV
 startup-outcomes report                                   # rebuild docs/RESULTS.md
+startup-outcomes html                                     # rebuild docs/report.html
 ```
 
 To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
@@ -75,7 +80,7 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 | `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
 | `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |
 | `src/startup_outcomes/base_rates.py`, `flat.py`, `then_and_now.py` | Base rates and the two outside checks |
-| `src/startup_outcomes/figures.py`, `viz.py`, `report.py` | Figures and the generated results page |
+| `src/startup_outcomes/figures.py`, `viz.py`, `report.py`, `html_report.py` | Figures and the generated pages |
 
 ## Limits
 

@@ -123,3 +123,15 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   development. So the size of the leak depends on the year. The claim "boosting loses its lead" holds for
   2007 to 2009 only and is dropped from the headline.
 - **Not re-run, not tuned.** The predictions stay outside the repository; their SHA-256 is in the result.
+
+### 05:56 Outside checks, result page, cards (items 10, 13 and the stretch list)
+- **Second export** (`crunchbase_flat`, notebook 09, commit 955e2ca), run after the sealed test: honest ROC AUC
+  0.617 (0.608 to 0.627) for "raises again within 24 months of the first round", with the rows the file
+  cannot settle left out; 0.544 if they count as no and 0.666 if they count as yes. The leaky recipe on the
+  same file gives 0.762. One leaky column, the round types seen by 2014, lifts the honest score to 0.784.
+- **Then and now** (`crunchbase2013`, `ai_rounds_2021_2026`, notebook 10, commit 955e2ca): the stage mix is
+  close; follow-on rounds within 24 months are rarer in the recent AI sample at every stage. The sources
+  differ too much to say why. Descriptive only.
+- **Written:** `RESULT.md`, `MODEL_CARD.md`, `MODEL_INFO_SHEET.md`, `RELATED_WORK.md`, a new `README.md`, and a
+  self-contained `report.html`. A test checks that every three-decimal score quoted by hand is in the
+  generated tables, and another that links between pages work.

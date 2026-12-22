@@ -13,7 +13,7 @@ the saved runs; this page repeats only what is needed to use the model safely.
 - **Output:** a score for "raises a new round, is acquired or goes public within 24 months".
 - **Version:** the code is in `src/startup_outcomes/final.py`. No fitted model is published.
 - **Why this one:** neither gradient boosting nor a discrete-time hazard model beat it on the development
-  folds by the rule fixed in the [evaluation plan](EVALUATION_PLAN.md).
+  folds, by the rule fixed in the [evaluation plan](EVALUATION_PLAN.md).
 
 ## Intended use
 
@@ -30,18 +30,25 @@ the saved runs; this page repeats only what is needed to use the model safely.
 
 ## Performance
 
-<!-- sealed -->
+| Logistic regression | Average precision | ROC AUC | Brier score |
+| --- | ---: | ---: | ---: |
+| Development, mean of 2007 to 2009 | 0.552 (0.538 to 0.568) | 0.715 (0.706 to 0.724) | 0.209 (0.206 to 0.212) |
+| Sealed test, 2010 | 0.584 (0.567 to 0.599) | 0.741 (0.732 to 0.749) | 0.185 (0.182 to 0.188) |
+
+**Gradient boosting did better on the sealed year** (average precision 0.606, ROC AUC 0.762). Logistic regression
+stays *the* model of this card because it was chosen before that year was opened. Anyone building on this work
+should compare the two again on their own data.
 
 ## Where it is weaker
 
 - **Records that existed at the time.** On companies already in Crunchbase at the cutoff, development ROC AUC
-  is lower than for everyone by 0.027 (0.012 to 0.043).
+  is lower than for everyone by 0.027 (0.012 to 0.043). In the sealed year it is higher by 0.020.
 - **By sector.** Development ROC AUC runs from 0.66 (hardware and energy; health) to 0.79 (business services,
   including advertising).
 - **Missing information.** Companies with no recorded sector or country rarely have a recorded event. The
   model uses this, and it may reflect record-keeping rather than business.
-- **Probabilities.** Uncalibrated scores were too high in every development year, because events became rarer
-  over time.
+- **Probabilities.** Uncalibrated scores were too high in every test year. Part of the reason is that events became
+  rarer over time.
 
 ## Ethical notes
 

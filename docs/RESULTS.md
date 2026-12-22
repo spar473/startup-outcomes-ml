@@ -277,6 +277,35 @@ Gain in average precision from the investor track record, by how much of the his
 
 Rates are per company-year: a company at risk in all three years counts three times. The intervals allow for that.
 
+## Outside check: a second Crunchbase export
+
+*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 955e2ca; 2026-12-23.*
+
+On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say.
+
+| Version | Logistic regression | Gradient boosting |
+| --- | ---: | ---: |
+| Leaky recipe: totals, final status, random folds | 0.750 (0.742 to 0.758) | 0.762 (0.755 to 0.770) |
+| Honest, unknown rows dropped | 0.617 (0.608 to 0.627) | 0.617 (0.607 to 0.627) |
+| Honest, unknown counted as no | 0.544 (0.533 to 0.553) | 0.544 (0.533 to 0.553) |
+| Honest, unknown counted as yes | 0.666 (0.659 to 0.674) | 0.669 (0.661 to 0.676) |
+| Leaky: round types seen by 2014 added, unknown rows dropped | 0.784 (0.775 to 0.792) | 0.774 (0.765 to 0.783) |
+| Leaky: round types seen by 2014 added, unknown counted as no | 0.635 (0.626 to 0.644) | 0.638 (0.628 to 0.648) |
+| Leaky: round types seen by 2014 added, unknown counted as yes | 0.843 (0.837 to 0.848) | 0.843 (0.837 to 0.848) |
+
+## Then and now (descriptive only)
+
+*Dataset `crunchbase2013` (e29f66a87702), `ai_rounds_2021_2026` (02cfaf770304); `notebooks/10_then_and_now.ipynb`; commit 955e2ca; 2026-12-23.*
+
+Share of rounds followed by another within 24 months, Kaplan-Meier. The periods, sectors and ways of collecting differ, so the cause of a gap cannot be read from this. The recent file is by Fliar BI (CC BY-NC 4.0, DOI 10.17632/p53tv2j78f.1).
+
+| Stage of the round | 2008 to 2013, all sectors | 2021 to 2026, AI in the news |
+| --- | ---: | ---: |
+| Angel or seed | 0.362 (0.352 to 0.374) | 0.267 (0.240 to 0.292) |
+| Series A | 0.462 (0.447 to 0.477) | 0.315 (0.281 to 0.351) |
+| Series B | 0.458 (0.436 to 0.477) | 0.359 (0.308 to 0.411) |
+| Series C or later | 0.513 (0.488 to 0.535) | 0.412 (0.350 to 0.473) |
+
 ## Naive replication (leaky, not a result)
 
 *Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit fd8cac8; 2026-12-23.*

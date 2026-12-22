@@ -20,14 +20,14 @@ STYLE = """
 body { margin: 0; background: var(--page); color: var(--ink);
        font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
 main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-main > * { max-width: 44rem; } main > .wide { max-width: none; }
+main > * { max-width: 44rem; } main > .wide, main > section { max-width: none; }
 h1 { font-size: 1.9rem; line-height: 1.2; text-wrap: balance; } h2 { margin-top: 2.2rem; font-size: 1.3rem; }
 a { color: var(--link); } img { max-width: 100%; height: auto; }
 nav { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.5rem 0; font-size: .92rem; }
 nav ol { margin: 0; padding-left: 1.4rem; columns: 2 16rem; }
 .wide { overflow-x: auto; margin: 1rem 0; }
-table { border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .3rem .7rem; border-bottom: 1px solid var(--line); text-align: right; }
+table { border: 0; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .3rem .7rem; border: 0; white-space: nowrap; border-bottom: 1px solid var(--line); text-align: right; }
 th { font-weight: 600; } tbody th, td:first-child, th:first-child { text-align: left; }
 pre { white-space: pre-wrap; color: var(--muted); font-size: .82rem; }
 code { font-size: .9em; } section { border-top: 1px solid var(--line); margin-top: 3rem; }

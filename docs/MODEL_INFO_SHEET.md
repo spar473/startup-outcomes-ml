@@ -16,9 +16,10 @@ asks for the arguments that a model does not suffer from leakage.
 
 ## 2. The claim
 
-6. **What is claimed:** on Crunchbase 2013 data, most of the advantage of a flexible model in the usual
-   public-notebook setup comes from leakage. With features, labels and splits that respect time, the
-   ranking skill that is left is modest, and a logistic regression is as good as gradient boosting.
+6. **What is claimed:** on Crunchbase 2013 data, about a fifth to a third of the ranking skill above
+   chance in the usual public-notebook setup is leakage. With features, labels and splits that respect time,
+   ROC AUC falls from 0.806 to 0.693 (2007 to 2009) and 0.752 (sealed year 2010). Which model is best is not
+   stable from year to year.
 7. **Population and sample:** (a) venture-funded companies recorded by Crunchbase that are still private and
    active at a cutoff date. (b) All such companies in the snapshot at 31 December of 2005 to 2010: 2,028 to
    13,039 companies per cutoff.
@@ -71,7 +72,7 @@ asks for the arguments that a model does not suffer from leakage.
 | Share of rounds with no amount | Known at the time. Some amounts may have been filled in later |
 | Number of investors; track record of the best-connected investor | Counted from earlier rounds and exits only. Unrecorded investors are missing, not zero |
 | Company age | Founding date. Treated as missing when it is after the first round |
-| Category, country | Read from the 2013 snapshot and assumed not to have changed. **This is the weakest one:** the history is not in the data, and "unknown" goes with a low event rate |
+| Category, country | Read from the 2013 snapshot, because the history is not in the data. **This is the weakest one:** a blank is probably hindsight. Hiding blanks lowers development ROC AUC from 0.715 to 0.710 |
 
 Not used by any honest model: `funding_total_usd`, `funding_rounds`, `milestones`, `relationships`, final
 `status`, or anything else measured at the end of the data.
