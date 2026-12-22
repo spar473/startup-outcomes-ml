@@ -210,3 +210,7 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Reproduction:** `startup-outcomes decompose` gives the committed file digit for digit, and `registry` rebuilds
   the committed registry unchanged. A fresh clone with `constraints.txt` installs and passes all 200 tests of
   commit 3e63bb6 on Windows.
+
+### 08:25 Result page cut to one page
+- It had grown with every review to about 1,400 words. It now has one figure, two tables and short lists; what was
+  cut is still in the notebooks and in `RESULTS.md`. The development and sealed scores share one table.
