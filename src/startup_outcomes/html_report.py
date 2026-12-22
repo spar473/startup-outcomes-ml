@@ -27,7 +27,8 @@ nav { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.5rem 0; f
 nav ol { margin: 0; padding-left: 1.4rem; columns: 2 16rem; }
 .wide { overflow-x: auto; margin: 1rem 0; }
 table { border: 0; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .3rem .7rem; border: 0; white-space: nowrap; border-bottom: 1px solid var(--line); text-align: right; }
+th, td { padding: .3rem .7rem; border: 0; border-bottom: 1px solid var(--line);
+         white-space: nowrap; text-align: right; }
 th { font-weight: 600; } tbody th, td:first-child, th:first-child { text-align: left; }
 pre { white-space: pre-wrap; color: var(--muted); font-size: .82rem; }
 code { font-size: .9em; } section { border-top: 1px solid var(--line); margin-top: 3rem; }

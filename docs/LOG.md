@@ -135,3 +135,5 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Written:** `RESULT.md`, `MODEL_CARD.md`, `MODEL_INFO_SHEET.md`, `RELATED_WORK.md`, a new `README.md`, and a
   self-contained `report.html`. A test checks that every three-decimal score quoted by hand is in the
   generated tables, and another that links between pages work.
+- **Slip:** commit 53ac02d was pushed although ruff had failed on one over-long line, and before the full test
+  run. The next commit fixes the line, after ruff and the full suite passed.
