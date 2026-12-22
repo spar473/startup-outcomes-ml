@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "fd8cac8",
+  "commit": "9aaeb65",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -54,9 +54,9 @@
   {
    "model": "random_forest",
    "metric": "roc_auc",
-   "estimate": 0.7547063195,
+   "estimate": 0.7547060364,
    "lo": 0.7348791447,
-   "hi": 0.7733838396,
+   "hi": 0.7733834394,
    "variant": "all",
    "n_test": 6342
   },

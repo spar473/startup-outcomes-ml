@@ -157,3 +157,22 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Slip while fixing:** the first version of the new path in commit 6681b5b carried a wrong step name
   ("+ 24-month outcome label" for the step that changes the features). The numbers were right. Caught by looking
   at the figure, fixed in the next commit.
+
+### 07:10 Fourth independent review (read at a6ea56a), and the fixes
+- **Verdicts:** result page and README **FAIL** (wording); cards and related work, code, notebooks and figures,
+  tests PASS WITH NOTES. The reviewer rebuilt the fixed-question path, all five rules, the exit scores and the
+  sealed descriptions with their own feature and label code, and they match.
+- **"Half was leakage" needed its caveat.** It is the worst case: the leaky features already include the rounds
+  being predicted. The pages now show three shares side by side. On the recipe's own label boosting loses 35%
+  (31% to 38%) and logistic regression nothing; on the 24-month label 49% and 42%; without what fewer training
+  rows explain, 44% (41% to 46%) and 40% (38% to 43%).
+- **Exits.** "Sorting by total raised does as well" was too kind. A paired difference is new: on exits the model
+  trails that sort by 0.026 ROC AUC (0.003 to 0.045). A model trained on exits scores 0.668.
+- **Blank fields in the second export.** A blank state mostly means "not in the United States", so it no longer
+  counts as a blank. Blanks alone now give 0.594, not 0.611.
+- **Mid-year check** (declared first, `crunchbase2013`, notebook 11): asked on 30 June instead of 31 December,
+  the shares are 51% (48% to 53%) and 43% (41% to 45%). Year ends are not the reason.
+- **Tests.** The reviewer planted six bugs that the tests missed. All six are caught now.
+- **Also fixed:** three committed pages showed a local folder path; a test now forbids that. `constraints.txt`
+  records the exact versions. All notebooks were run again on one commit, 9aaeb65; the sealed result was only
+  read and its file did not change.

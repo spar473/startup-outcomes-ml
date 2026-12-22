@@ -45,7 +45,7 @@ should compare the two again on their own data.
 - **Records that existed at the time.** On companies already in Crunchbase at the cutoff, development ROC AUC
   is lower than for everyone by 0.027 (0.012 to 0.043). In the sealed year it is higher by 0.020.
 - **For exits.** On the development years ROC AUC is 0.723 for a new round but 0.601 for an acquisition or a
-  listing. Sorting by total money raised does as well for exits (0.627).
+  listing. Sorting by total money raised does better for exits (0.627).
 - **By sector.** Development ROC AUC runs from 0.63 (sector not recorded) and 0.66 (hardware and energy; health)
   to 0.79 (business services, including advertising).
 - **Missing information.** Companies with no recorded sector or country rarely have a recorded event. The
@@ -57,7 +57,7 @@ should compare the two again on their own data.
 
 - The features describe funding history, sector and place. Individual angel investors are counted by an id,
   like firms; no names or profiles of people are read.
-- Money already raised is the strongest signal, so the model favours companies that were already funded
+- By permutation importance, money already raised is the strongest signal, so the model favours companies that were already funded
   well. Used for selection, it would repeat past funding patterns.
 - Country is a feature. Lower scores outside the United States may reflect thinner records there or fewer
   events. The data cannot tell the two apart.

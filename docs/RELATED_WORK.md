@@ -35,5 +35,5 @@ rows over several years add L3.2.
 
 In a reproduction of civil-war prediction papers, Kapoor and Narayanan found that complex models stopped
 beating logistic regression once leakage was removed. This study saw the same on its development years, 2007 to
-2009, but not on the sealed year 2010, where gradient boosting was better. Training size is a likely reason
+2009, but not on the sealed year 2010, where gradient boosting was better. Training size is one possible reason
 ([notebook 11](../notebooks/11_questions_after_the_test.ipynb)).

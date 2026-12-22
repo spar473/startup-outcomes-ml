@@ -419,7 +419,7 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, bl
     """ROC AUC on the flat file: the leaky recipe, the honest one for each reading of the labels, and the
     honest one with a single leaky column added, with blanks hidden and with nothing but the blanks."""
     rows = [("Leaky recipe\n(final status, random folds)", naive)]
-    rows += [(f"Dated features only, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
+    rows += [(f"No later rounds used, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
     dropped = leak[leak["unknown"] == honest["unknown"].iloc[0]]
     rows.insert(2, ("The same, plus round types seen\nby 2014 (one leaky column)", dropped))
     rows += [(name.capitalize(), g) for name, g in blanks.groupby("version", sort=False)]
@@ -436,7 +436,7 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, bl
     ax.set_xlim(0.5, 1.0)
     ax.set_xlabel("ROC AUC (0.5 = chance)")
     ax.grid(axis="y", visible=False)
-    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Dated features only"),
+    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="No later rounds used"),
                Patch(color=viz.GREY, label="Blanks only")]
     marks = [Line2D([], [], color=viz.MUTED, linestyle="", marker=viz.MODEL_MARKERS[m],
                     label=viz.MODEL_NAMES[m]) for m in ("logistic", "boosting")]

@@ -1,5 +1,6 @@
 """Run every notebook top to bottom on synthetic data. This checks that they work, not what they say."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -30,3 +31,10 @@ def test_notebook_shows_provenance_first_and_no_rows(path):
         assert banned not in source, f"{path.name} uses {banned}"
     errors = [o for c in code for o in c.get("outputs", []) if o.output_type == "error"]
     assert not errors
+
+
+def test_no_committed_page_names_a_local_folder():
+    pages = [*NOTEBOOKS, *FOLDER.parent.glob("docs/*.md"), *FOLDER.parent.glob("docs/*.html"),
+             *FOLDER.parent.glob("docs/results/*.json"), FOLDER.parent / "README.md"]
+    local = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]|/home/\w+/")
+    assert [p.name for p in pages if local.search(p.read_text(encoding="utf-8"))] == []

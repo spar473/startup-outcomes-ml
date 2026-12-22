@@ -232,7 +232,7 @@ def flat_section(r: dict) -> str:
 
     honest, leak = auc(r["honest"]), auc(r["with_types_seen"])
     rows = pd.concat([auc(r["naive"]).assign(row="Leaky recipe: totals, final status, random folds"),
-                      honest.assign(row="Dated features only, " + honest["unknown"]),
+                      honest.assign(row="No later rounds used, " + honest["unknown"]),
                       leak.assign(row="Leaky: round types seen by 2014 added, " + leak["unknown"]),
                       *([auc(r["blanks"]).assign(row=lambda d: "Unknown rows dropped, " + d["version"])]
                         if "blanks" in r else [])])

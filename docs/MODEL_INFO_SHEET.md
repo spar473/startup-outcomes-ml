@@ -18,8 +18,9 @@ asks for the arguments that a model does not suffer from leakage.
 
 6. **What is claimed:** on Crunchbase 2013 data, the usual public-notebook setup scores a ROC AUC of 0.806. With
    features, labels and splits that respect time, the same model scores 0.693 (2007 to 2009) and 0.752 (sealed
-   year 2010). With the question held fixed on the same companies, leaks are about half of the ranking skill
-   above chance. Which model is best is not stable from year to year.
+   year 2010). On the same companies, the share of ranking skill above chance that is lost is
+   35% for boosting on the recipe's own label and 49% on the 24-month label. The second is a worst case: the
+   leaky features already include the rounds being predicted. Which model is best is not stable from year to year.
 7. **Population and sample:** (a) venture-funded companies recorded by Crunchbase that are still private and
    active at a cutoff date. (b) All such companies in the snapshot at 31 December of 2005 to 2010: 2,028 to
    13,039 companies per cutoff.

@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit e82b068; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -101,8 +101,10 @@ A negative share means that the honest score is the higher one.
 | --- | ---: |
 | boosting, leaky, same rows → boosting, honest | 0.35 (0.31 to 0.38) |
 | boosting, leaky, same rows and 24-month label → boosting, honest | 0.49 (0.46 to 0.51) |
+| boosting, leaky, same rows and 24-month label → boosting, honest, without the part due to fewer training rows | 0.44 (0.41 to 0.46) |
 | logistic, leaky, same rows → logistic, honest | -0.24 (-0.36 to -0.13) |
 | logistic, leaky, same rows and 24-month label → logistic, honest | 0.42 (0.40 to 0.44) |
+| logistic, leaky, same rows and 24-month label → logistic, honest, without the part due to fewer training rows | 0.40 (0.38 to 0.43) |
 | best replication (boosting) → best honest (logistic) | 0.32 (0.29 to 0.36) |
 
 The same steps in average precision. The label step changes the base rate, so compare only rows with the same label.
@@ -156,7 +158,7 @@ Average ROC AUC lost to each fix over every order of applying them (Shapley valu
 
 ## Honest model ladder (development folds)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit 6681b5b; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 | Mean over test cutoffs | Base rate | Logistic regression | Gradient boosting | Discrete-time hazard |
 | --- | ---: | ---: | ---: | ---: |
@@ -206,7 +208,7 @@ Change in average precision when one group of features is added to the base set:
 
 ## Calibration (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 A gap is the average distance between predicted and observed within ten bins of scores.
 
@@ -234,7 +236,7 @@ Precision of the top tenth of scores, and the same scores restated for a 1.9% ba
 
 ## Robustness (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 By what was on file at the cutoff:
 
@@ -278,7 +280,7 @@ Gain in average precision from the investor track record, by how much of the his
 
 ## Base rates by stage: US-heavy Crunchbase data, outside view only
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/08_base_rates_outside_view.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/08_base_rates_outside_view.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 | Highest stage so far | New round in 24 months | Acquired or listed in 24 months |
 | --- | ---: | ---: |
@@ -292,7 +294,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Follow-up questions, asked after the sealed test
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit e82b068; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 Nothing here changed the model or the sealed result.
 
@@ -320,6 +322,15 @@ Development folds, each half of the label:
 | Acquired or listed: Sort by total raised | 0.119 (0.110 to 0.133) | 0.627 (0.611 to 0.643) | 1.695 (1.509 to 1.880) |
 | Acquired or listed: Logistic regression, trained on exits | 0.142 (0.131 to 0.158) | 0.668 (0.652 to 0.684) | 2.189 (1.988 to 2.380) |
 
+Lead over sorting by total raised, on the same rows:
+
+| Judged on | Average precision | ROC AUC |
+| --- | ---: | ---: |
+| Any event (the study's label): Logistic regression | 0.125 (0.111 to 0.139) | 0.107 (0.097 to 0.118) |
+| New round: Logistic regression | 0.144 (0.129 to 0.157) | 0.137 (0.125 to 0.148) |
+| Acquired or listed: Logistic regression | -0.009 (-0.019 to 0.002) | -0.026 (-0.045 to -0.003) |
+| Acquired or listed: Logistic regression, trained on exits | 0.023 (0.011 to 0.036) | 0.041 (0.023 to 0.059) |
+
 ROC AUC on 2009 by number of training rows (default settings; the range is the middle 95% of random training sets, and the last row has only one):
 
 | Training rows | Gradient boosting | Boosting minus logistic | Logistic regression |
@@ -328,6 +339,15 @@ ROC AUC on 2009 by number of training rows (default settings; the range is the m
 | 3,000 | 0.700 (0.685 to 0.713) | -0.020 (-0.034 to -0.003) | 0.720 (0.707 to 0.732) |
 | 6,000 | 0.714 (0.703 to 0.723) | -0.010 (-0.021 to 0.000) | 0.724 (0.717 to 0.731) |
 | 11,660 | 0.724 (0.724 to 0.724) | -0.002 (-0.002 to -0.002) | 0.726 (0.726 to 0.726) |
+
+The fixed-question comparison on 30 June instead of 31 December (20,831 rows, 2007 to 2009; default settings). Share of skill above chance that is lost: boosting 51% (48% to 53%); logistic 43% (41% to 45%).
+
+| Model | Average precision | ROC AUC | Top-decile lift |
+| --- | ---: | ---: | ---: |
+| boosting, leaky | 0.762 (0.750 to 0.775) | 0.870 (0.863 to 0.876) | 2.489 (2.415 to 2.555) |
+| boosting, honest | 0.519 (0.505 to 0.536) | 0.683 (0.674 to 0.692) | 1.780 (1.717 to 1.845) |
+| logistic, leaky | 0.748 (0.735 to 0.761) | 0.850 (0.843 to 0.857) | 2.467 (2.395 to 2.538) |
+| logistic, honest | 0.537 (0.522 to 0.554) | 0.700 (0.691 to 0.709) | 1.864 (1.807 to 1.939) |
 
 The saved sealed predictions, described further. No model was fitted:
 
@@ -347,25 +367,25 @@ The saved sealed predictions, described further. No model was fitted:
 
 ## Outside check: a second Crunchbase export
 
-*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit e82b068; 2026-12-23.*
+*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say. Market, place and founding date are as the file states them in 2014, so a blank is probably hindsight.
 
 | Version | Logistic regression | Gradient boosting |
 | --- | ---: | ---: |
 | Leaky recipe: totals, final status, random folds | 0.750 (0.742 to 0.758) | 0.762 (0.755 to 0.770) |
-| Dated features only, unknown rows dropped | 0.617 (0.608 to 0.627) | 0.617 (0.607 to 0.627) |
-| Dated features only, unknown counted as no | 0.544 (0.533 to 0.553) | 0.544 (0.533 to 0.553) |
-| Dated features only, unknown counted as yes | 0.666 (0.659 to 0.674) | 0.669 (0.661 to 0.676) |
+| No later rounds used, unknown rows dropped | 0.617 (0.608 to 0.627) | 0.617 (0.607 to 0.627) |
+| No later rounds used, unknown counted as no | 0.544 (0.533 to 0.553) | 0.544 (0.533 to 0.553) |
+| No later rounds used, unknown counted as yes | 0.666 (0.659 to 0.674) | 0.669 (0.661 to 0.676) |
 | Leaky: round types seen by 2014 added, unknown rows dropped | 0.784 (0.775 to 0.792) | 0.774 (0.765 to 0.783) |
 | Leaky: round types seen by 2014 added, unknown counted as no | 0.635 (0.626 to 0.644) | 0.638 (0.628 to 0.648) |
 | Leaky: round types seen by 2014 added, unknown counted as yes | 0.843 (0.837 to 0.848) | 0.843 (0.837 to 0.848) |
 | Unknown rows dropped, blank fields filled in | 0.565 (0.556 to 0.576) | 0.589 (0.578 to 0.598) |
-| Unknown rows dropped, only which fields are blank | 0.611 (0.603 to 0.621) | 0.607 (0.599 to 0.617) |
+| Unknown rows dropped, only which fields are blank | 0.594 (0.586 to 0.603) | 0.594 (0.586 to 0.603) |
 
 ## Then and now (descriptive only)
 
-*Dataset `crunchbase2013` (e29f66a87702), `ai_rounds_2021_2026` (02cfaf770304); `notebooks/10_then_and_now.ipynb`; commit 955e2ca; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702), `ai_rounds_2021_2026` (02cfaf770304); `notebooks/10_then_and_now.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 Share of rounds followed by another within 24 months, Kaplan-Meier. The periods, sectors and ways of collecting differ, so the cause of a gap cannot be read from this. The recent file is by Fliar BI (CC BY-NC 4.0, DOI 10.17632/p53tv2j78f.1).
 
@@ -378,7 +398,7 @@ Share of rounds followed by another within 24 months, Kaplan-Meier. The periods,
 
 ## Naive replication (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 | Model and label | Average precision | ROC AUC | Base rate | Accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -393,7 +413,7 @@ Boosting ROC AUC over ten random 80/20 splits: 0.788 to 0.816, mean 0.802.
 
 ## Survivorship demo (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit 9aaeb65; 2026-12-23.*
 
 One model trained on the 923-company file, which leaves out operating companies:
 

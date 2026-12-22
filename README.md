@@ -6,8 +6,9 @@ was known at the time?
 ![Leaky and honest scores for two models](docs/figures/07_decomposition_with_sealed.png)
 
 **The usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013. Tested honestly, the same model
-scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year.** With the question held fixed, leaks were about half
-of the apparent skill above chance. What is left mostly predicts the next funding round, not an exit.
+scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year.** On the same companies, boosting loses 35%
+of its apparent skill above chance when judged on the recipe's own question, and 49% on this study's 24-month
+question, which is the worst case. What is left mostly predicts the next funding round. It is much weaker on exits.
 
 **Start here:** [the one-page result](docs/RESULT.md).
 
@@ -19,7 +20,7 @@ removes one habit at a time, and shows what is left.
 
 - **Point-in-time features.** They come from events dated strictly before the prediction date, and tests change
   every later event to check that nothing moves. Sector and country are the exception: the data only has them
-  as of 2013, and the result page measures what that costs.
+  as of 2013. The result page measures what blank ones give away; it cannot tell whether a filled-in one changed.
 - **Fixed 24-month outcome.** Did the company raise again, get acquired or go public? Dates whose window runs
   past the end of the data are refused.
 - **Walk-forward testing.** A model is trained only on years whose outcomes were already known.
