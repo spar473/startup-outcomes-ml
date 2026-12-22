@@ -196,6 +196,10 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
         leaky, honest = auc[replace(PATH[0][1], learner=m).key], auc[replace(PATH[-1][1], learner=m).key]
         lost.append({"from": f"{m}, leaky, same rows", "to": f"{m}, honest",
                      **_summary((leaky - honest) / (leaky - 0.5))})
+        # That share also changes the label on the way. This one keeps the recipe's own label at both ends.
+        own = auc[Cell("as_of_cutoff", "final_status", "walk_forward", m).key]
+        lost.append({"from": f"{m}, leaky, same rows and final-status label",
+                     "to": f"{m}, honest, final-status label", **_summary((leaky - own) / (leaky - 0.5))})
 
         def col(features, label, split, learner=m):
             return auc[Cell(features, label, split, learner).key]

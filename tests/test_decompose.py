@@ -132,3 +132,12 @@ def test_naive_table_covers_both_definitions_of_failure(tables):
     t = naive_table(tables, n_boot=10)
     assert set(t["variant"]) == {"all", "resolved"}
     assert set(t["model"]) == {"logistic", "random_forest", "boosting"}
+
+
+def test_share_lost_on_the_recipes_label_keeps_that_label_at_both_ends(result):
+    grid = result["grid"].query("metric == 'roc_auc'").set_index("cell")["estimate"]
+    lost = result["skill_lost"].drop_duplicates("from").set_index("from")["estimate"]
+    for m in dc.LEARNERS:
+        leaky = grid[f"snapshot|final_status|random_rows|{m}"]
+        honest = grid[f"as_of_cutoff|final_status|walk_forward|{m}"]
+        assert abs(lost[f"{m}, leaky, same rows and final-status label"] - (leaky - honest) / (leaky - 0.5)) < 1e-9
