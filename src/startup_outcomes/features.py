@@ -49,7 +49,7 @@ class View:
     """What was known strictly before cutoff t."""
 
     t: pd.Timestamp
-    companies: pd.DataFrame  # company_id, category, country, founded_at (NaT if >= t)
+    companies: pd.DataFrame  # company_id, category, country, region, founded_at (NaT if >= t)
     rounds: pd.DataFrame
     investments: pd.DataFrame
     exits: pd.DataFrame  # company_id, date, kind ('acquired' | 'ipo' | 'closed')
@@ -61,7 +61,8 @@ def view_before(tables: Tables, t) -> View:
     investments = tables.investments.merge(
         rounds[["round_id"]], on="round_id", how="inner"
     )  # an investment is known when its round is
-    companies = tables.companies[["company_id", "category", "country", "founded_at", "closed_at"]]
+    known = ["company_id", "category", "country", "region", "founded_at", "closed_at"]
+    companies = tables.companies[[c for c in known if c in tables.companies]]
     companies = companies.assign(
         founded_at=companies["founded_at"].where(companies["founded_at"] < t),
     )

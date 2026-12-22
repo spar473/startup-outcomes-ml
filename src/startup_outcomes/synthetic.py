@@ -108,6 +108,7 @@ def generate(n_companies: int = 2500, seed: int = 7) -> dict[str, pd.DataFrame]:
         lag = pd.to_timedelta(np.round(lag_rng.exponential(250, len(dates))), unit="D")
         return (pd.to_datetime(dates).fillna(start) + lag).clip(upper=DATA_END).dt.date.astype(str)
 
+    obj["region"] = lag_rng.choice(["SF Bay", "New York", "Boston", "Other"], len(obj))
     fr["created_at"] = recorded(fr["funded_at"])
     obj["created_at"] = recorded(obj["id"].map(fr.groupby("object_id")["funded_at"].min()))
     return {

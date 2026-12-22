@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 
 from .bootstrap import weighted_metrics
-from .features import features_as_of
+from .features import features_as_of, view_before
+from .features_extra import extra_features
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, labels_at
 from .models import LADDER
@@ -28,7 +29,7 @@ def reliability(y, p, bins: int = 10) -> pd.DataFrame:
 
 
 def panel(tables: Tables, cutoffs, horizon_months: int = HORIZON_MONTHS, *,
-          unseal: bool = False) -> pd.DataFrame:
+          extras: bool = False, unseal: bool = False) -> pd.DataFrame:
     """Stack (company, cutoff) rows with features and labels. Refuses the sealed cutoff and anything
     later; only the final test passes `unseal=True`."""
     if not unseal:
@@ -37,6 +38,8 @@ def panel(tables: Tables, cutoffs, horizon_months: int = HORIZON_MONTHS, *,
     for t in cutoffs:
         X = features_as_of(tables, t)
         y = labels_at(tables, t, horizon_months)
+        if extras:
+            X = X.join(extra_features(view_before(tables, t), X.index))
         parts.append(X.join(y).assign(cutoff=pd.Timestamp(t)))
     return pd.concat(parts).reset_index()
 

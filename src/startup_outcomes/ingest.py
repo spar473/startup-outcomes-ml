@@ -44,9 +44,10 @@ REQUIRED_COLUMNS: dict[str, list[str]] = {
 }
 
 
-# When Crunchbase created each record. Read if present, for audits of backfilling only: these
-# columns are never features. Files without them still load.
-RECORDED_COLUMN = {"objects.csv": "created_at", "funding_rounds.csv": "created_at"}
+# Read if present. `created_at` is when Crunchbase created the record: for audits of backfilling only,
+# never a feature. `region` is a candidate feature with the same caveat as country (a 2013 value).
+# Files without them still load.
+OPTIONAL_COLUMNS = {"objects.csv": ["created_at", "region"], "funding_rounds.csv": ["created_at"]}
 
 
 class SchemaError(ValueError):
@@ -112,7 +113,7 @@ def load(data_dir: str | Path) -> Tables:
     check_schema(data_dir)
 
     def read(name: str) -> pd.DataFrame:
-        wanted = {*REQUIRED_COLUMNS[name], RECORDED_COLUMN.get(name)}
+        wanted = {*REQUIRED_COLUMNS[name], *OPTIONAL_COLUMNS.get(name, [])}
         return pd.read_csv(data_dir / name, usecols=lambda c: c in wanted, low_memory=False,
                            dtype=dict.fromkeys(ID_COLUMNS, str))
 
@@ -131,6 +132,7 @@ def load(data_dir: str | Path) -> Tables:
             "founded_at": _dates(obj["founded_at"]),
             "closed_at": _dates(obj["closed_at"]),
             "recorded_at": recorded(obj),
+            "region": obj["region"].fillna("unknown") if "region" in obj else "unknown",
         }
     ).reset_index(drop=True)
     snapshot = pd.DataFrame(
