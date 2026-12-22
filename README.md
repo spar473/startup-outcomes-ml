@@ -5,10 +5,9 @@ was known at the time?
 
 ![Leaky and honest scores for two models](docs/figures/07_decomposition_with_sealed.png)
 
-**Most of the skill survives, but less than the usual recipe shows.** A replication of the usual
-public-notebook recipe on Crunchbase 2013 scores a ROC AUC of 0.806. When the model may only use what was known
-at the time, the same model scores 0.693 on average over 2007 to 2009 and 0.752 on a sealed test year. About a
-fifth to a third of the apparent skill above chance was leakage.
+**The usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013. Tested honestly, the same model
+scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year.** With the question held fixed, leaks were about half
+of the apparent skill above chance. What is left mostly predicts the next funding round, not an exit.
 
 **Start here:** [the one-page result](docs/RESULT.md).
 
@@ -18,14 +17,16 @@ Public notebooks on this kind of data can share three habits: features measured 
 success read from the final status, and a random train/test split. This repository repeats that recipe,
 removes one habit at a time, and shows what is left.
 
-- **Point-in-time features.** Every feature comes from events dated strictly before the prediction date.
-  Tests change every later event and check that nothing moves.
+- **Point-in-time features.** They come from events dated strictly before the prediction date, and tests change
+  every later event to check that nothing moves. Sector and country are the exception: the data only has them
+  as of 2013, and the result page measures what that costs.
 - **Fixed 24-month outcome.** Did the company raise again, get acquired or go public? Dates whose window runs
   past the end of the data are refused.
 - **Walk-forward testing.** A model is trained only on years whose outcomes were already known.
 - **A sealed test year.** 2010 was held back and scored once, after every choice was fixed.
-- **Two independent checks.** A red team tried to leak the future into the features, and a reviewer checked the
-  numbers with their own code. Their findings are in the [work log](docs/LOG.md).
+- **Checked by separate AI agents.** One tried to leak the future into the features. Another reviewed the work
+  three times with its own code, and failed parts of it each time. The fixes are in the
+  [work log](docs/LOG.md). No outside person has reviewed this yet.
 
 ## Read more
 
@@ -43,8 +44,8 @@ removes one habit at a time, and shows what is left.
 
 The notebooks in [`notebooks/`](notebooks) run in order and show aggregates only:
 registry and audit (01), naive replication (02), leakage decomposition (03), model ladder (04), calibration
-(05), error analysis (06), sealed test (07), base rates (08), a second Crunchbase export (09), and recent AI
-rounds (10).
+(05), error analysis (06), sealed test (07), base rates (08), a second Crunchbase export (09), recent AI
+rounds (10), and follow-up questions asked after the sealed test (11).
 
 ## Run it
 
@@ -80,6 +81,7 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 | `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
 | `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |
 | `src/startup_outcomes/base_rates.py`, `flat.py`, `then_and_now.py` | Base rates and the two outside checks |
+| `src/startup_outcomes/followup.py` | Questions asked after the sealed test |
 | `src/startup_outcomes/figures.py`, `viz.py`, `report.py`, `html_report.py` | Figures and the generated pages |
 
 ## Limits

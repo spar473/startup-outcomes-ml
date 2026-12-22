@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 6681b5b; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -86,12 +86,23 @@ The rows above the last one are **leaky**: they are explained, never claimed. RO
 | + no company in both train and test | 0.750 (0.742 to 0.758) | 0.744 (0.736 to 0.753) |
 | Walk-forward in time instead | 0.693 (0.683 to 0.701) | 0.707 (0.698 to 0.716) |
 
+**The same question throughout.** The path above also changes the question, and the 24-month label is easier to rank, which hides part of the loss. Here the label and the rows stay fixed:
+
+| Step | Gradient boosting | Logistic regression |
+| --- | ---: | ---: |
+| Features from the end of the data, random split | 0.874 (0.868 to 0.880) | 0.856 (0.849 to 0.863) |
+| + 24-month outcome label | 0.765 (0.756 to 0.773) | 0.747 (0.738 to 0.755) |
+| + no company in both train and test | 0.750 (0.742 to 0.758) | 0.744 (0.736 to 0.753) |
+| Walk-forward in time instead | 0.693 (0.683 to 0.701) | 0.707 (0.698 to 0.716) |
+
 A negative share means that the honest score is the higher one.
 
 | From → to | Share of skill above chance that is lost |
 | --- | ---: |
 | boosting, leaky, same rows → boosting, honest | 0.35 (0.31 to 0.38) |
+| boosting, leaky, same rows and 24-month label → boosting, honest | 0.49 (0.46 to 0.51) |
 | logistic, leaky, same rows → logistic, honest | -0.24 (-0.36 to -0.13) |
+| logistic, leaky, same rows and 24-month label → logistic, honest | 0.42 (0.40 to 0.44) |
 | best replication (boosting) → best honest (logistic) | 0.32 (0.29 to 0.36) |
 
 The same steps in average precision. The label step changes the base rate, so compare only rows with the same label.
@@ -145,7 +156,7 @@ Average ROC AUC lost to each fix over every order of applying them (Shapley valu
 
 ## Honest model ladder (development folds)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit fd8cac8; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit 6681b5b; 2026-12-23.*
 
 | Mean over test cutoffs | Base rate | Logistic regression | Gradient boosting | Discrete-time hazard |
 | --- | ---: | ---: | ---: | ---: |
@@ -279,9 +290,74 @@ Gain in average precision from the investor track record, by how much of the his
 
 Rates are per company-year: a company at risk in all three years counts three times. The intervals allow for that.
 
+## Follow-up questions, asked after the sealed test
+
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 6681b5b; 2026-12-23.*
+
+Nothing here changed the model or the sealed result.
+
+Development folds, model against sorting by one column:
+
+| Score | Average precision | ROC AUC | Top-decile lift |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 0.552 (0.538 to 0.568) | 0.715 (0.706 to 0.724) | 1.940 (1.869 to 2.007) |
+| Gradient boosting | 0.542 (0.527 to 0.557) | 0.705 (0.696 to 0.713) | 1.928 (1.858 to 1.995) |
+| Sort by total raised | 0.427 (0.413 to 0.442) | 0.608 (0.598 to 0.618) | 1.401 (1.326 to 1.473) |
+| Sort by last round size | 0.399 (0.387 to 0.412) | 0.588 (0.578 to 0.598) | 1.278 (1.206 to 1.352) |
+| Sort by most recent round | 0.407 (0.396 to 0.420) | 0.603 (0.594 to 0.612) | 1.229 (1.163 to 1.286) |
+| Sort by number of investors | 0.428 (0.415 to 0.443) | 0.614 (0.604 to 0.623) | 1.500 (1.427 to 1.571) |
+| Sort by stage | 0.390 (0.379 to 0.402) | 0.580 (0.571 to 0.590) | 1.310 (1.252 to 1.370) |
+
+Development folds, each half of the label:
+
+| Judged on | Average precision | ROC AUC | Top-decile lift |
+| --- | ---: | ---: | ---: |
+| Any event (the study's label): Logistic regression | 0.552 (0.538 to 0.568) | 0.715 (0.706 to 0.724) | 1.940 (1.869 to 2.007) |
+| Any event (the study's label): Sort by total raised | 0.427 (0.413 to 0.442) | 0.608 (0.598 to 0.618) | 1.401 (1.326 to 1.473) |
+| New round: Logistic regression | 0.484 (0.469 to 0.500) | 0.723 (0.713 to 0.732) | 2.099 (2.015 to 2.181) |
+| New round: Sort by total raised | 0.340 (0.327 to 0.353) | 0.586 (0.575 to 0.596) | 1.372 (1.285 to 1.461) |
+| Acquired or listed: Logistic regression | 0.110 (0.102 to 0.121) | 0.601 (0.582 to 0.619) | 1.559 (1.371 to 1.742) |
+| Acquired or listed: Sort by total raised | 0.119 (0.110 to 0.133) | 0.627 (0.611 to 0.643) | 1.695 (1.509 to 1.880) |
+| Acquired or listed: Logistic regression, trained on exits | 0.142 (0.131 to 0.158) | 0.668 (0.652 to 0.684) | 2.189 (1.988 to 2.380) |
+
+ROC AUC on 2009 by number of training rows (default settings; the range is the middle 95% of random training sets, and the last row has only one):
+
+| Training rows | Gradient boosting | Boosting minus logistic | Logistic regression |
+| --- | ---: | ---: | ---: |
+| 1,500 | 0.676 (0.650 to 0.693) | -0.031 (-0.056 to -0.009) | 0.707 (0.691 to 0.721) |
+| 3,000 | 0.700 (0.685 to 0.713) | -0.020 (-0.034 to -0.003) | 0.720 (0.707 to 0.732) |
+| 6,000 | 0.714 (0.703 to 0.723) | -0.010 (-0.021 to 0.000) | 0.724 (0.717 to 0.731) |
+| 11,660 | 0.724 (0.724 to 0.724) | -0.002 (-0.002 to -0.002) | 0.726 (0.726 to 0.726) |
+
+The saved sealed predictions, described further. No model was fitted:
+
+| Companies and score | Average precision | ROC AUC | Top-decile lift | Base rate |
+| --- | ---: | ---: | ---: | ---: |
+| Everyone (n = 13,039): Logistic regression | 0.584 (0.567 to 0.599) | 0.741 (0.732 to 0.749) | 2.176 (2.097 to 2.262) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Gradient boosting | 0.606 (0.589 to 0.622) | 0.762 (0.753 to 0.770) | 2.212 (2.131 to 2.286) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Sort by total raised | 0.413 (0.398 to 0.427) | 0.598 (0.587 to 0.607) | 1.419 (1.345 to 1.498) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Sort by last round size | 0.377 (0.364 to 0.390) | 0.573 (0.563 to 0.583) | 1.230 (1.149 to 1.314) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Sort by most recent round | 0.452 (0.437 to 0.467) | 0.667 (0.657 to 0.678) | 1.468 (1.384 to 1.550) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Sort by number of investors | 0.439 (0.425 to 0.453) | 0.629 (0.619 to 0.638) | 1.685 (1.614 to 1.760) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): Sort by stage | 0.388 (0.377 to 0.399) | 0.589 (0.580 to 0.598) | 1.468 (1.393 to 1.541) | 0.328 (0.320 to 0.336) |
+| Sector and country filled in (n = 11,779): Logistic regression | 0.592 (0.574 to 0.609) | 0.725 (0.715 to 0.735) | 2.035 (1.962 to 2.117) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Gradient boosting | 0.613 (0.596 to 0.629) | 0.748 (0.738 to 0.757) | 2.062 (1.997 to 2.148) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Sort by total raised | 0.434 (0.418 to 0.448) | 0.592 (0.581 to 0.603) | 1.374 (1.297 to 1.452) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Sort by last round size | 0.399 (0.385 to 0.412) | 0.568 (0.556 to 0.578) | 1.184 (1.109 to 1.265) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Sort by most recent round | 0.471 (0.456 to 0.487) | 0.661 (0.650 to 0.672) | 1.415 (1.343 to 1.489) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Sort by number of investors | 0.458 (0.444 to 0.472) | 0.621 (0.610 to 0.630) | 1.612 (1.535 to 1.686) | 0.353 (0.344 to 0.361) |
+| Sector and country filled in (n = 11,779): Sort by stage | 0.409 (0.396 to 0.420) | 0.583 (0.573 to 0.592) | 1.392 (1.324 to 1.459) | 0.353 (0.344 to 0.361) |
+| Sector or country blank (n = 1,260): Logistic regression | 0.156 (0.120 to 0.213) | 0.626 (0.570 to 0.677) | 1.983 (1.327 to 2.667) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Gradient boosting | 0.220 (0.156 to 0.299) | 0.638 (0.581 to 0.689) | 2.500 (1.765 to 3.214) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Sort by total raised | 0.105 (0.085 to 0.131) | 0.556 (0.502 to 0.608) | 1.207 (0.642 to 1.810) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Sort by last round size | 0.104 (0.083 to 0.129) | 0.557 (0.504 to 0.609) | 1.034 (0.522 to 1.600) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Sort by most recent round | 0.141 (0.108 to 0.187) | 0.627 (0.573 to 0.675) | 1.724 (1.121 to 2.322) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Sort by number of investors | 0.124 (0.095 to 0.165) | 0.586 (0.531 to 0.639) | 1.804 (1.195 to 2.438) | 0.092 (0.077 to 0.106) |
+| Sector or country blank (n = 1,260): Sort by stage | 0.110 (0.087 to 0.141) | 0.550 (0.495 to 0.608) | 1.689 (1.131 to 2.292) | 0.092 (0.077 to 0.106) |
+
 ## Outside check: a second Crunchbase export
 
-*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 955e2ca; 2026-12-23.*
+*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 6681b5b; 2026-12-23.*
 
 On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say. Market, place and founding date are as the file states them in 2014, so a blank is probably hindsight.
 
@@ -294,6 +370,8 @@ On the day of the first round, will the company raise again within 24 months? RO
 | Leaky: round types seen by 2014 added, unknown rows dropped | 0.784 (0.775 to 0.792) | 0.774 (0.765 to 0.783) |
 | Leaky: round types seen by 2014 added, unknown counted as no | 0.635 (0.626 to 0.644) | 0.638 (0.628 to 0.648) |
 | Leaky: round types seen by 2014 added, unknown counted as yes | 0.843 (0.837 to 0.848) | 0.843 (0.837 to 0.848) |
+| Unknown rows dropped, blank fields filled in | 0.565 (0.556 to 0.576) | 0.589 (0.578 to 0.598) |
+| Unknown rows dropped, only which fields are blank | 0.611 (0.603 to 0.621) | 0.607 (0.599 to 0.617) |
 
 ## Then and now (descriptive only)
 

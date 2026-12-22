@@ -6,9 +6,10 @@ the saved runs; this page repeats only what is needed to use the model safely.
 ## The model
 
 - **What it is:** a logistic regression (scikit-learn) with median imputation, missing-value flags, scaling and
-  one-hot encoding. Isotonic calibration, fitted on the last training cutoff, is applied when a probability
-  is needed rather than a ranking.
-- **Input:** thirteen features of a company, all built from events dated before a cutoff
+  one-hot encoding. Isotonic calibration, fitted on the last training cutoff, is optional. It helped in
+  2009. On the sealed year it did not clearly improve the Brier score and cost 0.014 average precision.
+- **Input:** thirteen features of a company. Eleven are built from events dated before a cutoff; sector and
+  country are read from the 2013 snapshot
   ([list and reasons](MODEL_INFO_SHEET.md#5-is-every-feature-legitimate)).
 - **Output:** a score for "raises a new round, is acquired or goes public within 24 months".
 - **Version:** the code is in `src/startup_outcomes/final.py`. No fitted model is published.
@@ -43,8 +44,10 @@ should compare the two again on their own data.
 
 - **Records that existed at the time.** On companies already in Crunchbase at the cutoff, development ROC AUC
   is lower than for everyone by 0.027 (0.012 to 0.043). In the sealed year it is higher by 0.020.
-- **By sector.** Development ROC AUC runs from 0.66 (hardware and energy; health) to 0.79 (business services,
-  including advertising).
+- **For exits.** On the development years ROC AUC is 0.723 for a new round but 0.601 for an acquisition or a
+  listing. Sorting by total money raised does as well for exits (0.627).
+- **By sector.** Development ROC AUC runs from 0.63 (sector not recorded) and 0.66 (hardware and energy; health)
+  to 0.79 (business services, including advertising).
 - **Missing information.** Companies with no recorded sector or country rarely have a recorded event. The
   model uses this, and it may reflect record-keeping rather than business.
 - **Probabilities.** Uncalibrated scores were too high in every test year. Part of the reason is that events became
@@ -52,7 +55,9 @@ should compare the two again on their own data.
 
 ## Ethical notes
 
-- The features describe funding history, sector and place. No data about people is read.
+- The features describe funding history, sector and place. Individual angel investors are counted by an id,
+  like firms; no names or profiles of people are read.
 - Money already raised is the strongest signal, so the model favours companies that were already funded
   well. Used for selection, it would repeat past funding patterns.
-- Country is a feature. Lower scores outside the United States partly reflect thinner records there.
+- Country is a feature. Lower scores outside the United States may reflect thinner records there or fewer
+  events. The data cannot tell the two apart.

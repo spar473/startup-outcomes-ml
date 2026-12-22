@@ -26,13 +26,14 @@ rows over several years add L3.2.
 | L1.2 Preprocessing on train and test together | No | Imputation, scaling and encoding are fitted inside the training pipeline |
 | L1.3 Feature selection on train and test | No | Features were chosen on the development folds, so those scores are slightly flattered. The sealed test is the check |
 | L1.4 Duplicates | No | Exact duplicate rounds are merged; one row per company and cutoff |
-| L2 Features that are not legitimate | **Yes:** totals and counts from December 2013 | Only events dated before the cutoff |
+| L2 Features that are not legitimate | **Yes:** totals and counts from December 2013 | Only events dated before the cutoff. Sector and country are read as of 2013, and a blank there is probably hindsight |
 | L3.1 Temporal leakage | **Yes:** a random split ignores time | Training label windows close on or before the test cutoff |
 | L3.2 Train and test not independent | When rows from several years are split at random | The same company can appear in earlier training years, as it would in real use. Notebook 3 measures the effect: about zero |
 | L3.3 Test set not from the population of interest | **Yes** in the 923-company file | Only partly solved: many records were added to Crunchbase after the cutoff. Notebook 6 re-scores the ones that already existed |
 
-## One result that rhymes with theirs
+## One result that does not carry over
 
 In a reproduction of civil-war prediction papers, Kapoor and Narayanan found that complex models stopped
-beating logistic regression once leakage was removed. This study finds the same pattern on startup data.
-That is two cases, not a law.
+beating logistic regression once leakage was removed. This study saw the same on its development years, 2007 to
+2009, but not on the sealed year 2010, where gradient boosting was better. Training size is a likely reason
+([notebook 11](../notebooks/11_questions_after_the_test.ipynb)).

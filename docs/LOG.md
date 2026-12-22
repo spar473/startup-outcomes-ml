@@ -137,3 +137,23 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   generated tables, and another that links between pages work.
 - **Slip:** commit 53ac02d was pushed although ruff had failed on one over-long line, and before the full test
   run. The next commit fixes the line, after ruff and the full suite passed.
+
+### 06:26 Third independent review (read at 39e98c1), and the fixes
+- **Verdicts:** sealed test PASS (the reviewer recomputed it from the saved predictions and got the same
+  numbers); then-and-now PASS; second-review fixes, figures, HTML report and tests PASS WITH NOTES;
+  **result page and README FAIL; cards and related work FAIL; second-export check FAIL.**
+- **Size of the leak.** The headline "a fifth to a third was leakage" compared different questions, companies
+  and years. New: the same 24-month question on the same rows from the first bar on (notebook 03). Leaks were
+  49% (46% to 51%) of boosting's skill above chance and 42% (40% to 44%) of logistic regression's.
+- **"Only what was known at the time" was wrong.** Sector and country come from the 2013 snapshot. All pages now
+  say so and give the sealed score without companies where one is blank: 0.725 logistic, 0.748 boosting.
+- **Second export.** Its 0.617 is mostly hindsight carried by blank fields: the blanks alone give 0.611, and
+  with blanks filled in the score is 0.565. Notebook 09, figure and pages now show this.
+- **Dropped claim still in three places** (boosting loses its lead): removed from notebook 03, its figure and
+  the related-work page.
+- **Wrong statement removed:** "no data about people is read". Investors who are people are counted by id.
+- **New questions answered** (notebook 11, added after the sealed test and declared in the plan first): the
+  model beats every one-column rule, it predicts funding and not exits, and boosting needs more rows.
+- **Slip while fixing:** the first version of the new path in commit 6681b5b carried a wrong step name
+  ("+ 24-month outcome label" for the step that changes the features). The numbers were right. Caught by looking
+  at the figure, fixed in the next commit.

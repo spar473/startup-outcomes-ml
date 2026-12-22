@@ -2,26 +2,33 @@
 
 ![ROC AUC after each fix, for two models](figures/07_decomposition_with_sealed.png)
 
-**Most of the skill survives, but less than the usual recipe shows.** The recipe of public notebooks scores a
-ROC AUC of 0.806 on Crunchbase 2013. When a model may only use what was known at the time, the same model
-scores 0.693 on average over 2007 to 2009, and 0.752 on a year held back until the end. About a fifth to a
-third of the apparent skill above chance was leakage.
+**The usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013. Tested honestly, the same model
+scores 0.693 on 2007 to 2009 and 0.752 on 2010, a year held back until the end.** What is left is real but
+modest, and it is mostly skill at predicting the next funding round, not a good outcome.
 
-The held-back year was kinder to the models than the development years, and it overturned one conclusion.
-Both are reported below as they came out.
+The first and last bars ask different questions, so their gap is not the size of the leak. With the question
+held fixed, on the same companies, **leaks were about half of the apparent skill above chance**: 49% (46% to 51%)
+for gradient boosting and 42% (40% to 44%) for logistic regression.
 
-## Where the difference goes
+![The same question throughout](figures/03_same_question.png)
 
-- **When features are measured matters most for flexible models.** The same features read at the end of the
-  data, not on the prediction date, add 0.075 to gradient boosting and 0.005 to logistic regression. Boosting
-  is better at finding a leak.
-- **A random split hides time.** Training only on the past costs boosting another 0.057. About a third of
-  that is simply having fewer rows to learn from.
-- **The usual label is a different question.** "Acquired or listed by the end of the data" rewards old
-  companies. The honest question is whether something happens in the next 24 months.
-- **Survivorship is a separate trap.** A model trained on a popular 923-company file, which leaves out
-  companies still operating, is right 79% of the time on that file when it predicts success. On all other
-  funded companies it is right 14% of the time.
+*"Honest" means that every dated event used is from before the prediction date. Sector and country are read
+from the 2013 file, because their history is not in the data.*
+
+## Where the score goes
+
+For gradient boosting, bar by bar in the first figure:
+
+- **Same recipe on the study's companies:** 0.806 to 0.794.
+- **Features as they stood on the prediction date:** down to 0.757.
+- **A 24-month outcome instead of "acquired or listed by the end of the data":** up to 0.765. This question is
+  easier to rank, which hides part of the leak.
+- **No company in both training and test:** down to 0.750.
+- **Training on the past only:** down to 0.693. About a third of this step is simply having fewer rows.
+
+A separate trap is who is in the data. A model trained on a popular 923-company file, which leaves out companies
+still operating, is right 79% of the time there when it predicts success, but 65% of that file are successes. On
+all other funded companies, where 8% are, it is right 14% of the time.
 
 ## The honest score
 
@@ -31,50 +38,57 @@ Of 13,039 funded companies at risk on 31 December 2010, 33% raised again, were a
 | Sealed test, scored once | Average precision | ROC AUC |
 | --- | ---: | ---: |
 | Base rate | 0.328 | 0.500 |
+| Best one-column rule: sort by most recent round | 0.452 (0.437 to 0.467) | 0.667 (0.657 to 0.678) |
 | **Logistic regression, chosen in advance** | **0.584 (0.567 to 0.599)** | **0.741 (0.732 to 0.749)** |
 | Gradient boosting | 0.606 (0.589 to 0.622) | 0.762 (0.753 to 0.770) |
 | Discrete-time hazard | 0.579 (0.562 to 0.595) | 0.737 (0.727 to 0.745) |
 
-- **In practice:** of the tenth of companies the chosen model scored highest, 71% had an event, against 33%
-  of all.
+- **In practice:** 71% of the tenth of companies that the chosen model scored highest had an event, against
+  33% of all.
+- **It predicts funding, not exits.** On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for being
+  acquired or listed. For exits, sorting companies by total money raised does as well (0.627).
 - **The choice of model did not hold.** On 2007 to 2009 boosting was no better than logistic regression, so the
-  rule fixed in advance picked the simpler one. On 2010 boosting was better by 0.022 average precision (0.014
-  to 0.031). The earliest year, with little training data, decided the choice.
-- **Probabilities ran high.** The chosen model was too optimistic in every test year: by 11 to 14 points in
-  2007 and 2008, 6 in 2009 and 3 in 2010. Recalibrating on the last training year removed most of the error in
-  2009 and overshot slightly in 2010.
+  rule fixed in advance picked the simpler one. On 2010 boosting was better by 0.022 average precision (0.014 to
+  0.031). Boosting needs more data: on one fixed test year it trails by 0.031 ROC AUC with 1,500 training rows
+  and by 0.002 with 11,660. The model for 2010 had 19,533.
+- **The line drawn in advance was not crossed.** The plan said that a sealed ROC AUC above 0.78 would mean that
+  leakage is not the main story. The three scores it named are 0.741, 0.752 and 0.734.
+- **Probabilities ran high** in every test year: by 11 to 14 points in 2007 and 2008, 6 in 2009 and 3 in 2010.
+  Recalibrating on the last training year helped in 2009. On 2010 it did not clearly improve the Brier score and
+  cost 0.014 average precision.
 
 ![Development and sealed scores](figures/07_sealed_scores.png)
 
-## What this shows, and what it does not
+## What to keep in mind
 
-- **It shows ranking skill for "something happens next", mostly more funding.** It does not show that the
-  companies picked were good investments. A down round or a cheap acquisition also counts.
-- **The strongest signals are money already raised and the size of the last round.** The model mostly finds
-  companies that investors had already backed well.
-- **If success were as rare as 1.9%,** the rate used by VCBench, the same top tenth would be right about 9% of
-  the time, not 71%.
-- **"Honest about time" is not the same as "available at the time".** Crunchbase filled in many records
-  later. In 2007 to 2009, companies already on file scored 0.027 lower than everyone; in 2010 they scored 0.020
-  higher. Part of the investor history was also typed in later, and without that part the feature no
-  longer helps.
-- **Year-to-year change is larger than the intervals.** They cover the luck of which companies were tested,
-  not of which year. One sealed year is one draw.
-- **The held-back year was not untouched.** The 2009 outcomes, used to choose the model, overlap the sealed
-  period by 12 months.
+- **An event is not a good investment.** A down round or a cheap acquisition also counts.
+- **Some hindsight is left.** Companies with no sector or country rarely have an event, probably because nobody
+  completed the profile of a company that went quiet. Without them the sealed ROC AUC is 0.725 for logistic
+  regression and 0.748 for boosting.
+- **Many records were typed in later.** In 2007 to 2009, companies already on file scored 0.027 lower than
+  everyone; in 2010, 0.020 higher. Counting only the investor history on file at the time, the feature built on it
+  no longer helps across all companies, though it still does for companies fully on file in 2009.
+- **One sealed year is one draw.** The intervals cover which companies were tested, not which year.
+- **The held-back year was not fully untouched.** The 2009 outcomes, used to choose the model, overlap the
+  sealed period by 12 months.
+- **If success were as rare as 1.9%,** the rate VCBench uses for its own, stricter definition, the same top tenth
+  would be right about 9% of the time. This assumes that the hit rates carry over.
 - **It is US-heavy data that ends in 2013.** It says nothing about New Zealand ventures or any live company.
 
-## A second look
+## A second look at another export
 
-On a later one-row-per-company Crunchbase export, the honest question is harder: on the day of its first
-round, will a company raise again within two years? The honest ROC AUC is 0.617. Adding one harmless-looking
-column, the round types the company has had, lifts it to 0.784, because the file also lists types from later
-rounds.
+A later Crunchbase file has one row per company. The question there: on the day of its first round, will a
+company raise again within two years? The honest ROC AUC is 0.617, and between 0.544 and 0.666 depending on how
+to count the 20% of companies for which the file cannot say. Most of even that is hindsight: knowing only which
+profile fields are blank gives 0.611, and with the blanks filled in the score is 0.565. One harmless-looking
+column, the round types a company has had, lifts it to 0.784, because the file also lists types from later
+rounds. Many of these companies are also in the main dataset.
 
 ## Check it
 
 All numbers come from [RESULTS.md](RESULTS.md), which names the notebook and commit behind each table. The
-design was fixed in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), with dated changes. The sealed test ran once, at
-commit 11345ee, on 23 December 2026. Data problems are in the [data card](DATA_CARD.md).
+design was fixed in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), with dated changes; it also says what was added
+after the sealed test. That test ran once, at commit 11345ee, on 23 December 2026. Data problems are in the
+[data card](DATA_CARD.md).
 
 *Data: Crunchbase 2013 Snapshot © 2013 (CC-BY).*

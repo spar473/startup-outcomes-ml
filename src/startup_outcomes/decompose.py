@@ -67,7 +67,8 @@ PATH = [
 # rank. This one asks the study's own question throughout. (Added after the third review.)
 SAME_QUESTION = [
     ("Features from the end of the data, random split", Cell("snapshot", "window", "random_rows")),
-    *PATH[2:],
+    ("+ features as of the cutoff", Cell("as_of_cutoff", "window", "random_rows")),
+    *PATH[3:],
 ]
 
 

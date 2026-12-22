@@ -16,10 +16,10 @@ asks for the arguments that a model does not suffer from leakage.
 
 ## 2. The claim
 
-6. **What is claimed:** on Crunchbase 2013 data, about a fifth to a third of the ranking skill above
-   chance in the usual public-notebook setup is leakage. With features, labels and splits that respect time,
-   ROC AUC falls from 0.806 to 0.693 (2007 to 2009) and 0.752 (sealed year 2010). Which model is best is not
-   stable from year to year.
+6. **What is claimed:** on Crunchbase 2013 data, the usual public-notebook setup scores a ROC AUC of 0.806. With
+   features, labels and splits that respect time, the same model scores 0.693 (2007 to 2009) and 0.752 (sealed
+   year 2010). With the question held fixed on the same companies, leaks are about half of the ranking skill
+   above chance. Which model is best is not stable from year to year.
 7. **Population and sample:** (a) venture-funded companies recorded by Crunchbase that are still private and
    active at a cutoff date. (b) All such companies in the snapshot at 31 December of 2005 to 2010: 2,028 to
    13,039 companies per cutoff.
@@ -63,7 +63,7 @@ asks for the arguments that a model does not suffer from leakage.
 
 ## 5. Is every feature legitimate?
 
-21. Each one is computed from events dated before the cutoff.
+21. All but sector and country are computed from events dated before the cutoff.
 
 | Feature | Why it would be available, and what could go wrong |
 | --- | --- |

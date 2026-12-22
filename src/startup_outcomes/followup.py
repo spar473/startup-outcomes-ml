@@ -122,6 +122,6 @@ def sealed_extras(tables: Tables, saved: pd.DataFrame, n_boot: int = N_BOOT) -> 
                     ("Sector or country blank", d[blank])):
         if g["y"].nunique() < 2:
             continue  # nothing to rank, for example no blanks in synthetic data
-        scores = ["logistic", "boosting", *RULES]
+        scores = ["logistic", "boosting", *(RULES if name == "Everyone" else [])]
         parts.append(_mean(replicate(g, scores, n_boot=n_boot)).assign(companies=name, n=len(g)))
     return pd.concat(parts, ignore_index=True)

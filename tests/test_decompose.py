@@ -89,6 +89,7 @@ def test_decomposition_output(result):
 
 def test_same_question_path_keeps_the_label_and_ends_where_the_main_path_ends(result):
     assert {c.label for _, c in dc.SAME_QUESTION} == {"window"}
+    assert not any("label" in name for name, _ in dc.SAME_QUESTION)
     q = result["same_question"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
     main = result["path"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
     assert q.loc[3, "estimate"] == main.loc[5, "estimate"]

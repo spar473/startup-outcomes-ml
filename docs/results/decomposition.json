@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "fd8cac8",
+  "commit": "6681b5b",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -340,6 +340,224 @@
    "hi": 0.348860857
   }
  ],
+ "same_question": [
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.7729893547,
+   "lo": 0.7616513996,
+   "hi": 0.784686004
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8744396839,
+   "lo": 0.8683356708,
+   "hi": 0.8797417101
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.756482393,
+   "lo": 0.7444497562,
+   "hi": 0.7693140566
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8564100787,
+   "lo": 0.8492871071,
+   "hi": 0.8627998719
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5880503006,
+   "lo": 0.5733879389,
+   "hi": 0.6048313953
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.746848071,
+   "lo": 0.7383380839,
+   "hi": 0.7553456766
+  },
+  {
+   "order": 1,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5847850163,
+   "lo": 0.5691522663,
+   "hi": 0.6015054004
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7444770733,
+   "lo": 0.7360664163,
+   "hi": 0.753114429
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5370944815,
+   "lo": 0.5229376604,
+   "hi": 0.5524363357
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7073354832,
+   "lo": 0.6979268563,
+   "hi": 0.7160120026
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
  "skill_lost": [
   {
    "from": "boosting, leaky, same rows",
@@ -349,11 +567,25 @@
    "hi": 0.3802006774
   },
   {
+   "from": "boosting, leaky, same rows and 24-month label",
+   "to": "boosting, honest",
+   "estimate": 0.4851627046,
+   "lo": 0.464933646,
+   "hi": 0.5067677965
+  },
+  {
    "from": "logistic, leaky, same rows",
    "to": "logistic, honest",
    "estimate": -0.2418101861,
    "lo": -0.3604426964,
    "hi": -0.1334110747
+  },
+  {
+   "from": "logistic, leaky, same rows and 24-month label",
+   "to": "logistic, honest",
+   "estimate": 0.4182670592,
+   "lo": 0.3966405485,
+   "hi": 0.4417811106
   },
   {
    "from": "best replication (boosting)",
