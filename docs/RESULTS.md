@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 1b75b4b; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 3c4e2fa; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -100,9 +100,11 @@ A negative share means that the honest score is the higher one.
 | From → to | Share of skill above chance that is lost |
 | --- | ---: |
 | boosting, leaky, same rows → boosting, honest | 0.35 (0.31 to 0.38) |
+| boosting, leaky, same rows and final-status label → boosting, honest, final-status label | 0.35 (0.31 to 0.39) |
 | boosting, leaky, same rows and 24-month label → boosting, honest | 0.49 (0.46 to 0.51) |
 | boosting, leaky, same rows and 24-month label → boosting, honest, without the part due to fewer training rows | 0.44 (0.41 to 0.46) |
 | logistic, leaky, same rows → logistic, honest | -0.24 (-0.36 to -0.13) |
+| logistic, leaky, same rows and final-status label → logistic, honest, final-status label | -0.19 (-0.30 to -0.08) |
 | logistic, leaky, same rows and 24-month label → logistic, honest | 0.42 (0.40 to 0.44) |
 | logistic, leaky, same rows and 24-month label → logistic, honest, without the part due to fewer training rows | 0.40 (0.38 to 0.43) |
 | best replication (boosting) → best honest (logistic) | 0.32 (0.29 to 0.36) |

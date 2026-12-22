@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-hash" content="2083a615128e15b022fb87cce0f62b56df5a9b98f823702462682575776f595b"><title>What survives an honest test</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-hash" content="e469ddd79ed847518df4ed275b42b47ea8d4e41913449508bdabd5af2e9e9a8d"><title>What survives an honest test</title><style>
 :root { --ink: #1f1f1f; --muted: #5c5c5c; --line: #e3e3e3; --page: #ffffff; --link: #0072b2; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
@@ -44,7 +44,7 @@ of apparent skill above chance that disappears is:</p>
 <tbody>
 <tr>
   <td>The recipe's own: acquired or listed by the end of the data</td>
-  <td style="text-align:right">35% (31% to 38%)</td>
+  <td style="text-align:right">35% (31% to 39%)</td>
   <td style="text-align:right">none; the honest score is higher</td>
 </tr>
 <tr>
@@ -59,7 +59,8 @@ of apparent skill above chance that disappears is:</p>
 </tr>
 </tbody>
 </table></div>
-<p>The second row is the harsher question: features read at the end of the data already include the very rounds
+<p>In the first row the training outcomes themselves use later information, so its honest side is not fully honest.
+The second row is the harsher question: features read at the end of the data already include the very rounds
 being predicted. The figure shows it step by step. Asked on 30 June instead of
 31 December, the shares are 51% and 43%.</p>
 <p><strong>A separate trap is who is in the data.</strong> A popular 923-company file leaves out companies still operating. A
@@ -112,12 +113,12 @@ covers 13,039 companies on 31 December 2010, of which 33% did.</p>
 </table></div>
 <p><em>These models are tuned and use the investors' history. The figure above uses default settings and basic
 features, so its boosting score for 2010 is a little lower. Sorting by most recent round is the best of five
-one-column rules on 2010.</em></p>
+one-column rules on 2010. On 2007 to 2009 the number of investors was the strongest, at 0.428.</em></p>
 <ul>
 <li><strong>In practice:</strong> 71% of the tenth that the chosen model scored highest had an event, against 33% of all.</li>
 <li><strong>It does not only tell stages apart.</strong> Inside one stage its ROC AUC on 2010 is 0.685 to 0.751. Sorting by most
 recent round gives 0.645 to 0.710. The weak spot is angel and seed companies, where the model is not clearly
-better than that simple sort (0.729 against 0.710).</li>
+better than that simple sort (ROC AUC 0.729 against 0.710).</li>
 <li><strong>It is much weaker on exits.</strong> On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for an exit,
 where sorting by total money raised does better (0.627). A model trained on exits alone reaches 0.668.</li>
 <li><strong>The choice of model did not hold.</strong> On the earlier years boosting was no better, so the rule fixed in advance
@@ -136,7 +137,8 @@ helped in 2009 but not clearly in 2010 (curves for 2007 to 2009 and
 Companies already on file scored 0.027 lower than everyone in 2007 to 2009 and 0.020 higher in 2010.</li>
 <li><strong>Some hindsight is left.</strong> Companies with no sector or country rarely have an event, probably because nobody
 completed the profile of a company that went quiet. Without them the sealed ROC AUC is 0.725 for logistic
-regression and 0.748 for boosting. The investors' history stops helping if only what was on file is counted.</li>
+regression and 0.748 for boosting. Over all companies, the investors' history
+stops helping if only what was on file is counted.</li>
 <li><strong>One sealed year is one draw,</strong> and its first 12 months overlap the 2009 outcomes that helped to choose the
 model. The intervals cover which companies were tested, not which year.</li>
 <li><strong>If success were as rare as 1.9%,</strong> the rate VCBench uses for its own, stricter definition, the same top tenth
@@ -145,8 +147,9 @@ would be right about 9% of the time, if the hit rates carry over.</li>
 </ul>
 <h2>Check it</h2>
 <ul>
-<li><strong>Two controls on the real data came out clean.</strong> Deleting everything dated on or after each prediction date
-changes no feature value. Models trained on shuffled outcomes score a ROC AUC of 0.49 to 0.50, which is chance.</li>
+<li><strong>Two controls on the real data.</strong> Deleting every later round, exit and closure changes no feature value at the
+2005 to 2009 dates. Models trained on shuffled outcomes score a ROC AUC of 0.49 to 0.50, so the scoring itself
+gives nothing away. Neither check can see hindsight in fields without a date or in how the file was compiled.</li>
 <li><strong>A second Crunchbase file tells a similar story.</strong> One harmless-looking column, the round types a company has
 had, lifts the ROC AUC from 0.617 to 0.784, because it includes later rounds. Even the 0.617 is partly
 hindsight: which profile fields are blank gives 0.594 alone. Many companies are in both files.</li>
@@ -822,7 +825,7 @@ first bar, every step scores the same company-years, so a change in the score co
     </tr>
     <tr>
       <th>Code commit</th>
-      <td>1b75b4b</td>
+      <td>3c4e2fa</td>
     </tr>
     <tr>
       <th>Date</th>
@@ -964,36 +967,48 @@ already contain the rounds that the label asks about, so this is the leak at its
     </tr>
     <tr>
       <th>1</th>
+      <td>boosting, leaky, same rows and final-status label</td>
+      <td>boosting, honest, final-status label</td>
+      <td>0.35 (0.31 to 0.39)</td>
+    </tr>
+    <tr>
+      <th>2</th>
       <td>boosting, leaky, same rows and 24-month label</td>
       <td>boosting, honest</td>
       <td>0.49 (0.46 to 0.51)</td>
     </tr>
     <tr>
-      <th>2</th>
+      <th>3</th>
       <td>boosting, leaky, same rows and 24-month label</td>
       <td>boosting, honest, without the part due to fewe...</td>
       <td>0.44 (0.41 to 0.46)</td>
     </tr>
     <tr>
-      <th>3</th>
+      <th>4</th>
       <td>logistic, leaky, same rows</td>
       <td>logistic, honest</td>
       <td>-0.24 (-0.36 to -0.13)</td>
     </tr>
     <tr>
-      <th>4</th>
+      <th>5</th>
+      <td>logistic, leaky, same rows and final-status label</td>
+      <td>logistic, honest, final-status label</td>
+      <td>-0.19 (-0.30 to -0.08)</td>
+    </tr>
+    <tr>
+      <th>6</th>
       <td>logistic, leaky, same rows and 24-month label</td>
       <td>logistic, honest</td>
       <td>0.42 (0.40 to 0.44)</td>
     </tr>
     <tr>
-      <th>5</th>
+      <th>7</th>
       <td>logistic, leaky, same rows and 24-month label</td>
       <td>logistic, honest, without the part due to fewe...</td>
       <td>0.40 (0.38 to 0.43)</td>
     </tr>
     <tr>
-      <th>6</th>
+      <th>8</th>
       <td>best replication (boosting)</td>
       <td>best honest (logistic)</td>
       <td>0.32 (0.29 to 0.36)</td>

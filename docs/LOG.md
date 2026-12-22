@@ -214,3 +214,20 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 ### 08:25 Result page cut to one page
 - It had grown with every review to about 1,400 words. It now has one figure, two tables and short lists; what was
   cut is still in the notebooks and in `RESULTS.md`. The development and sealed scores share one table.
+
+### 08:40 Sixth review, read at 82ea099, and its fixes
+- **Verdicts:** RESULT FAIL, README FAIL, MODEL_INFO_SHEET FAIL (one shared error); MODEL_CARD PASS; controls PASS
+  WITH NOTES; within-stage comparison and its figure PASS.
+- **The error:** the share lost "on the recipe's own label" compared the final-status label with the 24-month
+  label, so the question was not held fixed. This corrects the fourth-review entry above too. With the final-status
+  label at both ends (`crunchbase2013`, notebook 03, commit 3c4e2fa): boosting 35% (31% to 39%), before 35% (31% to
+  38%); logistic regression -19% (-30% to -8%), before -24%. No conclusion changes. The old rows stay in
+  `RESULTS.md` under their own name. A new test holds the label at both ends.
+- **Controls, said too strongly:** the reviewer planted four leaks. Rewind caught one. It missed a record-creation
+  date, a leak made while loading the files, and a column added after the features are built. Shuffled labels show
+  only that the scoring gives nothing away; they cannot find a leaky feature. The pages now say what they cover.
+- **Not done:** blanking the record-creation date in the rewind, comparing against the rows the models use, and the
+  2010 date in the notebook (the reviewer ran it: 0 changes).
+- **Slip:** commit 3c4e2fa was made with one over-long line that ruff rejects. The next commit fixes it; the two
+  were pushed together.
+- **Stopped early:** the usage limit was reached, so the six hours were not completed.

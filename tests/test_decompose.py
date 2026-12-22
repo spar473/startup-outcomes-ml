@@ -140,4 +140,5 @@ def test_share_lost_on_the_recipes_label_keeps_that_label_at_both_ends(result):
     for m in dc.LEARNERS:
         leaky = grid[f"snapshot|final_status|random_rows|{m}"]
         honest = grid[f"as_of_cutoff|final_status|walk_forward|{m}"]
-        assert abs(lost[f"{m}, leaky, same rows and final-status label"] - (leaky - honest) / (leaky - 0.5)) < 1e-9
+        share = lost[f"{m}, leaky, same rows and final-status label"]
+        assert abs(share - (leaky - honest) / (leaky - 0.5)) < 1e-9

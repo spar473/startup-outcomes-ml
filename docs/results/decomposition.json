@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "1b75b4b",
+  "commit": "3c4e2fa",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -567,6 +567,13 @@
    "hi": 0.3802006774
   },
   {
+   "from": "boosting, leaky, same rows and final-status label",
+   "to": "boosting, honest, final-status label",
+   "estimate": 0.3479511677,
+   "lo": 0.3088818998,
+   "hi": 0.3875035401
+  },
+  {
    "from": "boosting, leaky, same rows and 24-month label",
    "to": "boosting, honest",
    "estimate": 0.4851627046,
@@ -586,6 +593,13 @@
    "estimate": -0.2418101861,
    "lo": -0.3604426964,
    "hi": -0.1334110747
+  },
+  {
+   "from": "logistic, leaky, same rows and final-status label",
+   "to": "logistic, honest, final-status label",
+   "estimate": -0.1857300066,
+   "lo": -0.2974748413,
+   "hi": -0.0836563928
   },
   {
    "from": "logistic, leaky, same rows and 24-month label",

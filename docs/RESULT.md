@@ -16,10 +16,11 @@ of apparent skill above chance that disappears is:
 
 | Question held fixed | Gradient boosting | Logistic regression |
 | --- | ---: | ---: |
-| The recipe's own: acquired or listed by the end of the data | 35% (31% to 38%) | none; the honest score is higher |
+| The recipe's own: acquired or listed by the end of the data | 35% (31% to 39%) | none; the honest score is higher |
 | This study's: a new round or an exit within 24 months | 49% (46% to 51%) | 42% (40% to 44%) |
 | The same, not counting what fewer training rows explain | 44% (41% to 46%) | 40% (38% to 43%) |
 
+In the first row the training outcomes themselves use later information, so its honest side is not fully honest.
 The second row is the harsher question: features read at the end of the data already include the very rounds
 being predicted. The [figure](figures/03_same_question.png) shows it step by step. Asked on 30 June instead of
 31 December, the shares are 51% and 43%.
@@ -43,12 +44,12 @@ covers 13,039 companies on 31 December 2010, of which 33% did.
 
 *These models are tuned and use the investors' history. The figure above uses default settings and basic
 features, so its boosting score for 2010 is a little lower. Sorting by most recent round is the best of five
-one-column rules on 2010.*
+one-column rules on 2010. On 2007 to 2009 the number of investors was the strongest, at 0.428.*
 
 - **In practice:** 71% of the tenth that the chosen model scored highest had an event, against 33% of all.
 - **It does not only tell stages apart.** Inside one stage its ROC AUC on 2010 is 0.685 to 0.751. Sorting by most
   recent round gives 0.645 to 0.710. The weak spot is angel and seed companies, where the model is not clearly
-  better than that simple sort (0.729 against 0.710).
+  better than that simple sort (ROC AUC 0.729 against 0.710).
 - **It is much weaker on exits.** On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for an exit,
   where sorting by total money raised does better (0.627). A model trained on exits alone reaches 0.668.
 - **The choice of model did not hold.** On the earlier years boosting was no better, so the rule fixed in advance
@@ -67,7 +68,8 @@ one-column rules on 2010.*
   Companies already on file scored 0.027 lower than everyone in 2007 to 2009 and 0.020 higher in 2010.
 - **Some hindsight is left.** Companies with no sector or country rarely have an event, probably because nobody
   completed the profile of a company that went quiet. Without them the sealed ROC AUC is 0.725 for logistic
-  regression and 0.748 for boosting. The investors' history stops helping if only what was on file is counted.
+  regression and 0.748 for boosting. Over all companies, the investors' history
+  stops helping if only what was on file is counted.
 - **One sealed year is one draw,** and its first 12 months overlap the 2009 outcomes that helped to choose the
   model. The intervals cover which companies were tested, not which year.
 - **If success were as rare as 1.9%,** the rate VCBench uses for its own, stricter definition, the same top tenth
@@ -76,8 +78,9 @@ one-column rules on 2010.*
 
 ## Check it
 
-- **Two controls on the real data came out clean.** Deleting everything dated on or after each prediction date
-  changes no feature value. Models trained on shuffled outcomes score a ROC AUC of 0.49 to 0.50, which is chance.
+- **Two controls on the real data.** Deleting every later round, exit and closure changes no feature value at the
+  2005 to 2009 dates. Models trained on shuffled outcomes score a ROC AUC of 0.49 to 0.50, so the scoring itself
+  gives nothing away. Neither check can see hindsight in fields without a date or in how the file was compiled.
 - **A second Crunchbase file tells a similar story.** One harmless-looking column, the round types a company has
   had, lifts the ROC AUC from 0.617 to 0.784, because it includes later rounds. Even the 0.617 is partly
   hindsight: which profile fields are blank gives 0.594 alone. Many companies are in both files.
