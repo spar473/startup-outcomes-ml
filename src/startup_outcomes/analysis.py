@@ -72,6 +72,25 @@ def subgroup_scores(preds: pd.DataFrame, score: str, groups: dict[str, pd.Series
     return pd.concat(out, ignore_index=True).drop(columns=["fold", "model"])
 
 
+def gap_to_everyone(preds: pd.DataFrame, score: str, groups: dict[str, pd.Series],
+                    metric: str = "roc_auc", n_boot: int = N_BOOT) -> pd.DataFrame:
+    """Score inside each group minus the score on everyone, on the same draws of companies."""
+    parts = [preds.assign(block="everyone")]
+    parts += [preds[m.to_numpy()].assign(block=name) for name, m in groups.items()]
+    both = pd.concat(parts, ignore_index=True)
+    both["cell"] = both["block"] + "|" + both["cutoff"].dt.year.astype(str)
+    reps = replicate(both, [score], fold="cell", n_boot=n_boot)
+    reps = reps[(reps["metric"] == metric) & (reps["fold"] != "mean")]
+    block = reps["fold"].str.split("|").str[0]
+    mean = reps.assign(block=block).groupby(["block", "replicate"])["value"].mean().unstack("block")
+    out = []
+    for name in groups:
+        d = mean[name] - mean["everyone"]
+        lo, hi = d[d.index >= 0].quantile([0.025, 0.975])
+        out.append({"group": name, "metric": metric, "gap": d.loc[-1], "lo": lo, "hi": hi})
+    return pd.DataFrame(out)
+
+
 def by_attribute(data: pd.DataFrame, preds: pd.DataFrame) -> dict[str, dict[str, pd.Series]]:
     """Masks for sector, country and founding cohort, aligned with `preds`."""
     info = preds[["company_id", "cutoff"]].merge(

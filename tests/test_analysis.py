@@ -55,6 +55,15 @@ def test_record_groups_follow_recording_dates(tables, dev):
     assert (g["on_file"].to_numpy() == (rec < preds["cutoff"].to_numpy())).all()
 
 
+def test_gap_is_paired_and_zero_for_everyone(dev):
+    _, _, preds = dev
+    everyone = pd.Series(True, index=preds.index)
+    first_year = preds["cutoff"] == preds["cutoff"].min()
+    g = an.gap_to_everyone(preds, FINAL_MODEL, {"all": everyone, "late": ~first_year}, n_boot=10)
+    assert g.loc[0, ["gap", "lo", "hi"]].abs().max() == 0
+    assert g.loc[1, "gap"] != 0
+
+
 def test_importance_finds_the_feature_that_matters(dev):
     folds, data, _ = dev
     rng = np.random.default_rng(0)

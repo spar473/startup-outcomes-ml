@@ -17,7 +17,9 @@ from .registry import REPO, SYNTHETIC
 
 HONEST, LEAKY, THIRD = "#0072B2", "#D55E00", "#009E73"
 GREY, INK, MUTED, GRID = "#8A8A8A", "#1F1F1F", "#5C5C5C", "#E3E3E3"
-MODEL_COLOURS = {"base_rate": GREY, "logistic": THIRD, "boosting": HONEST, "naive": LEAKY}
+MODEL_COLOURS = {"base_rate": GREY, "logistic": THIRD, "boosting": HONEST, "hazard": "#CC79A7"}
+# Shape as well as colour, so the rungs can be told apart without colour vision.
+MODEL_MARKERS = {"base_rate": "s", "logistic": "o", "boosting": "^", "hazard": "D"}
 MODEL_NAMES = {"base_rate": "Base rate", "logistic": "Logistic regression",
                "boosting": "Gradient boosting", "hazard": "Discrete-time hazard"}
 FIGURES = REPO / "docs" / "figures"
