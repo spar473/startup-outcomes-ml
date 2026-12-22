@@ -83,8 +83,8 @@ def decomposition_section(r: dict) -> str:
         markdown(path_table(r).rename(columns=heads), "Step"),
         *(["**The same question throughout.** The path above also changes the question, and the 24-month "
            "label is easier to rank, which hides part of the loss. Here the label and the rows stay "
-           "fixed. The first row is the worst case, because its features already include the rounds that the "
-           "label asks about:",
+           "fixed. The first row is an extreme case, because its features already include the rounds that "
+           "the label asks about:",
            markdown(path_table(r, path="same_question").rename(columns=heads), "Step")]
           if "same_question" in r else []),
         "A negative share means that the honest score is the higher one.", markdown(share, "From → to"),
@@ -272,13 +272,16 @@ def within_part(r: dict, names: dict) -> list[str]:
     out = []
     heads = {"within_groups": "Development folds", "within_groups_sealed": "Saved sealed predictions"}
     for key, head in heads.items():
-        d = pd.DataFrame(r[key])
+        d, lead = pd.DataFrame(r[key]["scores"]), pd.DataFrame(r[key]["lead"])
         base = d[d["metric"] == "base_rate"].drop_duplicates("group").set_index("group")["estimate"]
         d = d[d["metric"] == "roc_auc"]
         d = d.assign(model=d["model"].map(lambda m: names.get(m, m)),
                      group=[f"{x.group} (n = {x.n:,}, {base[x.group]:.0%} with an event)"
                             for x in d[["group", "n"]].itertuples()])
-        out += [f"{head}, ROC AUC inside each group:", markdown(_wide(d, "group", "model"), "Companies")]
+        out += [f"{head}, ROC AUC inside each group (private equity left out, too few events):",
+                markdown(_wide(d, "group", "model"), "Companies"),
+                "Lead of logistic regression over each rule, paired:",
+                markdown(_wide(lead, "group", "than"), "Companies")]
     return out
 
 

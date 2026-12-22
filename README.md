@@ -8,7 +8,8 @@ was known at the time?
 **The usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013. Tested honestly, the same model
 scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year.** On the same companies, boosting loses 35%
 of its apparent skill above chance when judged on the recipe's own question, and 49% on this study's 24-month
-question, which is the worst case. What is left mostly predicts the next funding round. It is much weaker on exits.
+question, the harsher one. Logistic regression loses nothing on
+the first and 42% on the second. What is left mostly predicts the next funding round. It is much weaker on exits.
 
 **Start here:** [the one-page result](docs/RESULT.md).
 
@@ -25,8 +26,8 @@ removes one habit at a time, and shows what is left.
   past the end of the data are refused.
 - **Walk-forward testing.** A model is trained only on years whose outcomes were already known.
 - **A sealed test year.** 2010 was held back and scored once, after every choice was fixed.
-- **Checked by separate AI agents.** One tried to leak the future into the features. Another reviewed the work
-  three times with its own code, and failed parts of it each time. The fixes are in the
+- **Checked by separate AI agents.** One tried to leak the future into the features. Others reviewed the work
+  five times with their own code, and failed parts of it each time. The fixes are in the
   [work log](docs/LOG.md). No outside person has reviewed this yet.
 
 ## Read more

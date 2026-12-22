@@ -152,7 +152,8 @@ def test_groups_are_known_at_the_cutoff_and_scored_on_their_own_rows(tables, dev
     late = g[g["cutoff"] == t].set_index("company_id")["stage"]
     assert late.equals(followup.groups_known_then(then).set_index("company_id")["stage"].loc[late.index])
 
-    table = followup.within_groups(data, preds, n_boot=5).query("metric == 'roc_auc' and model == 'logistic'")
+    result = followup.within_groups(data, preds, n_boot=5)
+    table = result["scores"].query("metric == 'roc_auc' and model == 'logistic'")
     d = preds.merge(g, on=["company_id", "cutoff"])
     for r in table.itertuples():
         column = "recency" if r.group in followup.RECENCY else "stage"
@@ -160,6 +161,22 @@ def test_groups_are_known_at_the_cutoff_and_scored_on_their_own_rows(tables, dev
         assert r.estimate == pytest.approx(np.mean(by_year))
         assert r.n == (d[column] == r.group).sum()
     assert len(table) >= 3
+
+
+def test_missing_amount_ranks_in_the_middle_of_its_own_group(dev):
+    _, data, preds = dev
+    blank = data.assign(log_total_raised=data["log_total_raised"].where(np.arange(len(data)) % 3 > 0))
+    r = followup.within_groups(blank, preds, n_boot=5)
+    auc = r["scores"].query("metric == 'roc_auc'").set_index(["group", "model"])["estimate"]
+    stage = followup.groups_known_then(blank)["stage"]
+    name = r["scores"]["group"].iloc[0]
+    g = blank[stage == name].merge(preds[["company_id", "cutoff"]], on=["company_id", "cutoff"])
+    x = g["log_total_raised"].fillna(g.groupby("cutoff")["log_total_raised"].transform("median"))
+    by_year = [roc_auc_score(p["y"], x[p.index]) for _, p in g.groupby("cutoff")]
+    assert auc[name, "Sort by total raised"] == pytest.approx(np.mean(by_year))
+    lead = r["lead"].set_index(["group", "than"])["estimate"]
+    gap = auc[name, "logistic"] - auc[name, "Sort by total raised"]
+    assert lead[name, "Sort by total raised"] == pytest.approx(gap)
 
 
 def test_refit_spread_resamples_training_companies_only(tables):

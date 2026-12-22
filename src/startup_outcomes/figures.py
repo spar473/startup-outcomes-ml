@@ -171,10 +171,10 @@ def same_question(result: dict, dataset_id: str):
     a, b = (lost[f"{m}, leaky, same rows and 24-month label"] for m in heads)
     keys = [Patch(color=viz.LEAKY, label="Still leaking"),
             Patch(color=viz.HONEST, label="Honest about dates")]
-    title = f"At worst, honest testing removes {a:.0%} of boosting's skill and {b:.0%} of logistic's"
+    title = f"Asked about 24 months, honesty costs boosting {a:.0%} of its skill, logistic {b:.0%}"
     viz.titled(fig, title, dataset_id, "Question: a new round, acquisition or listing within 24 months. "
                f"Every bar scores the same {result['n_test_rows']:,} rows, 2007 to 2009. Skill = ROC AUC "
-               "above 0.5. The first bar is the worst case: features read at the end of the data already "
+               "above 0.5. The first bar is extreme: features read at the end of the data already "
                "include the rounds being predicted. Lines: 95% intervals over companies.",
                legend={"handles": keys})
     return fig
@@ -535,29 +535,32 @@ def rules_and_outcomes(scores: pd.DataFrame, halves: pd.DataFrame, dataset_id: s
     return fig
 
 
-def within_groups(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: str):
-    """ROC AUC inside each stage and recency group: the model next to sorting by total raised."""
-    keep = ("logistic", "Sort by total raised")
-    dev, sealed = (d[(d["metric"] == "roc_auc") & d["model"].isin(keep)] for d in (dev, sealed))
-    groups = [g for g in dev["group"].drop_duplicates() if g in set(sealed["group"])][::-1]
-    fig, axes = viz.subplots(10.5, 5.2, ncols=2, sharey=True, sharex=True)
-    for ax, d, head in ((axes[0], dev, "2007 to 2009"), (axes[1], sealed, "Sealed year 2010")):
-        for m, colour in zip(keep, (viz.HONEST, viz.GREY), strict=True):
+def within_groups(dev: dict, sealed: dict, dataset_id: str):
+    """ROC AUC inside each stage and recency group: the model next to two one-column rules."""
+    looks = {"logistic": (viz.HONEST, "o", "Logistic regression"),
+             "Sort by most recent round": (viz.INK, "D", "Sort by most recent round"),
+             "Sort by total raised": (viz.GREY, "s", "Sort by total raised")}
+    tables = [pd.DataFrame(d["scores"]).query("metric == 'roc_auc'") for d in (dev, sealed)]
+    groups = [g for g in tables[0]["group"].drop_duplicates() if g in set(tables[1]["group"])][::-1]
+    fig, axes = viz.subplots(10.5, 6.2, ncols=2, sharey=True, sharex=True)
+    for ax, d, head in zip(axes, tables, ("2007 to 2009", "Sealed year 2010"), strict=True):
+        for k, (m, (colour, marker, _)) in enumerate(looks.items()):
             g = d[d["model"] == m].set_index("group").loc[groups]
-            viz.whiskers(ax, range(len(groups)), g["estimate"], g["lo"], g["hi"], colour, horizontal=True)
-            for y, r in enumerate(g.itertuples()):  # numbers sit outside the pair, so they never overlap
-                x, side = (r.hi + 0.006, "left") if m == keep[0] else (r.lo - 0.006, "right")
-                ax.text(x, y, f"{r.estimate:.2f}", va="center", ha=side, fontsize=9)
+            y = [i + 0.26 * (1 - k) for i in range(len(groups))]
+            viz.whiskers(ax, y, g["estimate"], g["lo"], g["hi"], colour, horizontal=True, marker=marker)
+            for yi, r in zip(y, g.itertuples(), strict=True):
+                ax.text(r.hi + 0.006, yi, f"{r.estimate:.2f}", va="center", fontsize=8)
         ax.set_title(head, fontsize=10.5, loc="left")
         ax.set_xlabel("ROC AUC inside the group (0.5 = chance)")
-        ax.set_xlim(0.42, 0.82)
+        ax.set_xlim(0.45, 0.82)
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(range(len(groups)), groups, color=viz.INK)
-    both = [d.set_index(["model", "group"]).loc[m] for d in (dev, sealed) for m in keep]
-    low = min(b["estimate"].loc[groups].min() for b in (both[0], both[2]))
-    title = f"The model still ranks companies of one stage or one funding age, at {low:.2f} or better"
+    low = min(d.loc[d["model"].eq("logistic") & d["group"].isin(groups), "estimate"].min() for d in tables)
+    lead = [pd.DataFrame(d["lead"]).query("than == 'Sort by most recent round'") for d in (dev, sealed)]
+    ties = [g for g in groups[::-1] if any((x.set_index("group").loc[g, "lo"] <= 0) for x in lead)]
+    ahead = "not always clearly ahead of" if ties else "ahead of"
+    title = f"Inside a stage the model ranks at {low:.2f} or better, {ahead} the last round's date"
+    handles = [Line2D([], [], color=c, marker=m, linestyle="", label=text) for c, m, text in looks.values()]
     viz.titled(fig, title, dataset_id, "Companies are compared only with others of the same stage, or with a "
-               "round equally long ago. Lines: 95% intervals over companies.",
-               legend={"handles": [Patch(color=viz.HONEST, label="Logistic regression"),
-                                   Patch(color=viz.GREY, label="Sort by total raised")]})
+               "round equally long ago. Lines: 95% intervals over companies.", legend={"handles": handles})
     return fig

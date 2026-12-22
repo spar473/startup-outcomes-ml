@@ -126,7 +126,7 @@ The questions follow Gebru et al. (2021), "Datasheets for Datasets". Counts are 
 - **What was cleaned here?** Zero amounts are read as missing. Exact duplicate rounds are counted
   once. Undated events and rounds of companies absent from `objects.csv` are dropped.
 - **Personal data?** `people.csv`, `degrees.csv` and `relationships.csv` name real people. This study
-  does not read them and never commits rows from any table.
+  opens them only to count rows and columns for the registry, and never commits rows from any table.
 - **What should it not be used for?** Scoring a live company, any statement about New Zealand
   ventures, or judging a named person.
 - **Maintenance?** None. It is a fixed snapshot that ends on 12 December 2013.

@@ -46,7 +46,6 @@ should compare the two again on their own data.
   is lower than for everyone by 0.027 (0.012 to 0.043). In the sealed year it is higher by 0.020.
 - **For exits.** On the development years ROC AUC is 0.723 for a new round but 0.601 for an acquisition or a
   listing. Sorting by total money raised does better for exits (0.627).
-- **By stage.** Development ROC AUC inside one stage runs from 0.670 (stage not recorded) to 0.713 (Series A).
 - **By sector.** Development ROC AUC runs from 0.63 (sector not recorded) and 0.66 (hardware and energy; health)
   to 0.79 (business services, including advertising).
 - **Missing information.** Companies with no recorded sector or country rarely have a recorded event. The

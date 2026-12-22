@@ -15,7 +15,7 @@ the share of apparent skill above chance that disappears depends on the question
 | This study's: a new round or an exit within 24 months | 49% (46% to 51%) | 42% (40% to 44%) |
 | The same, not counting what fewer training rows explain | 44% (41% to 46%) | 40% (38% to 43%) |
 
-The second row is the worst case. Features read at the end of the data already include the very rounds being
+The second row is the harsher question. Features read at the end of the data already include the very rounds being
 predicted, so the leaky model is partly reading the answer. Asked on 30 June instead of 31 December, the shares
 are nearly the same: 51% and 43%.
 
@@ -59,15 +59,13 @@ investors.*
 
 - **In practice:** 71% of the tenth of companies that the chosen model scored highest had an event, against
   33% of all.
-- **It does not only tell stages apart.** Among Series A companies alone its ROC AUC on 2010 is 0.751, and among
-  angel and seed companies 0.729. Sorting by money raised gives 0.551 and 0.526 there.
 - **It is much weaker on exits.** On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for being
   acquired or listed. For exits, simply sorting companies by total money raised does better (0.627). A model
   trained on exits alone reaches 0.668.
 - **The choice of model did not hold.** On 2007 to 2009 boosting was no better than logistic regression, so the
   rule fixed in advance picked the simpler one. On 2010 boosting was better by 0.022 average precision (0.014 to
-  0.031). More training data may be the reason: on 2009, boosting trails by 0.031 ROC AUC with 1,500 training
-  rows and by 0.002 with 11,660, and the model for 2010 had 19,533. No test here shows it pulling ahead.
+  0.031). More training data may be the reason: with default settings on 2009, boosting trails by 0.031 ROC AUC
+  with 1,500 training rows and by 0.002 with 11,660. The model for 2010 had 19,533.
 - **The line drawn in advance was not crossed.** The plan said that a sealed ROC AUC above 0.78 would mean that
   leakage is not the main story. The three scores it named are 0.741, 0.752 and 0.734.
 - **Probabilities ran high** in every test year: by 11 to 14 points in 2007 and 2008, 6 in 2009 and 3 in 2010.
@@ -82,7 +80,9 @@ investors.*
   completed the profile of a company that went quiet. Without them the sealed ROC AUC is 0.725 for logistic
   regression and 0.748 for boosting.
 - **Many records were typed in later.** In 2007 to 2009, companies already on file scored 0.027 lower than
-  everyone; in 2010, 0.020 higher. The investor history helps less when only what was on file is counted.
+  everyone; in 2010, 0.020 higher. At
+  the 2007 date, 87% of the companies at risk were not on file yet; at the 2010 date, 14%. The investor history, one
+  of the features, no longer helps if only what was on file is counted; in 2007 and 2008 it then hurts.
 - **One sealed year is one draw.** The intervals cover which companies were tested, not which year. Fitting the
   2007 to 2009 models again on resampled training companies spreads their ROC AUC over about 0.014.
 - **The held-back year was not fully untouched.** The 2009 outcomes, used to choose the model, overlap the

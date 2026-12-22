@@ -92,7 +92,8 @@ def midyear(tables: Tables, day: str = "06-30", first: int = 2005, last: int = 2
             n_boot: int = N_BOOT) -> dict:
     """The fixed-question comparison again, asked on 30 June instead of 31 December.
 
-    The first and the last step only. Test years stop in 2009, so nothing here is near the sealed cutoff."""
+    The first and the last step only. Test years stop in 2009. The last label window runs to 30 June 2011, so
+    it overlaps the sealed one, which had been read before this was written; nothing is chosen here."""
     folds = walk_forward([pd.Timestamp(f"{y}-{day}") for y in range(first, last + 1)])
     data = leaky_panel(tables, folds)
     cells = {(m, end): replace(SAME_QUESTION[i][1], learner=m)
@@ -123,19 +124,24 @@ def groups_known_then(known: pd.DataFrame) -> pd.DataFrame:
 
 
 def within_groups(known: pd.DataFrame, preds: pd.DataFrame, n_boot: int = N_BOOT, min_events: int = 20,
-                  scores=("logistic", "boosting", "Sort by total raised")) -> pd.DataFrame:
-    """The same predictions scored inside each group. Groups with too few events in a year are left out."""
-    d = add_rules(known, preds).merge(groups_known_then(known), on=["company_id", "cutoff"],
-                                      validate="one_to_one")
-    parts = []
+                  scores=("logistic", "boosting", "Sort by most recent round", "Sort by total raised")):
+    """The same predictions scored inside each group, and the model's paired lead over each rule there.
+
+    A missing amount ranks in the middle of its group, not of everyone. Groups with too few events in a year
+    (private equity) are left out."""
+    d = preds.merge(groups_known_then(known), on=["company_id", "cutoff"], validate="one_to_one")
+    parts, lead = [], []
     for column, order in (("stage", STAGE_ORDER), ("recency", RECENCY)):
         for name in order:
             g = d[d[column] == name]
             events = g.groupby("cutoff")["y"].agg(["sum", "size"])
             if len(events) < d["cutoff"].nunique() or events["sum"].min() < min_events:
                 continue
-            parts.append(_mean(replicate(g, list(scores), n_boot=n_boot)).assign(group=name, n=len(g)))
-    return pd.concat(parts, ignore_index=True)
+            reps = replicate(add_rules(known, g), list(scores), n_boot=n_boot)
+            parts.append(_mean(reps).assign(group=name, n=len(g)))
+            lead += [{"group": name, "than": r, **difference(reps, "logistic", r, "roc_auc")}
+                     for r in scores if r in RULES]
+    return {"scores": pd.concat(parts, ignore_index=True), "lead": pd.DataFrame(lead)}
 
 
 def refit_spread(data: pd.DataFrame, folds: list[Fold], repeats: int = 20, seed: int = SEED) -> pd.DataFrame:

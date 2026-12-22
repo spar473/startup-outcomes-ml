@@ -185,3 +185,18 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **"The intervals ignore the training sample."** True, so the fixed-question comparison was fitted 30 times
   again. The middle 95% of the honest scores is 0.013 to 0.014 wide, that of the leaky ones 0.001, and the share of
   skill lost stays between 49% and 53% (boosting) and between 42% and 46% (logistic regression).
+
+### 07:50 Fifth independent review (read at 8bda58e), and the fixes
+- **Verdicts:** result page and README **FAIL**; cards, new code, figures PASS WITH NOTES; project rules PASS (no
+  rows, names, addresses or local paths in any commit). The reviewer recomputed the within-stage scores, the
+  June comparison and the shares without the row effect with their own code.
+- **The failure was a flattering comparison.** The new within-stage claim set the model against sorting by money
+  raised, a weak rule. Against the date of the last round, the strongest rule on 2010, the model leads clearly at
+  every stage but one: among angel and seed companies it scores 0.729 against 0.710, which is not clear of
+  noise. Figure, tables and pages now show both rules and the paired lead.
+- **A bug in the weak rule too:** inside a stage, a missing amount took the median of the whole year, which ranked
+  such companies too high. It now takes the median of its own group (0.588 instead of 0.526 for angel and seed
+  companies on 2010). A test covers it.
+- **Also corrected:** "no test shows boosting pulling ahead" was wrong (tuned, it led on 2009 ROC AUC by 0.006);
+  "worst case" (the June figure is higher, 51%); the investor history without late records does not "help less",
+  it does not help; the June 2009 label window overlaps the sealed one, now stated in the code.
