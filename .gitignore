@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Data and run outputs never enter the repository.
+data/
+outputs/
+*.csv
+!tests/fixtures/*.csv
