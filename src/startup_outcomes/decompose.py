@@ -215,6 +215,10 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
         asked = auc[replace(SAME_QUESTION[0][1], learner=m).key]
         lost.append({"from": f"{m}, leaky, same rows and 24-month label", "to": f"{m}, honest",
                      **_summary((asked - honest) / (asked - 0.5))})
+        fewer_rows = by_company - same_size
+        lost.append({"from": f"{m}, leaky, same rows and 24-month label",
+                     "to": f"{m}, honest, without the part due to fewer training rows",
+                     **_summary((asked - honest - fewer_rows) / (asked - 0.5))})
     # Some companies are in both test sets, so treating the two sets of draws as independent is
     # approximate here. The same-rows shares above are properly paired.
     best_naive = max(LEARNERS, key=lambda m: start.loc[-1, m])

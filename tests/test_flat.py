@@ -71,5 +71,9 @@ def test_blank_check_hides_or_isolates_the_blanks(df):
     assert set(flags["market"]) == {"known", "unknown"}
     assert (flags["market"] == "unknown").equals(holes["market"] == "unknown")
     assert set(flags["age_months"].dropna()) == {0.0}
-    versions = flat.blank_check(holes, n_boot=5)["version"]
-    assert set(versions) == {"blank fields filled in", "only which fields are blank"}
+    assert set(flat.only_blanks(holes.assign(state="unknown"))["state"]) == {"known"}
+    # Rig the data so that a blank gives the answer away: only the version that keeps blanks may see it.
+    rigged = df.assign(market=df["market"].where(df["y"] == 1, "unknown"))
+    t = flat.blank_check(rigged, n_boot=5).query("metric == 'roc_auc' and model == 'logistic'")
+    auc = t.set_index("version")["estimate"]
+    assert auc["only which fields are blank"] > 0.95 > auc["blank fields filled in"]

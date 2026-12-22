@@ -56,6 +56,8 @@ python -m pip install -e ".[dev,notebooks]"
 python -m pytest
 ```
 
+For the exact versions behind the committed numbers, add `-c constraints.txt` to the install command.
+
 The tests and all notebooks run on made-up data, so no download is needed. For the real data, follow
 [DATA.md](docs/DATA.md), then:
 

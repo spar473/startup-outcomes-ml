@@ -93,7 +93,7 @@ def test_same_question_path_keeps_the_label_and_ends_where_the_main_path_ends(re
     q = result["same_question"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
     main = result["path"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
     assert q.loc[3, "estimate"] == main.loc[5, "estimate"]
-    lost = result["skill_lost"].set_index("from")["estimate"]
+    lost = result["skill_lost"].drop_duplicates("from").set_index("from")["estimate"]
     first, last = q.loc[0, "estimate"], q.loc[3, "estimate"]
     share = (first - last) / (first - 0.5)
     assert lost["boosting, leaky, same rows and 24-month label"] == pytest.approx(share)

@@ -86,7 +86,7 @@ The rows above the last one are **leaky**: they are explained, never claimed. RO
 | + no company in both train and test | 0.750 (0.742 to 0.758) | 0.744 (0.736 to 0.753) |
 | Walk-forward in time instead | 0.693 (0.683 to 0.701) | 0.707 (0.698 to 0.716) |
 
-**The same question throughout.** The path above also changes the question, and the 24-month label is easier to rank, which hides part of the loss. Here the label and the rows stay fixed:
+**The same question throughout.** The path above also changes the question, and the 24-month label is easier to rank, which hides part of the loss. Here the label and the rows stay fixed. The first row is the worst case, because its features already include the rounds that the label asks about:
 
 | Step | Gradient boosting | Logistic regression |
 | --- | ---: | ---: |
@@ -354,9 +354,9 @@ On the day of the first round, will the company raise again within 24 months? RO
 | Version | Logistic regression | Gradient boosting |
 | --- | ---: | ---: |
 | Leaky recipe: totals, final status, random folds | 0.750 (0.742 to 0.758) | 0.762 (0.755 to 0.770) |
-| Honest, unknown rows dropped | 0.617 (0.608 to 0.627) | 0.617 (0.607 to 0.627) |
-| Honest, unknown counted as no | 0.544 (0.533 to 0.553) | 0.544 (0.533 to 0.553) |
-| Honest, unknown counted as yes | 0.666 (0.659 to 0.674) | 0.669 (0.661 to 0.676) |
+| Dated features only, unknown rows dropped | 0.617 (0.608 to 0.627) | 0.617 (0.607 to 0.627) |
+| Dated features only, unknown counted as no | 0.544 (0.533 to 0.553) | 0.544 (0.533 to 0.553) |
+| Dated features only, unknown counted as yes | 0.666 (0.659 to 0.674) | 0.669 (0.661 to 0.676) |
 | Leaky: round types seen by 2014 added, unknown rows dropped | 0.784 (0.775 to 0.792) | 0.774 (0.765 to 0.783) |
 | Leaky: round types seen by 2014 added, unknown counted as no | 0.635 (0.626 to 0.644) | 0.638 (0.628 to 0.648) |
 | Leaky: round types seen by 2014 added, unknown counted as yes | 0.843 (0.837 to 0.848) | 0.843 (0.837 to 0.848) |

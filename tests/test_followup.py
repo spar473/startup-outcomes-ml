@@ -1,8 +1,11 @@
 """The follow-up checks reuse the study's label and data; these tests tie them to it."""
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.metrics import roc_auc_score
 
 from startup_outcomes import followup
 from startup_outcomes.final import FINAL_CATEGORICAL, FINAL_NUMERIC, development_data
@@ -47,12 +50,59 @@ def test_learning_curve_grows_by_company_and_ends_with_everything(dev):
     assert s[full, "boosting minus logistic"] == pytest.approx(gap)
 
 
-def test_outcome_table_covers_each_half(tables, dev):
+def test_outcome_table_judges_each_half_on_its_own_events(tables, dev):
     folds, data, preds = dev
-    t = followup.by_outcome(tables, data, folds, preds, FINAL_NUMERIC, FINAL_CATEGORICAL, n_boot=5)
-    assert set(t["outcome"]) == set(followup.OUTCOMES.values())
-    assert isinstance(t, pd.DataFrame)
-    assert "trained_on_exits" in set(t.loc[t["outcome"] == "Acquired or listed", "model"])
+    r = followup.by_outcome(tables, data, folds, preds, FINAL_NUMERIC, FINAL_CATEGORICAL, n_boot=5)
+    t = r["scores"].query("metric == 'roc_auc'").set_index(["outcome", "model"])["estimate"]
+    d = preds.join(followup.split_outcomes(tables, preds))
+    for y, name in followup.OUTCOMES.items():
+        by_year = [roc_auc_score(g[y], g["logistic"]) for _, g in d.groupby("cutoff")]
+        assert t[name, "logistic"] == pytest.approx(np.mean(by_year))
+    lead = r["lead"].query("metric == 'roc_auc'").set_index(["outcome", "model"])["estimate"]
+    gap = t["New round", "logistic"] - t["New round", "Sort by total raised"]
+    assert lead["New round", "logistic"] == pytest.approx(gap)
+
+
+def test_exit_model_is_trained_on_exits(tables, dev, monkeypatch):
+    folds, data, preds = dev
+    seen = []
+    real = followup.ladder_predictions
+    monkeypatch.setattr(followup, "ladder_predictions",
+                        lambda t, d, *a, **k: seen.append(d) or real(t, d, *a, **k))
+    followup.by_outcome(tables, data, folds, preds, FINAL_NUMERIC, FINAL_CATEGORICAL, n_boot=5)
+    assert (seen[0]["y"] == followup.split_outcomes(tables, data)["y_exit"]).all()
+
+
+@pytest.mark.parametrize("rule", followup.RULES)
+def test_rules_point_the_way_their_name_says(dev, rule):
+    _, data, preds = dev
+    column = followup.RULES[rule][0]
+    d = followup.add_rules(data, preds)
+    top = d.loc[d[rule].idxmax(), column]
+    assert top == (d[column].min() if "recent" in rule else d[column].max())
+
+
+def test_learning_curve_draws_whole_companies(dev, monkeypatch):
+    folds, data, _ = dev
+    fold, drawn = folds[-1], []
+
+    class Spy:
+        def fit(self, X, y):
+            drawn.append(X.index)
+            return self
+
+        def predict_proba(self, X):
+            return np.linspace(0, 1, 2 * len(X)).reshape(-1, 2)
+
+    monkeypatch.setattr(followup, "MAKERS", {"logistic": lambda *a: Spy(), "boosting": lambda *a: Spy()})
+    followup.learning_curve(data, fold, FINAL_NUMERIC, FINAL_CATEGORICAL, sizes=(300,), repeats=1)
+    train = followup.rows(data, fold.train_cutoffs)
+    part = train.loc[drawn[0], "company_id"]
+    whole = train["company_id"].value_counts()
+    here = part.value_counts()
+    cut = (here < whole.reindex(here.index)).sum()
+    assert len(part) == 300
+    assert cut <= 1  # only the last company may be cut off by the row limit
 
 
 def test_sealed_extras_only_describe_what_was_saved(tables, monkeypatch):
@@ -63,9 +113,15 @@ def test_sealed_extras_only_describe_what_was_saved(tables, monkeypatch):
         monkeypatch.setitem(followup.MAKERS, name, lambda *a, **k: pytest.fail("a model was fitted"))
     t = followup.sealed_extras(tables, saved, n_boot=5)
     everyone = t[(t["companies"] == "Everyone") & (t["metric"] == "roc_auc")].set_index("model")["estimate"]
-    from sklearn.metrics import roc_auc_score
     assert everyone["logistic"] == pytest.approx(roc_auc_score(saved["y"], saved["logistic"]))
     assert t.groupby("companies")["n"].first()["Everyone"] == len(saved)
+
+    gone = set(saved["company_id"].iloc[::5])
+    c = tables.companies.assign(category=lambda x: x["category"].mask(x["company_id"].isin(gone), "unknown"))
+    t = followup.sealed_extras(replace(tables, companies=c), saved, n_boot=5)
+    n = t.groupby("companies")["n"].first()
+    assert n["Sector or country blank"] == len(gone)
+    assert n["Sector and country filled in"] == len(saved) - len(gone)
 
 
 def test_midyear_check_stays_in_development_and_uses_dated_features(tables):

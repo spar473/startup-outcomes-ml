@@ -103,8 +103,10 @@ def fill_blanks(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def only_blanks(df: pd.DataFrame) -> pd.DataFrame:
-    """Forget every value and keep only whether each field is filled in."""
-    blank = {c: np.where(df[c] == "unknown", "unknown", "known") for c in CATEGORICAL}
+    """Forget every value and keep only whether each field is filled in.
+
+    A blank state is left out: it mostly means a company outside the United States, not a thin profile."""
+    blank = {c: np.where((df[c] == "unknown") & (c != "state"), "unknown", "known") for c in CATEGORICAL}
     return df.assign(**blank, age_months=df["age_months"].where(df["age_months"].isna(), 0.0))
 
 

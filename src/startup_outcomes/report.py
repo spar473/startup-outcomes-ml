@@ -82,7 +82,9 @@ def decomposition_section(r: dict) -> str:
         "The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.",
         markdown(path_table(r).rename(columns=heads), "Step"),
         *(["**The same question throughout.** The path above also changes the question, and the 24-month "
-           "label is easier to rank, which hides part of the loss. Here the label and the rows stay fixed:",
+           "label is easier to rank, which hides part of the loss. Here the label and the rows stay "
+           "fixed. The first row is the worst case, because its features already include the rounds that the "
+           "label asks about:",
            markdown(path_table(r, path="same_question").rename(columns=heads), "Step")]
           if "same_question" in r else []),
         "A negative share means that the honest score is the higher one.", markdown(share, "From → to"),
@@ -230,7 +232,7 @@ def flat_section(r: dict) -> str:
 
     honest, leak = auc(r["honest"]), auc(r["with_types_seen"])
     rows = pd.concat([auc(r["naive"]).assign(row="Leaky recipe: totals, final status, random folds"),
-                      honest.assign(row="Honest, " + honest["unknown"]),
+                      honest.assign(row="Dated features only, " + honest["unknown"]),
                       leak.assign(row="Leaky: round types seen by 2014 added, " + leak["unknown"]),
                       *([auc(r["blanks"]).assign(row=lambda d: "Unknown rows dropped, " + d["version"])]
                         if "blanks" in r else [])])
@@ -283,6 +285,8 @@ def followup_section(r: dict) -> str:
         "Development folds, model against sorting by one column:", table(r["rules"], ["model"], "Score"),
         "Development folds, each half of the label:",
         table(r["by_outcome"], ["outcome", "model"], "Judged on"),
+        *(["Lead over sorting by total raised, on the same rows:", table(
+            r["lead_by_outcome"], ["outcome", "model"], "Judged on")] if "lead_by_outcome" in r else []),
         f"ROC AUC on {r['learning_curve_test_year']} by number of training rows (default settings; the range "
         "is the middle 95% of random training sets, and the last row has only one):",
         markdown(_wide(curve, "rows", "model"), "Training rows"),

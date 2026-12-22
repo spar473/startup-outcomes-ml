@@ -66,7 +66,7 @@ def against_rules(data: pd.DataFrame, preds: pd.DataFrame, n_boot: int = N_BOOT)
 
 
 def by_outcome(tables: Tables, data: pd.DataFrame, folds: list[Fold], preds: pd.DataFrame, numeric,
-               categorical, n_boot: int = N_BOOT) -> pd.DataFrame:
+               categorical, n_boot: int = N_BOOT) -> dict:
     """The same scores judged on each half of the label, and logistic regression trained for exits alone."""
     d = add_rules(data, preds)
     d = d.join(split_outcomes(tables, d))
@@ -76,9 +76,14 @@ def by_outcome(tables: Tables, data: pd.DataFrame, folds: list[Fold], preds: pd.
     d = d.merge(own[["company_id", "cutoff", "logistic"]].rename(columns={"logistic": "trained_on_exits"}),
                 on=["company_id", "cutoff"], validate="one_to_one")
     models = ["logistic", "Sort by total raised"]
-    parts = [_mean(replicate(d, models + ["trained_on_exits"] * (y == "y_exit"), y=y, n_boot=n_boot))
-             .assign(outcome=name) for y, name in OUTCOMES.items()]
-    return pd.concat(parts, ignore_index=True)
+    parts, lead = [], []
+    for y, name in OUTCOMES.items():
+        shown = models + ["trained_on_exits"] * (y == "y_exit")
+        reps = replicate(d, shown, y=y, n_boot=n_boot)
+        parts.append(_mean(reps).assign(outcome=name))
+        lead += [{"outcome": name, "model": m, "metric": k, **difference(reps, m, models[1], k)}
+                 for m in shown if m != models[1] for k in ("average_precision", "roc_auc")]
+    return {"scores": pd.concat(parts, ignore_index=True), "lead": pd.DataFrame(lead)}
 
 
 def midyear(tables: Tables, day: str = "06-30", first: int = 2005, last: int = 2009,

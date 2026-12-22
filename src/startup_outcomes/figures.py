@@ -151,7 +151,7 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None, n_s
 def same_question(result: dict, dataset_id: str):
     """ROC AUC on the study's own question, from fully leaky to honest, on the same companies."""
     d = pd.DataFrame(result["same_question"]).query("metric == 'roc_auc'")
-    lost = pd.DataFrame(result["skill_lost"]).set_index("from")["estimate"]
+    lost = pd.DataFrame(result["skill_lost"]).drop_duplicates("from").set_index("from")["estimate"]
     steps = list(d.sort_values("order")["step"].drop_duplicates())
     fig, axes = viz.subplots(10.5, 4.1, ncols=2, sharey=True, sharex=True)
     heads = {"boosting": "Gradient boosting", "logistic": "Logistic regression"}
@@ -171,11 +171,12 @@ def same_question(result: dict, dataset_id: str):
     a, b = (lost[f"{m}, leaky, same rows and 24-month label"] for m in heads)
     keys = [Patch(color=viz.LEAKY, label="Still leaking"),
             Patch(color=viz.HONEST, label="Honest about dates")]
-    title = (f"Same question throughout: leaks were {a:.0%} of boosting's skill, "
-             f"{b:.0%} of logistic regression's")
+    title = f"At worst, honest testing removes {a:.0%} of boosting's skill and {b:.0%} of logistic's"
     viz.titled(fig, title, dataset_id, "Question: a new round, acquisition or listing within 24 months. "
                f"Every bar scores the same {result['n_test_rows']:,} rows, 2007 to 2009. Skill = ROC AUC "
-               "above 0.5. Lines: 95% intervals over companies.", legend={"handles": keys})
+               "above 0.5. The first bar is the worst case: features read at the end of the data already "
+               "include the rounds being predicted. Lines: 95% intervals over companies.",
+               legend={"handles": keys})
     return fig
 
 
@@ -418,7 +419,7 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, bl
     """ROC AUC on the flat file: the leaky recipe, the honest one for each reading of the labels, and the
     honest one with a single leaky column added, with blanks hidden and with nothing but the blanks."""
     rows = [("Leaky recipe\n(final status, random folds)", naive)]
-    rows += [(f"Honest, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
+    rows += [(f"Dated features only, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
     dropped = leak[leak["unknown"] == honest["unknown"].iloc[0]]
     rows.insert(2, ("The same, plus round types seen\nby 2014 (one leaky column)", dropped))
     rows += [(name.capitalize(), g) for name, g in blanks.groupby("version", sort=False)]
@@ -435,7 +436,7 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, bl
     ax.set_xlim(0.5, 1.0)
     ax.set_xlabel("ROC AUC (0.5 = chance)")
     ax.grid(axis="y", visible=False)
-    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Honest about dates"),
+    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Dated features only"),
                Patch(color=viz.GREY, label="Blanks only")]
     marks = [Line2D([], [], color=viz.MUTED, linestyle="", marker=viz.MODEL_MARKERS[m],
                     label=viz.MODEL_NAMES[m]) for m in ("logistic", "boosting")]
@@ -528,7 +529,7 @@ def rules_and_outcomes(scores: pd.DataFrame, halves: pd.DataFrame, dataset_id: s
         ax.set_xlim(0.5, 0.85)
         ax.set_xlabel("ROC AUC (0.5 = chance)")
         ax.grid(axis="y", visible=False)
-    viz.titled(fig, "The model beats sorting by one column, but it predicts funding, not exits", dataset_id,
+    viz.titled(fig, "The model beats sorting by one column, but is much weaker on exits", dataset_id,
                f"{n_rows:,} company rows, test cutoffs 2007 to 2009. Blue: models. Grey: one-column rules. "
                "Lines: 95% intervals over companies.")
     return fig
