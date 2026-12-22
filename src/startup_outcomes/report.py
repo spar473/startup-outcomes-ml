@@ -257,6 +257,31 @@ def then_section(r: dict) -> str:
         markdown(_wide(both.rename(columns={"rate": "estimate"}), "stage", "period"), "Stage of the round")])
 
 
+def spread_part(records: list[dict]) -> list[str]:
+    d = pd.DataFrame(records)
+    names = {"leaky": "Leaky first bar, other random splits",
+             "honest": "Honest last bar, resampled training companies", "lost": "Share of skill lost"}
+    d["what"] = pd.Categorical(d["what"].map(names), list(names.values()), ordered=True)
+    return [f"The fixed-question comparison fitted {int(d['refits'].max())} times again (ROC AUC, middle 95% "
+            "of refits, same test companies). Resampled training sets hold fewer different companies, so the "
+            "honest scores sit a little lower than the published ones:",
+            markdown(_wide(d, "what", "learner").rename(columns=str.capitalize), "Refitted")]
+
+
+def within_part(r: dict, names: dict) -> list[str]:
+    out = []
+    heads = {"within_groups": "Development folds", "within_groups_sealed": "Saved sealed predictions"}
+    for key, head in heads.items():
+        d = pd.DataFrame(r[key])
+        base = d[d["metric"] == "base_rate"].drop_duplicates("group").set_index("group")["estimate"]
+        d = d[d["metric"] == "roc_auc"]
+        d = d.assign(model=d["model"].map(lambda m: names.get(m, m)),
+                     group=[f"{x.group} (n = {x.n:,}, {base[x.group]:.0%} with an event)"
+                            for x in d[["group", "n"]].itertuples()])
+        out += [f"{head}, ROC AUC inside each group:", markdown(_wide(d, "group", "model"), "Companies")]
+    return out
+
+
 def midyear_part(m: dict, table) -> list[str]:
     lost = pd.DataFrame(m["skill_lost"])
     shares = "; ".join(f"{r.learner} {r.estimate:.0%} ({r.lo:.0%} to {r.hi:.0%})" for r in lost.itertuples())
@@ -291,6 +316,8 @@ def followup_section(r: dict) -> str:
         "is the middle 95% of random training sets, and the last row has only one):",
         markdown(_wide(curve, "rows", "model"), "Training rows"),
         *(midyear_part(r["midyear"], table) if "midyear" in r else []),
+        *(spread_part(r["refit_spread"]) if "refit_spread" in r else []),
+        *(within_part(r, names) if "within_groups" in r else []),
         "The saved sealed predictions, described further. No model was fitted:",
         table(sealed, ["companies", "model"], "Companies and score",
               ("average_precision", "roc_auc", "top_decile_lift", "base_rate"))])

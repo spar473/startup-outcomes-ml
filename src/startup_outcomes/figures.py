@@ -533,3 +533,30 @@ def rules_and_outcomes(scores: pd.DataFrame, halves: pd.DataFrame, dataset_id: s
                f"{n_rows:,} company rows, test cutoffs 2007 to 2009. Blue: models. Grey: one-column rules. "
                "Lines: 95% intervals over companies.")
     return fig
+
+
+def within_groups(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: str):
+    """ROC AUC inside each stage and recency group: the model next to sorting by total raised."""
+    keep = ("logistic", "Sort by total raised")
+    dev, sealed = (d[(d["metric"] == "roc_auc") & d["model"].isin(keep)] for d in (dev, sealed))
+    groups = [g for g in dev["group"].drop_duplicates() if g in set(sealed["group"])][::-1]
+    fig, axes = viz.subplots(10.5, 5.2, ncols=2, sharey=True, sharex=True)
+    for ax, d, head in ((axes[0], dev, "2007 to 2009"), (axes[1], sealed, "Sealed year 2010")):
+        for m, colour in zip(keep, (viz.HONEST, viz.GREY), strict=True):
+            g = d[d["model"] == m].set_index("group").loc[groups]
+            viz.whiskers(ax, range(len(groups)), g["estimate"], g["lo"], g["hi"], colour, horizontal=True)
+            for y, r in enumerate(g.itertuples()):
+                ax.text(r.hi + 0.006, y, f"{r.estimate:.2f}", va="center", fontsize=9)
+        ax.set_title(head, fontsize=10.5, loc="left")
+        ax.set_xlabel("ROC AUC inside the group (0.5 = chance)")
+        ax.set_xlim(0.45, 0.85)
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(range(len(groups)), groups, color=viz.INK)
+    both = [d.set_index(["model", "group"]).loc[m] for d in (dev, sealed) for m in keep]
+    low = min(b["estimate"].loc[groups].min() for b in (both[0], both[2]))
+    title = f"The model still ranks companies of one stage or one funding age, at {low:.2f} or better"
+    viz.titled(fig, title, dataset_id, "Companies are compared only with others of the same stage, or with a "
+               "round equally long ago. Lines: 95% intervals over companies.",
+               legend={"handles": [Patch(color=viz.HONEST, label="Logistic regression"),
+                                   Patch(color=viz.GREY, label="Sort by total raised")]})
+    return fig

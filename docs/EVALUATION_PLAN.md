@@ -198,3 +198,9 @@ target, horizon, splits, headline metric, model and sealed result are unchanged.
 - **Blank fields in the flat file:** the honest score with blanks filled in, and with nothing but the blanks.
 - **A mid-year check:** the fixed-question comparison repeated for 30 June 2007 to 2009, to see whether the
   answer hangs on year ends. Written here before it was run.
+- **Within-group skill:** the same predictions, scored inside each stage and inside groups by time since the
+  last round, on the development folds and on the saved sealed predictions. A buyer compares companies of one
+  stage, and a company with no round for years is easy to rank last. Written here before it was run.
+- **Refit spread:** the published intervals resample test companies only. On the development folds, both learners
+  are refitted on resampled training companies, and the leaky first step on other random splits. Written here
+  before it was run.

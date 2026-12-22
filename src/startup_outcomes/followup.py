@@ -13,9 +13,11 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.model_selection import KFold
 
+from .base_rates import STAGE_ORDER, STAGES, UNKNOWN_STAGE
 from .bootstrap import N_BOOT, difference, intervals, replicate
-from .decompose import LEARNERS, SAME_QUESTION, _summary, cell_predictions, leaky_panel
+from .decompose import FEATURE_SETS, LABELS, LEARNERS, SAME_QUESTION, _summary, cell_predictions, leaky_panel
 from .features import features_as_of
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, window_end
@@ -107,6 +109,72 @@ def midyear(tables: Tables, day: str = "06-30", first: int = 2005, last: int = 2
         lost.append({"learner": m, **_summary((leaky - honest) / (leaky - 0.5))})
     return {"cutoffs": [str(f.test_cutoff.date()) for f in folds], "n": len(test), "scores": _mean(reps),
             "skill_lost": pd.DataFrame(lost)}
+
+
+RECENCY = ["Last round under 12 months ago", "Last round 12 to 24 months ago",
+           "Last round over 24 months ago"]
+
+
+def groups_known_then(known: pd.DataFrame) -> pd.DataFrame:
+    """Stage and time since the last round, both as of the cutoff."""
+    stage = known["max_stage"].map(STAGES).fillna(UNKNOWN_STAGE)
+    recency = pd.cut(known["months_since_last_round"], [-np.inf, 12, 24, np.inf], labels=RECENCY, right=False)
+    return known[["company_id", "cutoff"]].assign(stage=stage, recency=recency.astype(object))
+
+
+def within_groups(known: pd.DataFrame, preds: pd.DataFrame, n_boot: int = N_BOOT, min_events: int = 20,
+                  scores=("logistic", "boosting", "Sort by total raised")) -> pd.DataFrame:
+    """The same predictions scored inside each group. Groups with too few events in a year are left out."""
+    d = add_rules(known, preds).merge(groups_known_then(known), on=["company_id", "cutoff"],
+                                      validate="one_to_one")
+    parts = []
+    for column, order in (("stage", STAGE_ORDER), ("recency", RECENCY)):
+        for name in order:
+            g = d[d[column] == name]
+            events = g.groupby("cutoff")["y"].agg(["sum", "size"])
+            if len(events) < d["cutoff"].nunique() or events["sum"].min() < min_events:
+                continue
+            parts.append(_mean(replicate(g, list(scores), n_boot=n_boot)).assign(group=name, n=len(g)))
+    return pd.concat(parts, ignore_index=True)
+
+
+def refit_spread(data: pd.DataFrame, folds: list[Fold], repeats: int = 20, seed: int = SEED) -> pd.DataFrame:
+    """How much the first and the last bar of the fixed-question path move when the models are fitted again.
+
+    Honest: training companies drawn with replacement. Leaky: another random split. Mean ROC AUC of the test
+    years; the test companies stay the same throughout."""
+    rng, out = np.random.default_rng(seed), []
+    tests = [np.flatnonzero(data["cutoff"] == f.test_cutoff) for f in folds]
+
+    def score(cell, pairs) -> float:
+        numeric, categorical = FEATURE_SETS[cell.features]
+        X, y, p = data[[*numeric, *categorical]], data[LABELS[cell.label]], np.full(len(data), np.nan)
+        for train, test in pairs:
+            m = LEARNERS[cell.learner](numeric, categorical).fit(X.iloc[train], y.iloc[train])
+            p[test] = m.predict_proba(X.iloc[test])[:, 1]
+        return float(np.mean([roc_auc_score(y.iloc[t], p[t]) for t in tests]))
+
+    for repeat in range(repeats):
+        honest = []
+        for f, test in zip(folds, tests, strict=True):
+            train = np.flatnonzero(data["cutoff"].isin(f.train_cutoffs))
+            rows_of = pd.Series(train).groupby(data["company_id"].to_numpy()[train]).agg(list)
+            drawn = rows_of.iloc[rng.integers(0, len(rows_of), len(rows_of))]
+            honest.append((np.concatenate(drawn.to_list()), test))
+        leaky = list(KFold(5, shuffle=True, random_state=seed + 1 + repeat).split(data))
+        for m in LEARNERS:
+            out.append({"learner": m, "repeat": repeat,
+                        "leaky": score(replace(SAME_QUESTION[0][1], learner=m), leaky),
+                        "honest": score(replace(SAME_QUESTION[-1][1], learner=m), honest)})
+    return pd.DataFrame(out)
+
+
+def spread_summary(spread: pd.DataFrame) -> pd.DataFrame:
+    s = spread.assign(lost=(spread["leaky"] - spread["honest"]) / (spread["leaky"] - 0.5))
+    long = s.melt(["learner", "repeat"], ["leaky", "honest", "lost"], "what")
+    g = long.groupby(["what", "learner"])["value"]
+    return pd.DataFrame({"estimate": g.mean(), "lo": g.quantile(0.025), "hi": g.quantile(0.975),
+                         "refits": g.size()}).reset_index()
 
 
 def learning_curve(data: pd.DataFrame, fold: Fold, numeric, categorical, sizes=(1500, 3000, 6000),

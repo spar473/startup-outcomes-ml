@@ -136,3 +136,41 @@ def test_midyear_check_stays_in_development_and_uses_dated_features(tables):
     lost = r["skill_lost"].set_index("learner")["estimate"]
     first, last = auc["logistic, leaky"], auc["logistic, honest"]
     assert lost["logistic"] == pytest.approx((first - last) / (first - 0.5))
+
+
+def test_groups_are_known_at_the_cutoff_and_scored_on_their_own_rows(tables, dev):
+    from startup_outcomes.features import features_as_of
+
+    _, data, preds = dev
+    g = followup.groups_known_then(data)
+    assert set(g["recency"]) <= set(followup.RECENCY)
+    assert g["recency"].notna().all()
+    recent = data["months_since_last_round"] < 12
+    assert (g["recency"].eq(followup.RECENCY[0]) == recent).all()
+    t = preds["cutoff"].max()
+    then = features_as_of(tables, t).reset_index().assign(cutoff=t)
+    late = g[g["cutoff"] == t].set_index("company_id")["stage"]
+    assert late.equals(followup.groups_known_then(then).set_index("company_id")["stage"].loc[late.index])
+
+    table = followup.within_groups(data, preds, n_boot=5).query("metric == 'roc_auc' and model == 'logistic'")
+    d = preds.merge(g, on=["company_id", "cutoff"])
+    for r in table.itertuples():
+        column = "recency" if r.group in followup.RECENCY else "stage"
+        by_year = [roc_auc_score(x["y"], x["logistic"]) for _, x in d[d[column] == r.group].groupby("cutoff")]
+        assert r.estimate == pytest.approx(np.mean(by_year))
+        assert r.n == (d[column] == r.group).sum()
+    assert len(table) >= 3
+
+
+def test_refit_spread_resamples_training_companies_only(tables):
+    from startup_outcomes.decompose import development_folds, leaky_panel
+
+    folds = development_folds(tables)
+    data = leaky_panel(tables, folds)
+    a = followup.refit_spread(data, folds, repeats=2)
+    assert a.equals(followup.refit_spread(data, folds, repeats=2))
+    assert a.groupby("learner")["honest"].nunique().eq(2).all()
+    s = followup.spread_summary(a).set_index(["what", "learner"])
+    x = a[a["learner"] == "logistic"]
+    lost = ((x["leaky"] - x["honest"]) / (x["leaky"] - 0.5)).mean()
+    assert s.loc[("lost", "logistic"), "estimate"] == pytest.approx(lost)
