@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 9aaeb65; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 1b75b4b; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -294,7 +294,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Follow-up questions, asked after the sealed test
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit eebf201; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 1b75b4b; 2026-12-23.*
 
 Nothing here changed the model or the sealed result.
 
@@ -356,6 +356,58 @@ The fixed-question comparison fitted 30 times again (ROC AUC, middle 95% of refi
 | Honest last bar, resampled training companies | 0.682 (0.677 to 0.690) | 0.699 (0.693 to 0.707) |
 | Leaky first bar, other random splits | 0.874 (0.874 to 0.875) | 0.856 (0.856 to 0.857) |
 | Share of skill lost | 0.513 (0.493 to 0.528) | 0.441 (0.418 to 0.459) |
+
+Development folds, ROC AUC inside each group (private equity left out, too few events):
+
+| Companies | Logistic regression | Gradient boosting | Sort by most recent round | Sort by total raised |
+| --- | ---: | ---: | ---: | ---: |
+| Angel or seed (n = 4,284, 25% with an event) | 0.687 (0.663 to 0.708) | 0.696 (0.673 to 0.718) | 0.645 (0.625 to 0.665) | 0.590 (0.564 to 0.615) |
+| Series A (n = 6,171, 38% with an event) | 0.713 (0.696 to 0.730) | 0.710 (0.695 to 0.727) | 0.613 (0.596 to 0.629) | 0.571 (0.552 to 0.591) |
+| Series B (n = 4,000, 43% with an event) | 0.694 (0.672 to 0.714) | 0.687 (0.666 to 0.708) | 0.588 (0.566 to 0.609) | 0.607 (0.584 to 0.630) |
+| Series C or later (n = 3,386, 45% with an event) | 0.675 (0.652 to 0.696) | 0.635 (0.614 to 0.656) | 0.604 (0.583 to 0.624) | 0.628 (0.604 to 0.653) |
+| Stage not recorded (n = 5,683, 22% with an event) | 0.670 (0.649 to 0.693) | 0.657 (0.637 to 0.678) | 0.575 (0.553 to 0.597) | 0.569 (0.547 to 0.591) |
+| Last round under 12 months ago (n = 10,007, 41% with an event) | 0.694 (0.684 to 0.706) | 0.682 (0.671 to 0.694) | 0.518 (0.506 to 0.530) | 0.587 (0.575 to 0.599) |
+| Last round 12 to 24 months ago (n = 6,606, 35% with an event) | 0.708 (0.695 to 0.721) | 0.702 (0.689 to 0.715) | 0.547 (0.532 to 0.561) | 0.634 (0.620 to 0.648) |
+| Last round over 24 months ago (n = 6,959, 22% with an event) | 0.691 (0.671 to 0.709) | 0.666 (0.646 to 0.685) | 0.565 (0.544 to 0.584) | 0.631 (0.612 to 0.652) |
+
+Lead of logistic regression over each rule, paired:
+
+| Companies | Sort by most recent round | Sort by total raised |
+| --- | ---: | ---: |
+| Angel or seed | 0.042 (0.017 to 0.067) | 0.097 (0.067 to 0.127) |
+| Series A | 0.101 (0.082 to 0.119) | 0.142 (0.120 to 0.164) |
+| Series B | 0.105 (0.083 to 0.128) | 0.086 (0.061 to 0.111) |
+| Series C or later | 0.071 (0.047 to 0.092) | 0.047 (0.021 to 0.070) |
+| Stage not recorded | 0.095 (0.070 to 0.120) | 0.102 (0.076 to 0.130) |
+| Last round under 12 months ago | 0.175 (0.161 to 0.191) | 0.107 (0.094 to 0.120) |
+| Last round 12 to 24 months ago | 0.161 (0.144 to 0.181) | 0.074 (0.058 to 0.089) |
+| Last round over 24 months ago | 0.126 (0.103 to 0.149) | 0.059 (0.036 to 0.082) |
+
+Saved sealed predictions, ROC AUC inside each group (private equity left out, too few events):
+
+| Companies | Logistic regression | Gradient boosting | Sort by most recent round | Sort by total raised |
+| --- | ---: | ---: | ---: | ---: |
+| Angel or seed (n = 2,910, 24% with an event) | 0.729 (0.708 to 0.750) | 0.760 (0.740 to 0.779) | 0.710 (0.690 to 0.729) | 0.588 (0.565 to 0.613) |
+| Series A (n = 2,831, 37% with an event) | 0.751 (0.732 to 0.768) | 0.764 (0.745 to 0.782) | 0.694 (0.675 to 0.713) | 0.553 (0.529 to 0.574) |
+| Series B (n = 1,733, 42% with an event) | 0.745 (0.722 to 0.768) | 0.761 (0.736 to 0.784) | 0.681 (0.656 to 0.708) | 0.597 (0.571 to 0.623) |
+| Series C or later (n = 1,577, 49% with an event) | 0.726 (0.702 to 0.751) | 0.720 (0.696 to 0.745) | 0.689 (0.664 to 0.716) | 0.635 (0.609 to 0.662) |
+| Stage not recorded (n = 3,950, 25% with an event) | 0.685 (0.668 to 0.703) | 0.718 (0.702 to 0.736) | 0.645 (0.626 to 0.662) | 0.508 (0.488 to 0.530) |
+| Last round under 12 months ago (n = 5,424, 46% with an event) | 0.689 (0.676 to 0.703) | 0.713 (0.701 to 0.727) | 0.535 (0.520 to 0.549) | 0.587 (0.573 to 0.602) |
+| Last round 12 to 24 months ago (n = 2,551, 35% with an event) | 0.729 (0.709 to 0.749) | 0.735 (0.715 to 0.754) | 0.549 (0.526 to 0.573) | 0.629 (0.607 to 0.651) |
+| Last round over 24 months ago (n = 5,064, 18% with an event) | 0.723 (0.704 to 0.741) | 0.730 (0.712 to 0.747) | 0.574 (0.554 to 0.595) | 0.652 (0.632 to 0.670) |
+
+Lead of logistic regression over each rule, paired:
+
+| Companies | Sort by most recent round | Sort by total raised |
+| --- | ---: | ---: |
+| Angel or seed | 0.019 (-0.006 to 0.043) | 0.141 (0.112 to 0.168) |
+| Series A | 0.056 (0.037 to 0.075) | 0.198 (0.172 to 0.224) |
+| Series B | 0.064 (0.037 to 0.091) | 0.149 (0.122 to 0.177) |
+| Series C or later | 0.037 (0.011 to 0.064) | 0.091 (0.067 to 0.119) |
+| Stage not recorded | 0.040 (0.019 to 0.062) | 0.176 (0.151 to 0.200) |
+| Last round under 12 months ago | 0.154 (0.135 to 0.173) | 0.102 (0.085 to 0.118) |
+| Last round 12 to 24 months ago | 0.180 (0.150 to 0.209) | 0.100 (0.075 to 0.122) |
+| Last round over 24 months ago | 0.149 (0.127 to 0.170) | 0.071 (0.051 to 0.092) |
 
 The saved sealed predictions, described further. No model was fitted:
 

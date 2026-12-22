@@ -59,6 +59,9 @@ investors.*
 
 - **In practice:** 71% of the tenth of companies that the chosen model scored highest had an event, against
   33% of all.
+- **It does not only tell stages apart.** Among companies of one stage its ROC AUC on 2010 runs from 0.685 (stage
+  not recorded) to 0.751 (Series A). Sorting by most recent round gives 0.645 to 0.710. The weak spot is angel and
+  seed companies: there the model is not clearly better than that simple sort (0.729 against 0.710).
 - **It is much weaker on exits.** On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for being
   acquired or listed. For exits, simply sorting companies by total money raised does better (0.627). A model
   trained on exits alone reaches 0.668.
