@@ -59,6 +59,8 @@ investors.*
 
 - **In practice:** 71% of the tenth of companies that the chosen model scored highest had an event, against
   33% of all.
+- **It does not only tell stages apart.** Among Series A companies alone its ROC AUC on 2010 is 0.751, and among
+  angel and seed companies 0.729. Sorting by money raised gives 0.551 and 0.526 there.
 - **It is much weaker on exits.** On 2007 to 2009 its ROC AUC is 0.723 for a new round and 0.601 for being
   acquired or listed. For exits, simply sorting companies by total money raised does better (0.627). A model
   trained on exits alone reaches 0.668.
@@ -81,7 +83,8 @@ investors.*
   regression and 0.748 for boosting.
 - **Many records were typed in later.** In 2007 to 2009, companies already on file scored 0.027 lower than
   everyone; in 2010, 0.020 higher. The investor history helps less when only what was on file is counted.
-- **One sealed year is one draw.** The intervals cover which companies were tested, not which year.
+- **One sealed year is one draw.** The intervals cover which companies were tested, not which year. Fitting the
+  2007 to 2009 models again on resampled training companies moves their scores by less than 0.01 either way.
 - **The held-back year was not fully untouched.** The 2009 outcomes, used to choose the model, overlap the
   sealed period by 12 months.
 - **If success were as rare as 1.9%,** the rate VCBench uses for its own, stricter definition, the same top tenth

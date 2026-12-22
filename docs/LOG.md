@@ -176,3 +176,12 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Also fixed:** three committed pages showed a local folder path; a test now forbids that. `constraints.txt`
   records the exact versions. All notebooks were run again on one commit, 9aaeb65; the sealed result was only
   read and its file did not change.
+
+### 07:22 Two weak points a sceptical reader would raise (declared in the plan first)
+- **Dataset:** `crunchbase2013`, notebook 11, commit in the result file. Nothing about the model changed.
+- **"Maybe it only knows that Series B companies raise more than seed companies."** No. Inside one stage the
+  chosen model scores ROC AUC 0.670 to 0.713 on 2007 to 2009 and 0.685 to 0.751 on the saved sealed
+  predictions. Inside groups with an equally old last round: 0.691 to 0.708 and 0.689 to 0.729.
+- **"The intervals ignore the training sample."** True, so the fixed-question comparison was fitted 30 times
+  again. The honest scores move by less than 0.01 either way, the leaky ones by less than 0.001, and the share of
+  skill lost stays between 49% and 53% (boosting) and between 42% and 46% (logistic regression).
