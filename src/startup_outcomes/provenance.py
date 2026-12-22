@@ -75,7 +75,7 @@ def save_result(name: str, payload: dict, *dataset_ids: str, source: str) -> Pat
     path = folder / f"{name}.json"
     text = json.dumps({"provenance": s | {"source": source}, **payload}, indent=1, default=_plain)
     path.write_text(text + "\n", encoding="utf-8", newline="\n")
-    return path
+    return Path(folder.name, path.name)  # a notebook shows this, so it must not name anyone's folders
 
 
 def load_result(name: str, *dataset_ids: str) -> dict:

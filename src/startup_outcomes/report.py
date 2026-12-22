@@ -255,6 +255,14 @@ def then_section(r: dict) -> str:
         markdown(_wide(both.rename(columns={"rate": "estimate"}), "stage", "period"), "Stage of the round")])
 
 
+def midyear_part(m: dict, table) -> list[str]:
+    lost = pd.DataFrame(m["skill_lost"])
+    shares = "; ".join(f"{r.learner} {r.estimate:.0%} ({r.lo:.0%} to {r.hi:.0%})" for r in lost.itertuples())
+    return [f"The fixed-question comparison on 30 June instead of 31 December ({m['n']:,} rows, 2007 to "
+            f"2009; default settings). Share of skill above chance that is lost: {shares}.",
+            table(m["scores"], ["model"], "Model")]
+
+
 def followup_section(r: dict) -> str:
     names = MODELS | {"trained_on_exits": "Logistic regression, trained on exits"}
 
@@ -278,6 +286,7 @@ def followup_section(r: dict) -> str:
         f"ROC AUC on {r['learning_curve_test_year']} by number of training rows (default settings; the range "
         "is the middle 95% of random training sets, and the last row has only one):",
         markdown(_wide(curve, "rows", "model"), "Training rows"),
+        *(midyear_part(r["midyear"], table) if "midyear" in r else []),
         "The saved sealed predictions, described further. No model was fitted:",
         table(sealed, ["companies", "model"], "Companies and score",
               ("average_precision", "roc_auc", "top_decile_lift", "base_rate"))])

@@ -8,17 +8,20 @@ of the two learners change from year to year?
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from .bootstrap import N_BOOT, difference, intervals, replicate
+from .decompose import LEARNERS, SAME_QUESTION, _summary, cell_predictions, leaky_panel
 from .features import features_as_of
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, window_end
 from .ladder import MAKERS, ladder_predictions, rows
 from .models import SEED
-from .splits import Fold
+from .splits import Fold, walk_forward
 
 # Column and direction. Each rule sorts companies by one thing an analyst could look up.
 RULES = {"Sort by total raised": ("log_total_raised", 1), "Sort by last round size": ("log_last_round", 1),
@@ -76,6 +79,29 @@ def by_outcome(tables: Tables, data: pd.DataFrame, folds: list[Fold], preds: pd.
     parts = [_mean(replicate(d, models + ["trained_on_exits"] * (y == "y_exit"), y=y, n_boot=n_boot))
              .assign(outcome=name) for y, name in OUTCOMES.items()]
     return pd.concat(parts, ignore_index=True)
+
+
+def midyear(tables: Tables, day: str = "06-30", first: int = 2005, last: int = 2009,
+            n_boot: int = N_BOOT) -> dict:
+    """The fixed-question comparison again, asked on 30 June instead of 31 December.
+
+    The first and the last step only. Test years stop in 2009, so nothing here is near the sealed cutoff."""
+    folds = walk_forward([pd.Timestamp(f"{y}-{day}") for y in range(first, last + 1)])
+    data = leaky_panel(tables, folds)
+    cells = {(m, end): replace(SAME_QUESTION[i][1], learner=m)
+             for m in LEARNERS for end, i in (("leaky", 0), ("honest", -1))}
+    for (m, end), cell in cells.items():
+        data[f"{m}, {end}"] = cell_predictions(data, folds, cell)
+    test = data[data["cutoff"].isin([f.test_cutoff for f in folds])]
+    reps = replicate(test, [f"{m}, {end}" for m, end in cells], n_boot=n_boot)
+    auc = reps[(reps["metric"] == "roc_auc") & (reps["fold"] == "mean")]
+    auc = auc.pivot(index="replicate", columns="model", values="value")
+    lost = []
+    for m in LEARNERS:
+        leaky, honest = auc[f"{m}, leaky"], auc[f"{m}, honest"]
+        lost.append({"learner": m, **_summary((leaky - honest) / (leaky - 0.5))})
+    return {"cutoffs": [str(f.test_cutoff.date()) for f in folds], "n": len(test), "scores": _mean(reps),
+            "skill_lost": pd.DataFrame(lost)}
 
 
 def learning_curve(data: pd.DataFrame, fold: Fold, numeric, categorical, sizes=(1500, 3000, 6000),

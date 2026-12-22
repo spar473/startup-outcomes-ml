@@ -443,8 +443,8 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, bl
                      for g in (honest, dropped))
     flags = blanks[(blanks["version"] == "only which fields are blank") & (blanks["metric"] == "roc_auc")]
     flags = flags.set_index("model")["estimate"]["logistic"]
-    viz.titled(fig, f"A second export: one leaky column lifts {before:.2f} to {after:.2f}, and blanks "
-               f"alone give {flags:.2f}",
+    viz.titled(fig, f"One leaky column lifts {before:.2f} to {after:.2f}; blank fields alone "
+               f"give {flags:.2f}",
                dataset_id, f"{int(naive['n'].iloc[0]):,} companies in the leaky row; "
                f"{int(honest['n'].min()):,} to {int(honest['n'].max()):,} in the others, on a different "
                "label. The last two leave out the unknown rows. Lines: 95% intervals.",

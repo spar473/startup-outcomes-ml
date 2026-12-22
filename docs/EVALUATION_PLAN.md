@@ -196,3 +196,5 @@ target, horizon, splits, headline metric, model and sealed result are unchanged.
 - **The saved sealed predictions, described further:** next to one-column rules, and split by whether sector
   and country are filled in. No model is fitted or scored again.
 - **Blank fields in the flat file:** the honest score with blanks filled in, and with nothing but the blanks.
+- **A mid-year check:** the fixed-question comparison repeated for 30 June 2007 to 2009, to see whether the
+  answer hangs on year ends. Written here before it was run.

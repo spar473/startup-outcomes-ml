@@ -66,3 +66,17 @@ def test_sealed_extras_only_describe_what_was_saved(tables, monkeypatch):
     from sklearn.metrics import roc_auc_score
     assert everyone["logistic"] == pytest.approx(roc_auc_score(saved["y"], saved["logistic"]))
     assert t.groupby("companies")["n"].first()["Everyone"] == len(saved)
+
+
+def test_midyear_check_stays_in_development_and_uses_dated_features(tables):
+    from startup_outcomes import decompose
+    from startup_outcomes.splits import SEALED_CUTOFF
+
+    r = followup.midyear(tables, n_boot=5)
+    assert r["cutoffs"] == ["2007-06-30", "2008-06-30", "2009-06-30"]
+    assert max(pd.Timestamp(c) for c in r["cutoffs"]) < SEALED_CUTOFF
+    assert set(r["skill_lost"]["learner"]) == set(decompose.LEARNERS)
+    auc = r["scores"].query("metric == 'roc_auc'").set_index("model")["estimate"]
+    lost = r["skill_lost"].set_index("learner")["estimate"]
+    first, last = auc["logistic, leaky"], auc["logistic, honest"]
+    assert lost["logistic"] == pytest.approx((first - last) / (first - 0.5))
