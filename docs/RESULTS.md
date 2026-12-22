@@ -294,7 +294,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Follow-up questions, asked after the sealed test
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit cdfa512; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit eebf201; 2026-12-23.*
 
 Nothing here changed the model or the sealed result.
 
