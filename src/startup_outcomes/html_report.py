@@ -34,6 +34,9 @@ th { font-weight: 600; } tbody th, td:first-child, th:first-child { text-align: 
 pre { white-space: pre-wrap; color: var(--muted); font-size: .82rem; }
 code { font-size: .9em; } section { border-top: 1px solid var(--line); margin-top: 3rem; }
 section > * { max-width: 44rem; } section > .wide { max-width: none; }
+@media (max-width: 40rem) { th, td { padding: .3rem .4rem; }
+  tbody th, td:first-child, th:first-child { white-space: normal; min-width: 7.5rem; }
+  td { white-space: normal; } }
 """
 
 
