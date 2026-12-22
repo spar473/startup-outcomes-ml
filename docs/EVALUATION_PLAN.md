@@ -83,3 +83,15 @@ Fixed in advance for the sealed run:
 
 Clarification, not a change: this source writes some undisclosed amounts as 0. The plan says "missing
 is not zero", so a zero amount is read as missing.
+
+### 2026-12-23: a pre-registered check for backfilled records (an addition, not a change)
+
+Also written before any model had been fitted to real data. The data audit shows that much of the
+study population was typed into Crunchbase after the cutoff (87% at the 2007 cutoff, 34% at 2009). An
+event dated before t is not always an event *known* before t, and a company may have been added
+because it did well. The target, population and headline metric stay as they are. In addition:
+
+- Development and sealed predictions are re-scored separately on companies whose record was created
+  before the cutoff and on those added later. No model is refitted or chosen on this basis.
+- If the score on already-recorded companies is lower, the write-up says that the headline honest
+  score is itself flattered, and by how much.

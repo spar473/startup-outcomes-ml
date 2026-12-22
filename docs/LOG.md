@@ -14,3 +14,11 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Loader fixes from a first data profile:** zero amounts read as missing, exact duplicate rounds
   counted once, rounds of companies missing from `objects.csv` dropped.
 - **Not verified:** which Kaggle copies were downloaded.
+
+### 2. Data card and notebook 01
+- **Datasets:** `crunchbase2013`, `crunchbase_flat`.
+- **Key finding:** 87% of the population at the 2007 cutoff was added to Crunchbase after that date
+  (66% at 2008, 34% at 2009, 14% at 2010). A backfill check was pre-registered in the evaluation plan
+  before any model was fitted.
+- **Changed:** `audit.py`, `bootstrap.py` (company-level intervals, checked against scikit-learn),
+  `viz.py`, `figures.py`, `provenance.py`, `notebooks/01`, `docs/DATA_CARD.md`.

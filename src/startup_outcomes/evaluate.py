@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
+from .bootstrap import weighted_metrics
 from .features import features_as_of
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, labels_at
@@ -14,23 +14,10 @@ from .splits import Fold
 
 
 def metrics(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
+    """Point estimates for one test set. k in precision_at_k is the number of positives."""
     y = np.asarray(y)
-    p = np.asarray(p)
-    n_pos = int(y.sum())
-    out = {"n": int(len(y)), "positives": n_pos, "base_rate": float(y.mean())}
-    if 0 < n_pos < len(y):
-        out["roc_auc"] = float(roc_auc_score(y, p))
-        out["average_precision"] = float(average_precision_score(y, p))
-        # Precision among the top-k scored, where k = number of positives (R-precision).
-        top = np.argsort(-p, kind="stable")[:n_pos]
-        out["precision_at_k"] = float(y[top].mean())
-        decile = np.argsort(-p, kind="stable")[: max(1, len(y) // 10)]
-        out["top_decile_lift"] = float(y[decile].mean() / y.mean())
-    else:
-        out.update(roc_auc=np.nan, average_precision=np.nan, precision_at_k=np.nan,
-                   top_decile_lift=np.nan)
-    out["brier"] = float(brier_score_loss(y, p))
-    return out
+    m = weighted_metrics(y, p, np.ones(len(y)))
+    return {"n": int(len(y)), "positives": int(y.sum()), **{k: float(v[0]) for k, v in m.items()}}
 
 
 def reliability(y, p, bins: int = 10) -> pd.DataFrame:
