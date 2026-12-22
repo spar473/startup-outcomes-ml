@@ -136,7 +136,7 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
     last = path["order"].max()
     a, b = auc["boosting"][0], auc["logistic"][0]
     c, d = auc["boosting"][last], auc["logistic"][last]
-    title = (f"Leakage made the flexible model look best ({a:.2f} vs {b:.2f}); an honest test reverses it "
+    title = (f"Leaks flatter the flexible model ({a:.2f} vs {b:.2f}); an honest test reverses it "
              f"({c:.2f} vs {d:.2f})" if a > b and c < d else
              f"Best score falls from {max(a, b):.2f} to {max(c, d):.2f} once the leaks are fixed")
     viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "

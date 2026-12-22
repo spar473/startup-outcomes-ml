@@ -4,7 +4,7 @@
    "crunchbase2013": "e29f66a87702",
    "success923": "c3bb25e6a923"
   },
-  "commit": "a014140",
+  "commit": "5a97152",
   "date": "2026-12-23",
   "synthetic": false,
   "source": "notebooks/02_naive_replication.ipynb"

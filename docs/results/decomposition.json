@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "a014140",
+  "commit": "5a97152",
   "date": "2026-12-23",
   "synthetic": false,
   "source": "notebooks/03_leakage_decomposition.ipynb"
@@ -768,9 +768,9 @@
   {
    "cell": "as_of_cutoff|window|walk_forward_new_companies|boosting",
    "metric": "average_precision",
-   "estimate": 0.408895751,
-   "lo": 0.3966194229,
-   "hi": 0.4225255869,
+   "estimate": 0.5169918351,
+   "lo": 0.5035095715,
+   "hi": 0.5329745769,
    "features": "as_of_cutoff",
    "label": "window",
    "split": "walk_forward_new_companies",
@@ -790,9 +790,9 @@
   {
    "cell": "as_of_cutoff|window|walk_forward_new_companies|logistic",
    "metric": "average_precision",
-   "estimate": 0.3904557474,
-   "lo": 0.3788815654,
-   "hi": 0.4036606104,
+   "estimate": 0.5363057777,
+   "lo": 0.5219313487,
+   "hi": 0.551499093,
    "features": "as_of_cutoff",
    "label": "window",
    "split": "walk_forward_new_companies",
@@ -1208,9 +1208,9 @@
   {
    "cell": "as_of_cutoff|window|walk_forward_new_companies|boosting",
    "metric": "roc_auc",
-   "estimate": 0.5814789417,
-   "lo": 0.5735030509,
-   "hi": 0.5905799,
+   "estimate": 0.690557239,
+   "lo": 0.6810796858,
+   "hi": 0.698922094,
    "features": "as_of_cutoff",
    "label": "window",
    "split": "walk_forward_new_companies",
@@ -1230,9 +1230,9 @@
   {
    "cell": "as_of_cutoff|window|walk_forward_new_companies|logistic",
    "metric": "roc_auc",
-   "estimate": 0.5729020532,
-   "lo": 0.563652164,
-   "hi": 0.5827362341,
+   "estimate": 0.7061350394,
+   "lo": 0.6970314501,
+   "hi": 0.7147126369,
    "features": "as_of_cutoff",
    "label": "window",
    "split": "walk_forward_new_companies",
@@ -1747,10 +1747,10 @@
   },
   {
    "learner": "boosting",
-   "difference": "Walk-forward, effect of companies seen in earlier years",
-   "estimate": 0.1112965724,
-   "lo": 0.1004879551,
-   "hi": 0.1214696181
+   "difference": "Walk-forward, gain from having seen the same company earlier",
+   "estimate": 0.0022182751,
+   "lo": -0.0011759281,
+   "hi": 0.005876304
   },
   {
    "learner": "logistic",
@@ -1775,10 +1775,10 @@
   },
   {
    "learner": "logistic",
-   "difference": "Walk-forward, effect of companies seen in earlier years",
-   "estimate": 0.13443343,
-   "lo": 0.1227096295,
-   "hi": 0.1456393401
+   "difference": "Walk-forward, gain from having seen the same company earlier",
+   "estimate": 0.0012004438,
+   "lo": -0.0003135506,
+   "hi": 0.0028135482
   }
  ],
  "test_cutoffs": [

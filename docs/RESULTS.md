@@ -6,7 +6,7 @@ Numbers in brackets are 95% intervals from resampling test companies 1,000 times
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 5a97152; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -45,7 +45,7 @@ Controls, as differences in ROC AUC:
 | Same features, measured at the end instead of at the cutoff | 0.075 (0.067 to 0.083) | 0.005 (-0.000 to 0.010) |
 | Walk-forward step, part due to fewer training rows | 0.018 (0.013 to 0.022) | 0.006 (0.004 to 0.008) |
 | Walk-forward step, part not explained by training size | 0.040 (0.034 to 0.047) | 0.031 (0.026 to 0.036) |
-| Walk-forward, effect of companies seen in earlier years | 0.111 (0.100 to 0.121) | 0.134 (0.123 to 0.146) |
+| Walk-forward, gain from having seen the same company earlier | 0.002 (-0.001 to 0.006) | 0.001 (-0.000 to 0.003) |
 
 Average ROC AUC lost to each fix over every order of applying them (Shapley values; negative means the score rose):
 
@@ -57,7 +57,7 @@ Average ROC AUC lost to each fix over every order of applying them (Shapley valu
 
 ## Honest model ladder (development folds)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit 5a97152; 2026-12-23.*
 
 | Mean over test cutoffs | Base rate | Logistic regression | Gradient boosting | Discrete-time hazard |
 | --- | ---: | ---: | ---: | ---: |
@@ -98,7 +98,7 @@ Change in average precision when one group of features is added to the base set:
 
 ## Calibration (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit 5a97152; 2026-12-23.*
 
 | Test cutoff | Mean predicted | After calibration | Observed | Gap (as fitted) | Gap (calibrated) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -124,7 +124,7 @@ Precision of the top tenth of scores, and the same scores restated for a 1.9% ba
 
 ## Robustness (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit 5a97152; 2026-12-23.*
 
 By what was on file at the cutoff:
 
@@ -154,9 +154,21 @@ One choice changed at a time:
 
 \* Uses final status, so it bounds a problem and is not point in time.
 
+## Base rates by stage: US-heavy Crunchbase data, outside view only
+
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/08_base_rates_outside_view.ipynb`; commit 5a97152; 2026-12-23.*
+
+| Highest stage so far | New round in 24 months | Acquired or listed in 24 months |
+| --- | ---: | ---: |
+| Angel or seed (n = 2,326) | 0.217 (0.202 to 0.233) | 0.044 (0.037 to 0.052) |
+| Series A (n = 3,124) | 0.328 (0.313 to 0.343) | 0.069 (0.061 to 0.077) |
+| Series B (n = 2,025) | 0.346 (0.327 to 0.366) | 0.106 (0.095 to 0.119) |
+| Series C or later (n = 1,483) | 0.342 (0.321 to 0.363) | 0.143 (0.129 to 0.159) |
+| Stage not recorded (n = 2,754) | 0.171 (0.159 to 0.184) | 0.061 (0.054 to 0.069) |
+
 ## Naive replication (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit 5a97152; 2026-12-23.*
 
 | Model and label | Average precision | ROC AUC | Base rate | Accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -171,7 +183,7 @@ Boosting ROC AUC over ten random 80/20 splits: 0.788 to 0.816, mean 0.802.
 
 ## Survivorship demo (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit a014140; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit 5a97152; 2026-12-23.*
 
 One model trained on the 923-company file, which leaves out operating companies:
 

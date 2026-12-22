@@ -48,3 +48,44 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   0.733. So of the last drop (0.057), about 0.018 is less data and 0.040 is time.
 - **Survivorship:** precision 79% on `success923`, 14% on all other funded companies.
 - **README claim dropped:** no source was found for "public notebooks often report ROC AUC above 0.9".
+
+### Review of items 1 to 5 and 10 (independent reviewer, read at 790fe48)
+- **Verdicts:** registry PASS WITH NOTES; data card and notebook 01 FAIL; loader and first run FAIL;
+  naive replication PASS WITH NOTES; decomposition FAIL; survivorship PASS WITH NOTES.
+- **The main objection was right:** the decomposition used boosting only, and the size of the leak depends
+  on the learner. It now runs for boosting and logistic regression, with the same settings in every bar.
+- **Also fixed:** stale population counts in the card, the claim that the decomposition design was
+  pre-registered (the history cannot show it), missing results page, stale README and DATA.md, intervals
+  missing from tables, what the intervals do not cover, the overlap between the 2009 labels and the sealed
+  window (now disclosed in the plan), wording of the survivorship demo.
+
+### 05:02 A mistake of my own, found on reading the new table
+- A new control suggested that walk-forward scores owed 0.11 to 0.13 ROC AUC to companies seen in earlier
+  years. That was an artefact: it dropped the test year's companies from training, which left only
+  companies that had already exited or closed. With company folds instead, the gain is 0.002 (-0.001 to
+  0.006) for boosting and 0.001 (-0.000 to 0.003) for logistic regression. The wrong number was committed
+  for one commit (5a97152, `docs/RESULTS.md`) and never pushed on its own.
+
+### 4 and 5 again. Naive replication and decomposition, both learners
+- **Dataset:** `crunchbase2013`. **Commit run:** 5a97152. **Notebooks:** 02 and 03.
+- **Leaky to honest, ROC AUC:** boosting 0.806 (0.799 to 0.814) to 0.693 (0.683 to 0.701); logistic 0.749
+  (0.740 to 0.758) to 0.707 (0.698 to 0.716). The leaky test ranks boosting first; the honest one ranks
+  logistic regression first.
+- On the same rows, boosting loses 35% (31% to 38%) of its skill above chance. Logistic regression gains.
+
+### 6, 7, 8 and 9. Ladder, calibration, error analysis, features (development folds only)
+- **Dataset:** `crunchbase2013`. **Commit run:** 5a97152. **Notebooks:** 04, 05, 06.
+- **Features:** the investor track record is kept: +0.013 average precision (0.008 to 0.018) for logistic,
+  +0.016 (0.010 to 0.022) for boosting. Region clears zero for boosting only, by 0.0001, and is left out.
+  Round velocity, grouped market and first round do not clear the noise.
+- **Ladder, mean average precision:** logistic 0.552 (0.538 to 0.568), boosting 0.542 (0.527 to 0.557),
+  hazard 0.553 (0.539 to 0.569), base rate 0.340. Boosting minus logistic is -0.011 (-0.019 to -0.002);
+  hazard minus logistic +0.001 (-0.002 to 0.004). By the plan's rule the model is logistic regression.
+- **Calibration:** too optimistic every year. In 2009: predicted 40%, calibrated 36%, observed 33%.
+- **Records on file at the cutoff:** ROC AUC 0.688 against 0.715 for everyone, a gap of -0.027 (-0.043 to
+  -0.012). Companies added later had *fewer* events (29% against 43%), the opposite of the expectation.
+
+### 12. Base rates
+- **Dataset:** `crunchbase2013`. **Commit run:** 5a97152. **Notebook:** 08. **Command:**
+  `startup-outcomes base-rates crunchbase2013`; the CSV is not committed.
+- A new round within 24 months: angel or seed 22%, Series A 33%, Series B 35%, Series C or later 34%.
