@@ -106,3 +106,20 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   country is probably hindsight. Both are now checks in notebook 6.
 - **Also fixed:** the calibration title gave one cause where there are two; base rates are per company-year;
   the README was still stale although an earlier entry said it was fixed.
+
+### 05:46 Item 11. Sealed test, scored once
+- **Dataset:** `crunchbase2013`. **Commit run:** 11345ee. **Notebook:** 07. The whole path was rehearsed on
+  the 2009 development fold first and gave the published 2009 numbers.
+- 13,039 companies at risk on 31 December 2010, 4,276 with an event (33%).
+- ***The* model (logistic regression):** average precision 0.584 (0.567 to 0.599), ROC AUC 0.741 (0.732 to
+  0.749), Brier score 0.185, top-decile lift 2.18. Better than development (0.552 and 0.715).
+- **Gradient boosting:** average precision 0.606, ROC AUC 0.762 (0.753 to 0.770). Minus logistic: +0.022
+  (0.014 to 0.031) and +0.022 (0.017 to 0.026).
+- **The two conditions fixed in advance:**
+  - *Above 0.78?* No. *The* model scores 0.741 and the two default models 0.752 and 0.734.
+  - *Boosting clearly above logistic?* **Yes. The model choice made on the development years did not hold.**
+    The rule picked the simpler model, and on the sealed year the other one was better.
+- **What this does to the story:** the leaky 0.806 becomes 0.752 for the same default boosting, not 0.693 as in
+  development. So the size of the leak depends on the year. The claim "boosting loses its lead" holds for
+  2007 to 2009 only and is dropped from the headline.
+- **Not re-run, not tuned.** The predictions stay outside the repository; their SHA-256 is in the result.
