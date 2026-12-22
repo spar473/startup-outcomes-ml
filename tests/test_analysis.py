@@ -99,7 +99,7 @@ def test_sealed_score_covers_only_the_sealed_cutoff(tables):
     r = sealed.score(tables, n_boot=10)
     assert r["test_cutoff"] == SEALED_CUTOFF
     assert max(r["train_cutoffs"]) == "2008-12-31"
-    assert {"logistic", "calibrated", "decomposition"} <= set(r["metrics"]["model"])
+    assert {"logistic", "calibrated", "default_boosting", "default_logistic"} <= set(r["metrics"]["model"])
 
 
 def test_sealed_result_is_never_overwritten(tmp_path, monkeypatch):

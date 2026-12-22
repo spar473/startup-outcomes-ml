@@ -62,8 +62,8 @@ def test_size_control_trains_on_as_many_rows_as_walk_forward(tables, monkeypatch
         def predict_proba(self, X):
             return np.zeros((len(X), 2))
 
-    monkeypatch.setattr(dc, "boosting", lambda *a, **k: Spy())
-    dc.cell_predictions(data, folds, dc.Cell("as_of_cutoff", "window", dc.SIZE_CONTROL))
+    monkeypatch.setitem(dc.LEARNERS, "boosting", lambda *a, **k: Spy())
+    dc.cell_predictions(data, folds, dc.Cell("as_of_cutoff", "window", dc.SAME_SIZE))
     walk = [int(data["cutoff"].isin(f.train_cutoffs).sum()) for f in folds]
     assert sizes == [n for n in walk for _ in range(5)]
 
@@ -76,14 +76,41 @@ def test_shapley_shares_add_up_to_the_total_drop():
 
 
 def test_decomposition_output(result):
-    path = result["path"]
+    path = result["path"].query("learner == 'boosting'")
     assert path["order"].nunique() == 6
     auc = path[path["metric"] == "roc_auc"].set_index("order")
     assert (auc["lo"] <= auc["estimate"]).all() and (auc["estimate"] <= auc["hi"]).all()
     total = auc.loc[1, "estimate"] - auc.loc[5, "estimate"]
-    assert result["shapley"]["auc_drop"].sum() == pytest.approx(total)
-    share = (auc.loc[0, "estimate"] - auc.loc[5, "estimate"]) / (auc.loc[0, "estimate"] - 0.5)
-    assert result["leaked_share"]["estimate"] == pytest.approx(share)
+    shares = result["shapley"].query("learner == 'boosting'")
+    assert shares["estimate"].sum() == pytest.approx(total)
+    lost = result["skill_lost"].set_index("from")["estimate"]
+    assert lost["boosting, leaky, same rows"] == pytest.approx(total / (auc.loc[1, "estimate"] - 0.5))
+
+
+def test_controls_split_the_last_step_exactly(result):
+    c = result["controls"].query("learner == 'boosting'").set_index("difference")["estimate"]
+    auc = result["path"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")["estimate"]
+    parts = c[[k for k in c.index if k.startswith("Walk-forward step")]]
+    assert parts.sum() == pytest.approx(auc[4] - auc[5])
+
+
+def test_new_company_check_shares_no_company_with_the_test_year(tables, monkeypatch):
+    folds = dc.development_folds(tables)
+    data = dc.leaky_panel(tables, folds)
+    seen = []
+
+    class Spy:
+        def fit(self, X, y):
+            seen.append(set(data.loc[X.index, "company_id"]))
+            return self
+
+        def predict_proba(self, X):
+            assert not seen[-1] & set(data.loc[X.index, "company_id"])
+            return np.zeros((len(X), 2))
+
+    monkeypatch.setitem(dc.LEARNERS, "boosting", lambda *a, **k: Spy())
+    dc.cell_predictions(data, folds, dc.Cell("as_of_cutoff", "window", dc.NEW_COMPANIES))
+    assert len(seen) == len(folds)
 
 
 def test_naive_table_covers_both_definitions_of_failure(tables):

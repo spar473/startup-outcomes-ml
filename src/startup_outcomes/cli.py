@@ -16,6 +16,7 @@ from .naive import run_naive
 from .provenance import save_result
 from .registry import (
     SYNTHETIC,
+    RegistryError,
     build_registry,
     data_root,
     load_dataset,
@@ -30,6 +31,8 @@ def open_data(data: str) -> Tables:
     """A registered dataset id (hash-checked), or a folder in the same layout (synthetic demos)."""
     if data == SYNTHETIC or data in read_registry()["datasets"]:
         return load_dataset(data)
+    if Path(data).resolve() == data_root().resolve():
+        raise RegistryError("Load real data by its id (for example crunchbase2013), so its hash is checked.")
     return load(data)
 
 
@@ -71,7 +74,7 @@ def run_decompose(dataset_id: str) -> str:
     tables = load_dataset(dataset_id)
     result = decompose(tables, n_boot=60 if dataset_id == SYNTHETIC else N_BOOT)
     save_result("decomposition", result, dataset_id, source=f"startup-outcomes decompose {dataset_id}")
-    return path_table(result).to_string(index=False)
+    return path_table(result).to_string()
 
 
 def main(argv=None) -> None:

@@ -8,20 +8,20 @@ never results. The sealed cutoff is never touched here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from itertools import permutations
+from dataclasses import dataclass, replace
+from itertools import permutations, product
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupKFold, KFold
+from sklearn.model_selection import GroupKFold, KFold, StratifiedKFold
 
 from .bootstrap import N_BOOT, intervals, replicate
 from .evaluate import panel
 from .features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, features_from_view, view_before
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, usable_cutoffs
-from .models import SEED, boosting
-from .naive import NAIVE_FEATURES, naive_frame, naive_predictions
+from .models import SEED, boosting, logistic
+from .naive import NAIVE_FEATURES, naive_frame
 from .splits import Fold, seal, walk_forward, yearly_cutoffs
 
 FEATURE_SETS = {
@@ -33,7 +33,11 @@ LABELS = {"final_status": "y_final", "window": "y"}
 SPLITS = ("random_rows", "by_company", "walk_forward")
 # A control, not a step: other companies from any year, but only as many training rows as walk-forward
 # has. It separates "trained on the past" from "trained on less".
-SIZE_CONTROL = "by_company_same_size"
+SAME_SIZE = "by_company_same_size"
+# And a check: walk-forward trained only on companies that are not in that year's test set.
+NEW_COMPANIES = "walk_forward_new_companies"
+CONTROLS = (SAME_SIZE, NEW_COMPANIES)
+LEARNERS = {"boosting": boosting, "logistic": logistic}
 
 
 @dataclass(frozen=True)
@@ -41,10 +45,11 @@ class Cell:
     features: str
     label: str
     split: str
+    learner: str = "boosting"
 
     @property
     def key(self) -> str:
-        return f"{self.features}|{self.label}|{self.split}"
+        return f"{self.features}|{self.label}|{self.split}|{self.learner}"
 
 
 PATH = [
@@ -52,7 +57,7 @@ PATH = [
     ("+ features as of the cutoff", Cell("as_of_cutoff", "final_status", "random_rows")),
     ("+ 24-month outcome label", Cell("as_of_cutoff", "window", "random_rows")),
     ("+ no company in both train and test", Cell("as_of_cutoff", "window", "by_company")),
-    ("+ walk-forward in time", Cell("as_of_cutoff", "window", "walk_forward")),
+    ("Walk-forward in time instead", Cell("as_of_cutoff", "window", "walk_forward")),
 ]
 
 
@@ -78,7 +83,13 @@ def cell_predictions(data: pd.DataFrame, folds: list[Fold], cell: Cell) -> pd.Se
     if cell.split == "walk_forward":
         pairs = [(np.flatnonzero(data["cutoff"].isin(f.train_cutoffs)),
                   np.flatnonzero(data["cutoff"] == f.test_cutoff)) for f in folds]
-    elif cell.split == SIZE_CONTROL:
+    elif cell.split == NEW_COMPANIES:
+        pairs = []
+        for f in folds:
+            test = np.flatnonzero(data["cutoff"] == f.test_cutoff)
+            new = ~data["company_id"].isin(data["company_id"].iloc[test])
+            pairs.append((np.flatnonzero(data["cutoff"].isin(f.train_cutoffs) & new), test))
+    elif cell.split == SAME_SIZE:
         rng = np.random.default_rng(SEED)
         groups = list(GroupKFold(5, shuffle=True, random_state=SEED).split(X, groups=data["company_id"]))
         pairs = []
@@ -94,7 +105,7 @@ def cell_predictions(data: pd.DataFrame, folds: list[Fold], cell: Cell) -> pd.Se
         pairs = list(GroupKFold(5, shuffle=True, random_state=SEED).split(X, groups=data["company_id"]))
     p = pd.Series(np.nan, index=data.index)
     for train, test in pairs:
-        model = boosting(numeric, categorical).fit(X.iloc[train], y.iloc[train])
+        model = LEARNERS[cell.learner](numeric, categorical).fit(X.iloc[train], y.iloc[train])
         p.iloc[test] = model.predict_proba(X.iloc[test])[:, 1]
     return p
 
@@ -111,61 +122,109 @@ def shapley(value: dict[frozenset, np.ndarray], factors: tuple[str, ...]) -> dic
     return out
 
 
+def replication(tables: Tables) -> pd.DataFrame:
+    """The public-notebook recipe with the decomposition's own learners: snapshot features, final status,
+    one row per company, random folds. Five folds instead of one 80/20 split, so that every company is
+    scored once and the result does not hang on one lucky split."""
+    df = naive_frame(tables).reset_index(drop=True)
+    out = df[["company_id", "y"]].assign(cutoff="random folds")
+    for name, make in LEARNERS.items():
+        for train, test in StratifiedKFold(5, shuffle=True, random_state=SEED).split(df, df["y"]):
+            m = make(NAIVE_FEATURES, []).fit(df[NAIVE_FEATURES].iloc[train], df["y"].iloc[train])
+            out.loc[test, name] = m.predict_proba(df[NAIVE_FEATURES].iloc[test])[:, 1]
+    return out
+
+
+def _summary(d: pd.Series) -> dict[str, float]:
+    lo, hi = np.quantile(d[d.index >= 0], [0.025, 0.975])
+    return {"estimate": float(d.loc[-1]), "lo": float(lo), "hi": float(hi)}
+
+
 def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) -> dict:
-    """Run the whole grid. Returns the path, the full grid, Shapley shares and sample sizes."""
+    """Run the whole grid for both learners. Returns the path, the grid, controls and shares lost."""
     folds = development_folds(tables, first, last)
     data = leaky_panel(tables, folds)
-    cells = [Cell(f, y, s) for f in FEATURE_SETS for y in LABELS for s in SPLITS]
-    cells.append(Cell("as_of_cutoff", "window", SIZE_CONTROL))
-    for c in cells:
-        data[c.key] = cell_predictions(data, folds, c)
+    cells = [Cell(f, y, s, m) for m in LEARNERS for f in FEATURE_SETS for y in LABELS for s in SPLITS]
+    cells += [Cell("as_of_cutoff", "window", s, m) for m in LEARNERS for s in CONTROLS]
+    scores = pd.DataFrame({c.key: cell_predictions(data, folds, c) for c in cells})
+    data = pd.concat([data, scores], axis=1)
     test = data[data["cutoff"].isin([f.test_cutoff for f in folds])]
     reps = replicate(test, [c.key for c in cells], y={c.key: LABELS[c.label] for c in cells},
                      n_boot=n_boot)
+    kept = ["roc_auc", "average_precision", "base_rate"]
     ci = intervals(reps)
-    grid = ci[(ci["fold"] == "mean") & ci["metric"].isin(["roc_auc", "average_precision", "base_rate"])]
+    grid = ci[(ci["fold"] == "mean") & ci["metric"].isin(kept)]
     grid = grid.drop(columns="fold").rename(columns={"model": "cell"}).reset_index(drop=True)
-    grid[["features", "label", "split"]] = grid["cell"].str.split("|", expand=True)
+    grid[["features", "label", "split", "learner"]] = grid["cell"].str.split("|", expand=True)
 
-    notebook_reps = replicate(naive_predictions(tables), ["boosting"], n_boot=n_boot)
-    notebook = intervals(notebook_reps)
-    notebook = notebook[(notebook["fold"] == "mean")].assign(step="Public-notebook replication", order=0)
-    steps = [notebook[notebook["metric"].isin(["roc_auc", "average_precision", "base_rate"])]]
+    naive = replication(tables)
+    naive_reps = replicate(naive, list(LEARNERS), n_boot=n_boot)
+    ci = intervals(naive_reps)
+    ci = ci[(ci["fold"] == "mean") & ci["metric"].isin(kept)]
+    steps = [ci.rename(columns={"model": "learner"}).assign(step="Public-notebook replication", order=0)]
     for i, (name, c) in enumerate(PATH, start=1):
-        steps.append(grid[grid["cell"] == c.key].assign(step=name, order=i))
-    path = pd.concat(steps)[["order", "step", "metric", "estimate", "lo", "hi"]].reset_index(drop=True)
+        for m in LEARNERS:
+            key = replace(c, learner=m).key
+            steps.append(grid[grid["cell"] == key].assign(step=name, order=i))
+    path = pd.concat(steps)[["order", "step", "learner", "metric", "estimate", "lo", "hi"]]
 
-    auc = reps[(reps["fold"] == "mean") & (reps["metric"] == "roc_auc")]
-    auc = auc.pivot(index="replicate", columns="model", values="value")
-    value = {}
-    for f in (0, 1):
-        for y in (0, 1):
-            for s in (0, 1):
-                fixed = frozenset(n for n, on in (("features", f), ("label", y), ("split", s)) if on)
-                c = Cell("as_of_cutoff" if f else "snapshot", "window" if y else "final_status",
-                         "walk_forward" if s else "random_rows")
-                value[fixed] = auc[c.key]
-    shares = []
-    for name, d in shapley(value, ("features", "label", "split")).items():
-        lo, hi = np.quantile(d[d.index >= 0], [0.025, 0.975])
-        shares.append({"fix": name, "auc_drop": float(d.loc[-1]), "lo": float(lo), "hi": float(hi)})
-    # The two scores come from different test sets, so their draws are independent.
-    n = notebook_reps[(notebook_reps["fold"] == "mean") & (notebook_reps["metric"] == "roc_auc")]
-    n = n.set_index("replicate")["value"]
-    lost = (n - auc[PATH[-1][1].key]) / (n - 0.5)
-    lo, hi = np.quantile(lost[lost.index >= 0], [0.025, 0.975])
-    share = {"estimate": float(lost.loc[-1]), "lo": float(lo), "hi": float(hi)}
-    return {"path": path, "leaked_share": share, "grid": grid, "shapley": pd.DataFrame(shares),
+    def wide(r):
+        r = r[(r["fold"] == "mean") & (r["metric"] == "roc_auc")]
+        return r.pivot(index="replicate", columns="model", values="value")
+
+    auc, start = wide(reps), wide(naive_reps)
+    shares, lost, controls = [], [], []
+    for m in LEARNERS:
+        value = {}
+        for f, y, s in product((0, 1), repeat=3):
+            fixed = frozenset(n for n, on in (("features", f), ("label", y), ("split", s)) if on)
+            value[fixed] = auc[Cell("as_of_cutoff" if f else "snapshot", "window" if y else "final_status",
+                                    "walk_forward" if s else "random_rows", m).key]
+        for name, d in shapley(value, ("features", "label", "split")).items():
+            shares.append({"learner": m, "fix": name, **_summary(d)})
+
+        leaky, honest = auc[replace(PATH[0][1], learner=m).key], auc[replace(PATH[-1][1], learner=m).key]
+        lost.append({"from": f"{m}, leaky, same rows", "to": f"{m}, honest",
+                     **_summary((leaky - honest) / (leaky - 0.5))})
+
+        def col(features, label, split, learner=m):
+            return auc[Cell(features, label, split, learner).key]
+
+        by_company = col("as_of_cutoff", "window", "by_company")
+        same_size = col("as_of_cutoff", "window", SAME_SIZE)
+        rows = {
+            "Same features, measured at the end instead of at the cutoff":
+                col("same_at_snapshot", "final_status", "random_rows")
+                - col("as_of_cutoff", "final_status", "random_rows"),
+            "Walk-forward step, part due to fewer training rows": by_company - same_size,
+            "Walk-forward step, part not explained by training size": same_size - honest,
+            "Walk-forward, effect of companies seen in earlier years":
+                honest - col("as_of_cutoff", "window", NEW_COMPANIES),
+        }
+        controls += [{"learner": m, "difference": k, **_summary(d)} for k, d in rows.items()]
+    # Some companies are in both test sets, so treating the two sets of draws as independent is
+    # approximate here. The same-rows shares above are properly paired.
+    best_naive = max(LEARNERS, key=lambda m: start.loc[-1, m])
+    finals = {m: auc[replace(PATH[-1][1], learner=m).key] for m in LEARNERS}
+    best_honest = max(LEARNERS, key=lambda m: finals[m].loc[-1])
+    a, b = start[best_naive], finals[best_honest]
+    lost.append({"from": f"best replication ({best_naive})", "to": f"best honest ({best_honest})",
+                 **_summary((a - b) / (a - 0.5))})
+    return {"path": path.reset_index(drop=True), "skill_lost": pd.DataFrame(lost), "grid": grid,
+            "shapley": pd.DataFrame(shares), "controls": pd.DataFrame(controls),
             "test_cutoffs": [f.test_cutoff for f in folds], "n_test_rows": len(test),
-            "n_test_companies": int(test["company_id"].nunique()), "n_boot": n_boot}
+            "n_test_companies": int(test["company_id"].nunique()), "n_replication": len(naive),
+            "n_boot": n_boot}
 
 
-def path_table(result: dict) -> pd.DataFrame:
-    """The headline table: one row per step, estimate and 95% interval as text."""
-    p = result["path"]
-    text = p.assign(text=[f"{e:.3f} ({a:.3f} to {b:.3f})" for e, a, b in zip(p["estimate"], p["lo"], p["hi"],
-                                                                         strict=True)])
-    wide = text.pivot(index=["order", "step"], columns="metric", values="text").reset_index()
-    names = {"step": "Step", "roc_auc": "ROC AUC", "average_precision": "Average precision",
-             "base_rate": "Base rate"}
-    return wide.rename(columns=names)[list(names.values())].rename_axis(columns=None)
+def with_interval(df: pd.DataFrame, digits: int = 3) -> pd.Series:
+    """Estimate and 95% interval as text."""
+    return pd.Series([f"{e:.{digits}f} ({a:.{digits}f} to {b:.{digits}f})" for e, a, b in
+                      zip(df["estimate"], df["lo"], df["hi"], strict=True)], index=df.index)
+
+
+def path_table(result: dict, metric: str = "roc_auc") -> pd.DataFrame:
+    """The headline table: one row per step, one column per learner, with intervals."""
+    p = pd.DataFrame(result["path"]).query("metric == @metric")
+    wide = p.assign(text=with_interval(p)).pivot(index=["order", "step"], columns="learner", values="text")
+    return wide.reset_index("order", drop=True)[list(LEARNERS)].rename_axis(columns=None)

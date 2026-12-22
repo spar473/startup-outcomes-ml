@@ -41,7 +41,7 @@ def missing_fields(df: pd.DataFrame, dataset_id: str, n_companies: int, n_rounds
     d = df.sort_values("missing_share")
     y = range(len(d))
     ax.barh(y, d["missing_share"], color=viz.HONEST, height=0.6)
-    ax.set_yticks(list(y), d["field"])
+    ax.set_yticks(list(y), d["field"], color=viz.INK)
     _bar_labels(ax, y, d["missing_share"], pad=0.006)
     ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.set_xlim(0, max(0.05, d["missing_share"].max() * 1.15))
@@ -98,48 +98,59 @@ def survivorship(df: pd.DataFrame, dataset_id: str):
     ax.set_xlim(-0.5, 2.85)
     ax.set_ylim(0, 1.05)
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    ax.set_ylabel("Precision of 'success' calls")
+    ax.set_ylabel("'Success' calls that had exited")
     ax.grid(axis="x", visible=False)
-    a, b = d.loc["success923", "estimate"], d.loc["all_funded", "estimate"]
-    viz.titled(fig, f"Leaving out operating companies turns {b:.0%} precision into {a:.0%}", dataset_id,
-               "One model trained on the 923-company file. Bars: precision at a 0.5 cut-off, 95% intervals.")
+    a, b = d.loc["resolved", "estimate"], d.loc["all_funded", "estimate"]
+    viz.titled(fig, f"Leave out operating companies and {a:.0%} of 'success' calls come true; "
+               f"count them and it is {b:.0%}", dataset_id,
+               "One model trained on the 923-company file; first bar cross-validated there. Bars: share of "
+               "calls that had been acquired or listed by December 2013, with 95% intervals. "
+               "Operating companies count as not successful yet.")
     return fig
 
 
-def decomposition(path: pd.DataFrame, dataset_id: str, n_rows: int, n_companies: int,
-                  sealed: dict | None = None, share: dict | None = None):
-    """The headline: ROC AUC after each fix, drawn as skill above chance."""
-    d = path[path["metric"] == "roc_auc"].sort_values("order")
-    rows = [(r.step, r.estimate, r.lo, r.hi) for r in d.itertuples()]
-    if sealed:
-        rows.append(("Sealed test: 2010 cutoff, scored once", sealed["estimate"], sealed["lo"], sealed["hi"]))
-    honest_from = 5
-    fig, ax = viz.subplots(9.5, 0.55 * len(rows) + 1.9)
-    for i, (_, est, lo, hi) in enumerate(rows):
-        y = len(rows) - 1 - i
-        ax.barh(y, est - 0.5, left=0.5, height=0.62, color=viz.HONEST if i >= honest_from else viz.LEAKY)
-        ax.hlines(y, lo, hi, color=viz.INK, linewidth=1.5)
-        ax.text(hi + 0.006, y, f"{est:.2f}", va="center", fontsize=10.5, fontweight="bold")
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1], color=viz.INK)
-    ax.set_xlim(0.5, max(r[3] for r in rows) + 0.05)
-    ax.set_xlabel("ROC AUC (0.5 = chance)")
-    ax.grid(axis="y", visible=False)
-    naive, honest = rows[0][1], rows[honest_from][1]
-    keys = [Patch(color=viz.LEAKY, label="Still leaking"), Patch(color=viz.HONEST, label="Honest")]
-    ax.legend(handles=keys, loc="lower right", bbox_to_anchor=(1, 1), ncols=2, fontsize=9)
-    detail = f" ({share['lo']:.0%} to {share['hi']:.0%})" if share else ""
-    lost = share["estimate"] if share else (naive - honest) / (naive - 0.5)
-    viz.titled(fig, f"{lost:.0%} of the naive skill does not survive an honest test",
-               dataset_id, f"Same gradient boosting throughout. After the first bar, all steps score "
-               f"the same {n_rows:,} rows ({n_companies:,} companies). Black lines: 95% intervals. Skill is "
-               f"ROC AUC above 0.5; share lost {lost:.0%}{detail}.")
+def decomposition(result: dict, dataset_id: str, sealed: dict | None = None):
+    """The headline: ROC AUC after each fix, for a flexible and a simple learner side by side."""
+    path = pd.DataFrame(result["path"]).query("metric == 'roc_auc'")
+    heads = {"boosting": "Gradient boosting", "logistic": "Logistic regression"}
+    steps = list(path.sort_values("order")["step"].drop_duplicates())
+    names = steps + (["Sealed test (2010), scored once"] if sealed else [])
+    fig, axes = viz.subplots(10.5, 0.5 * len(names) + 2.4, ncols=2, sharey=True, sharex=True)
+    for ax, (learner, head) in zip(axes, heads.items(), strict=True):
+        g = path[path["learner"] == learner].set_index("step").loc[steps]
+        values = [*zip(g["estimate"], g["lo"], g["hi"], strict=True)] + ([sealed[learner]] if sealed else [])
+        for i, (est, lo, hi) in enumerate(values):
+            y = len(names) - 1 - i
+            ax.barh(y, est - 0.5, left=0.5, height=0.64,
+                    color=viz.HONEST if i >= len(steps) - 1 else viz.LEAKY)
+            ax.hlines(y, lo, hi, color=viz.INK, linewidth=1.4)
+            ax.text(hi + 0.006, y, f"{est:.3f}", va="center", fontsize=9.5, fontweight="bold")
+        ax.set_yticks(range(len(names)), names[::-1], color=viz.INK)
+        ax.set_xlim(0.5, 0.87)
+        ax.set_title(head, fontsize=10.5, loc="left")
+        ax.set_xlabel("ROC AUC (0.5 = chance)")
+        ax.grid(axis="y", visible=False)
+    keys = [Patch(color=viz.LEAKY, label="Still leaking"), Patch(color=viz.HONEST, label="Honest about time")]
+    axes[1].legend(handles=keys, loc="lower right", bbox_to_anchor=(1, 1), ncols=2, fontsize=9)
+    auc = path.set_index(["learner", "order"])["estimate"]
+    last = path["order"].max()
+    a, b = auc["boosting"][0], auc["logistic"][0]
+    c, d = auc["boosting"][last], auc["logistic"][last]
+    title = (f"Leakage made the flexible model look best ({a:.2f} vs {b:.2f}); an honest test reverses it "
+             f"({c:.2f} vs {d:.2f})" if a > b and c < d else
+             f"Best score falls from {max(a, b):.2f} to {max(c, d):.2f} once the leaks are fixed")
+    viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "
+               f"Then every step scores the same {result['n_test_rows']:,} rows "
+               f"({result['n_test_companies']:,} companies). "
+               f"Lines: 95% intervals from resampling test companies. Even the honest bars "
+               f"include companies that Crunchbase added after the cutoff.")
     return fig
 
 
 def label_and_features(grid: pd.DataFrame, dataset_id: str, n_rows: int):
-    """Same split (walk-forward), every combination of features and label."""
+    """Same split (random rows), every combination of features and label."""
     d = grid[(grid["metric"] == "roc_auc") & (grid["split"] == "random_rows")
-             & grid["features"].isin(["snapshot", "as_of_cutoff"])]
+             & (grid["learner"] == "boosting") & grid["features"].isin(["snapshot", "as_of_cutoff"])]
     fig, ax = viz.subplots(8, 3.4)
     labels = {"window": "Raises, is acquired or\ngoes public in 24 months",
               "final_status": "Acquired or IPO by\nthe end of the data"}
@@ -158,7 +169,7 @@ def label_and_features(grid: pd.DataFrame, dataset_id: str, n_rows: int):
     ax.set_xlabel("ROC AUC (0.5 = chance)")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=2, fontsize=9)
-    viz.titled(fig, "Leaky features help most when the label is 'raises again'", dataset_id,
+    viz.titled(fig, "Leaky features help most when the label includes the next round", dataset_id,
                f"Gradient boosting, random row split, {n_rows:,} test rows. Lines: 95% intervals.")
     return fig
 

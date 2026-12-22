@@ -11,13 +11,13 @@ import pandas as pd
 from .analysis import record_group, subgroup_scores
 from .bootstrap import N_BOOT, difference, intervals, precision_at_prevalence, replicate
 from .calibrate import calibrated_predictions, reliability_table
+from .decompose import LEARNERS
 from .evaluate import panel
 from .features import CATEGORICAL_FEATURES, NUMERIC_FEATURES
 from .final import FINAL_CATEGORICAL, FINAL_MODEL, FINAL_NUMERIC
 from .ingest import Tables
 from .labels import HORIZON_MONTHS, usable_cutoffs
 from .ladder import RUNGS, ladder_predictions, rows
-from .models import boosting
 from .provenance import RESULTS, save_result, stamp
 from .registry import load_dataset
 from .splits import Fold, SealedError, seal, walk_forward, yearly_cutoffs
@@ -41,13 +41,15 @@ def score(tables: Tables, n_boot: int = N_BOOT) -> dict:
                                        categorical=FINAL_CATEGORICAL)
     cal = calibrated_predictions(data, [fold], FINAL_MODEL, FINAL_NUMERIC, FINAL_CATEGORICAL)
     preds["calibrated"] = cal["calibrated"].to_numpy()
-    # The decomposition's own model (default boosting, base features), for the last bar of that figure.
+    # The decomposition's own models (default settings, base features), for the last bars of that figure.
     feats = [*NUMERIC_FEATURES, *CATEGORICAL_FEATURES]
     train, test = rows(data, fold.train_cutoffs), rows(data, [fold.test_cutoff])
-    m = boosting().fit(train[feats], train["y"])
-    preds["decomposition"] = m.predict_proba(test[feats])[:, 1]
+    default = {f"default_{name}": make for name, make in LEARNERS.items()}
+    for name, make in default.items():
+        m = make(NUMERIC_FEATURES, CATEGORICAL_FEATURES).fit(train[feats], train["y"])
+        preds[name] = m.predict_proba(test[feats])[:, 1]
 
-    models = [*RUNGS, "calibrated", "decomposition"]
+    models = [*RUNGS, "calibrated", *default]
     reps = replicate(preds, models, n_boot=n_boot)
     ci = intervals(reps)
     flags = record_group(tables, preds)
@@ -58,7 +60,8 @@ def score(tables: Tables, n_boot: int = N_BOOT) -> dict:
         "metrics": ci[ci["fold"] == "mean"].drop(columns="fold"),
         "steps": pd.DataFrame([{"model": a, "than": b, **difference(reps, a, b)} for a, b in
                                [("logistic", "base_rate"), ("boosting", "logistic"),
-                                ("hazard", "logistic")]]),
+                                ("hazard", "logistic"),
+                                ("default_boosting", "default_logistic")]]),
         "chosen": chosen.assign(params=chosen["params"].astype(str)),
         "reliability_raw": reliability_table(preds["y"], preds[FINAL_MODEL]),
         "reliability_calibrated": reliability_table(preds["y"], preds["calibrated"]),

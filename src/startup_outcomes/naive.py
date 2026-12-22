@@ -16,7 +16,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .bootstrap import N_BOOT, intervals, replicate
+from .bootstrap import N_BOOT, intervals, rate_interval, replicate
 from .evaluate import metrics
 from .ingest import Tables
 from .models import SEED
@@ -79,9 +79,27 @@ def naive_table(tables: Tables, n_boot: int = N_BOOT) -> pd.DataFrame:
         models = list(naive_models())
         ci = intervals(replicate(preds, models, n_boot=n_boot))
         ci = ci[(ci["fold"] == "mean") & ci["metric"].isin(["roc_auc", "average_precision", "base_rate"])]
-        accuracy = {m: float(((preds[m] >= 0.5) == preds["y"]).mean()) for m in models}
-        parts.append(ci.assign(variant=variant, n_test=len(preds), accuracy=ci["model"].map(accuracy)))
+        accuracy = []
+        for m in models:
+            right = int(((preds[m] >= 0.5) == preds["y"]).sum())
+            lo, hi = rate_interval(right, len(preds))
+            accuracy.append({"model": m, "metric": "accuracy", "estimate": right / len(preds), "lo": lo,
+                             "hi": hi})
+        parts.append(pd.concat([ci, pd.DataFrame(accuracy)]).assign(variant=variant, n_test=len(preds)))
     return pd.concat(parts, ignore_index=True).drop(columns="fold")
 
 
-__all__ = ["run_naive", "naive_frame", "naive_predictions", "naive_table", "NAIVE_FEATURES", "VARIANTS"]
+def split_luck(tables: Tables, seeds: int = 10, test_size: float = 0.2) -> pd.Series:
+    """ROC AUC of the leaky boosting model over different random 80/20 splits."""
+    df = naive_frame(tables)
+    X, y = df[NAIVE_FEATURES].astype(float), df["y"]
+    out = []
+    for seed in [SEED, *range(seeds - 1)]:
+        Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=test_size, stratify=y, random_state=seed)
+        p = HistGradientBoostingClassifier(random_state=SEED).fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+        out.append(metrics(yte, p)["roc_auc"])
+    return pd.Series(out, name="roc_auc").describe()[["min", "mean", "max"]]
+
+
+__all__ = ["run_naive", "naive_frame", "naive_predictions", "naive_table", "split_luck",
+           "NAIVE_FEATURES", "VARIANTS"]

@@ -7,6 +7,7 @@ import pytest
 from startup_outcomes.cli import run
 from startup_outcomes.evaluate import metrics
 from startup_outcomes.ingest import SchemaError, load
+from startup_outcomes.registry import RegistryError
 
 
 def test_schema_error_names_missing_columns(synth_dir, tmp_path):
@@ -26,6 +27,12 @@ def test_metrics_on_perfect_and_constant_scores():
     y = np.array([0, 0, 1, 1])
     assert metrics(y, np.array([0.1, 0.2, 0.8, 0.9]))["roc_auc"] == 1.0
     assert metrics(y, np.full(4, 0.5))["roc_auc"] == 0.5
+
+
+def test_real_data_folder_must_be_loaded_by_id(synth_dir, tmp_path, monkeypatch):
+    monkeypatch.setenv("STARTUP_DATA", str(synth_dir))
+    with pytest.raises(RegistryError, match="by its id"):
+        run(str(synth_dir), str(tmp_path), 2005, 2011, 24)
 
 
 def test_end_to_end_on_synthetic(synth_dir, tmp_path):

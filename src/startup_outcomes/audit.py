@@ -49,12 +49,12 @@ def status_mix(tables: Tables) -> pd.DataFrame:
 def missing_shares(tables: Tables) -> pd.DataFrame:
     c = tables.companies[tables.companies["company_id"].isin(tables.rounds["company_id"])]
     r = tables.rounds
-    rows = [("Founding date", c["founded_at"].isna().mean()),
-            ("Category", (c["category"] == "unknown").mean()),
-            ("Country", (c["country"] == "unknown").mean()),
-            ("Round amount", r["amount_usd"].isna().mean()),
-            ("Investors for a round", (~r["round_id"].isin(tables.investments["round_id"])).mean()),
-            ("Round stage ('venture' or 'other')", r["round_type"].isin(["venture", "other"]).mean())]
+    rows = [("Founding date (companies)", c["founded_at"].isna().mean()),
+            ("Category (companies)", (c["category"] == "unknown").mean()),
+            ("Country (companies)", (c["country"] == "unknown").mean()),
+            ("Amount (rounds)", r["amount_usd"].isna().mean()),
+            ("Investors (rounds)", (~r["round_id"].isin(tables.investments["round_id"])).mean()),
+            ("Stage: 'venture' or 'other' (rounds)", r["round_type"].isin(["venture", "other"]).mean())]
     return pd.DataFrame(rows, columns=["field", "missing_share"])
 
 
