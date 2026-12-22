@@ -3,9 +3,15 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "5a97152",
+  "commit": "fd8cac8",
   "date": "2026-12-23",
   "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
   "source": "notebooks/04_model_ladder_walk_forward.ipynb"
  },
  "metrics": [
@@ -813,6 +819,72 @@
   }
  ],
  "n_boot": 1000,
+ "boosting_minus_logistic": [
+  {
+   "fold": "2007",
+   "metric": "average_precision",
+   "estimate": -0.0364018391,
+   "lo": -0.0533141491,
+   "hi": -0.0170365439,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "average_precision",
+   "estimate": -0.0020959173,
+   "lo": -0.0141021787,
+   "hi": 0.0093735361,
+   "clear": false
+  },
+  {
+   "fold": "2009",
+   "metric": "average_precision",
+   "estimate": 0.0068249932,
+   "lo": -0.0021741214,
+   "hi": 0.0155247471,
+   "clear": false
+  },
+  {
+   "fold": "Mean",
+   "metric": "average_precision",
+   "estimate": -0.0105575877,
+   "lo": -0.0188090315,
+   "hi": -0.0020330536,
+   "clear": true
+  },
+  {
+   "fold": "2007",
+   "metric": "roc_auc",
+   "estimate": -0.0275464238,
+   "lo": -0.0380925366,
+   "hi": -0.0167111403,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "roc_auc",
+   "estimate": -0.0097227349,
+   "lo": -0.0166036894,
+   "hi": -0.0028464612,
+   "clear": true
+  },
+  {
+   "fold": "2009",
+   "metric": "roc_auc",
+   "estimate": 0.0064572015,
+   "lo": 0.0019155558,
+   "hi": 0.0106469968,
+   "clear": true
+  },
+  {
+   "fold": "Mean",
+   "metric": "roc_auc",
+   "estimate": -0.0102706524,
+   "lo": -0.0148977939,
+   "hi": -0.0055683415,
+   "clear": true
+  }
+ ],
  "feature_trials": [
   {
    "model": "logistic",

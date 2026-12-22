@@ -3,14 +3,21 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "5a97152",
+  "commit": "fd8cac8",
   "date": "2026-12-23",
   "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
   "source": "notebooks/05_calibration_and_uncertainty.ipynb"
  },
  "by_year": [
   {
    "test year": 2007,
+   "training rate": 0.4270216963,
    "mean predicted": 0.4731352423,
    "after calibration": 0.4662570762,
    "observed": 0.3615265601,
@@ -19,6 +26,7 @@
   },
   {
    "test year": 2008,
+   "training rate": 0.4187917166,
    "mean predicted": 0.4600796485,
    "after calibration": 0.4532559861,
    "observed": 0.323891782,
@@ -27,6 +35,7 @@
   },
   {
    "test year": 2009,
+   "training rate": 0.3902229846,
    "mean predicted": 0.3965831897,
    "after calibration": 0.3583473757,
    "observed": 0.3348512447,

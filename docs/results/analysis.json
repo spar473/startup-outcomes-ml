@@ -3,9 +3,15 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "5a97152",
+  "commit": "fd8cac8",
   "date": "2026-12-23",
   "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
   "source": "notebooks/06_error_analysis_and_importance.ipynb"
  },
  "importance": [
@@ -175,6 +181,7 @@
   {
    "group": "added_later",
    "metric": "roc_auc",
+   "year": "Mean",
    "gap": -0.0097451817,
    "lo": -0.0173727324,
    "hi": -0.002289234
@@ -182,6 +189,7 @@
   {
    "group": "on_file",
    "metric": "roc_auc",
+   "year": "Mean",
    "gap": -0.0272105742,
    "lo": -0.0431457819,
    "hi": -0.0116806681
@@ -189,9 +197,82 @@
   {
    "group": "all_on_file",
    "metric": "roc_auc",
+   "year": "Mean",
    "gap": -0.0161513088,
    "lo": -0.0352577735,
    "hi": 0.0024052639
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0049507661,
+   "lo": -0.011189786,
+   "hi": 0.0013682149
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0578250196,
+   "lo": -0.0973384946,
+   "hi": -0.0215002591
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0612925217,
+   "lo": -0.1071566937,
+   "hi": -0.0147850007
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": 1.42235e-05,
+   "lo": -0.0104459944,
+   "hi": 0.0097636396
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": -0.0176296701,
+   "lo": -0.0342183323,
+   "hi": -0.0006401446
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": 0.0078334635,
+   "lo": -0.0130812348,
+   "hi": 0.0282888569
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": -0.0242990025,
+   "lo": -0.0415023364,
+   "hi": -0.0082505296
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": -0.0061770328,
+   "lo": -0.0135525496,
+   "hi": 0.0015689053
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": 0.0050051317,
+   "lo": -0.0055458017,
+   "hi": 0.0161355816
   }
  ],
  "subgroups": {
@@ -826,6 +907,33 @@
   },
   {
    "metric": "average_precision",
+   "estimate": 0.5487635696,
+   "lo": 0.5346304745,
+   "hi": 0.5638741243,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7099698036,
+   "lo": 0.7006814311,
+   "hi": 0.7183202748,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "average_precision",
    "estimate": 0.3614115667,
    "lo": 0.3492353609,
    "hi": 0.3759487183,
@@ -850,6 +958,140 @@
    "variant": "12-month horizon",
    "horizon": 12,
    "n": 23572
+  }
+ ],
+ "track_record_check": [
+  {
+   "year": 2007,
+   "companies": "everyone",
+   "n": 5817,
+   "history": "dated",
+   "missing": 0.1239470517,
+   "estimate": 0.0137501956,
+   "lo": 0.0033175637,
+   "hi": 0.0239813206,
+   "clear": true
+  },
+  {
+   "year": 2007,
+   "companies": "everyone",
+   "n": 5817,
+   "history": "recorded",
+   "missing": 0.9004641568,
+   "estimate": -0.0136551014,
+   "lo": -0.0211455652,
+   "hi": -0.0061591555,
+   "clear": true
+  },
+  {
+   "year": 2007,
+   "companies": "company and all its rounds on file",
+   "n": 494,
+   "history": "dated",
+   "missing": 0.0850202429,
+   "estimate": 0.02379894,
+   "lo": -0.0143064881,
+   "hi": 0.0626713086,
+   "clear": false
+  },
+  {
+   "year": 2007,
+   "companies": "company and all its rounds on file",
+   "n": 494,
+   "history": "recorded",
+   "missing": 0.0850202429,
+   "estimate": 0.0174992171,
+   "lo": -0.0158399887,
+   "hi": 0.0508553948,
+   "clear": false
+  },
+  {
+   "year": 2008,
+   "companies": "everyone",
+   "n": 7873,
+   "history": "dated",
+   "missing": 0.1491172361,
+   "estimate": 0.0164078039,
+   "lo": 0.0106634447,
+   "hi": 0.0230917801,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "everyone",
+   "n": 7873,
+   "history": "recorded",
+   "missing": 0.7736568017,
+   "estimate": -0.0112042744,
+   "lo": -0.0180544507,
+   "hi": -0.0040441147,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "company and all its rounds on file",
+   "n": 1905,
+   "history": "dated",
+   "missing": 0.2377952756,
+   "estimate": 0.013643896,
+   "lo": 0.0008569135,
+   "hi": 0.0268105246,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "company and all its rounds on file",
+   "n": 1905,
+   "history": "recorded",
+   "missing": 0.2377952756,
+   "estimate": 0.0013830345,
+   "lo": -0.0105664859,
+   "hi": 0.0135756179,
+   "clear": false
+  },
+  {
+   "year": 2009,
+   "companies": "everyone",
+   "n": 9882,
+   "history": "dated",
+   "missing": 0.1891317547,
+   "estimate": 0.0091288772,
+   "lo": 0.005991548,
+   "hi": 0.0123791984,
+   "clear": true
+  },
+  {
+   "year": 2009,
+   "companies": "everyone",
+   "n": 9882,
+   "history": "recorded",
+   "missing": 0.5051608986,
+   "estimate": 0.0014023098,
+   "lo": -0.0024034833,
+   "hi": 0.0052897647,
+   "clear": false
+  },
+  {
+   "year": 2009,
+   "companies": "company and all its rounds on file",
+   "n": 5074,
+   "history": "dated",
+   "missing": 0.2152148207,
+   "estimate": 0.0130535704,
+   "lo": 0.0081893035,
+   "hi": 0.0178676871,
+   "clear": true
+  },
+  {
+   "year": 2009,
+   "companies": "company and all its rounds on file",
+   "n": 5074,
+   "history": "recorded",
+   "missing": 0.2152148207,
+   "estimate": 0.0123019375,
+   "lo": 0.0074877904,
+   "hi": 0.0169906496,
+   "clear": true
   }
  ],
  "confident_errors": [

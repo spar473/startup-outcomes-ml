@@ -3,9 +3,15 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "5a97152",
+  "commit": "fd8cac8",
   "date": "2026-12-23",
   "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
   "source": "notebooks/03_leakage_decomposition.ipynb"
  },
  "path": [
@@ -1779,6 +1785,116 @@
    "estimate": 0.0012004438,
    "lo": -0.0003135506,
    "hi": 0.0028135482
+  }
+ ],
+ "boosting_lead": [
+  {
+   "step": "Public-notebook replication",
+   "estimate": 0.0570219026,
+   "lo": 0.0504986036,
+   "hi": 0.0640081791
+  },
+  {
+   "step": "Leaky features, final-status label, random split",
+   "estimate": 0.127447196,
+   "lo": 0.1151785369,
+   "hi": 0.1383864116
+  },
+  {
+   "step": "+ features as of the cutoff",
+   "estimate": 0.0525527351,
+   "lo": 0.0450479652,
+   "hi": 0.0598146949
+  },
+  {
+   "step": "+ 24-month outcome label",
+   "estimate": 0.0178867346,
+   "lo": 0.0143269458,
+   "hi": 0.0213285576
+  },
+  {
+   "step": "+ no company in both train and test",
+   "estimate": 0.0058222781,
+   "lo": 0.0022719131,
+   "hi": 0.009355163
+  },
+  {
+   "step": "Walk-forward in time instead",
+   "estimate": -0.0145599691,
+   "lo": -0.0202119012,
+   "hi": -0.0092250151
+  },
+  {
+   "step": "Control: any year, but as few training rows as walk-forward",
+   "estimate": -0.0058395945,
+   "lo": -0.0105622543,
+   "hi": -0.0015561921
+  }
+ ],
+ "boosting_lead_by_year": [
+  {
+   "fold": "2007",
+   "metric": "average_precision",
+   "estimate": -0.0448216137,
+   "lo": -0.0624264876,
+   "hi": -0.0267182159,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "average_precision",
+   "estimate": -0.0007334015,
+   "lo": -0.0143075152,
+   "hi": 0.0122009567,
+   "clear": false
+  },
+  {
+   "fold": "2009",
+   "metric": "average_precision",
+   "estimate": -0.0161856236,
+   "lo": -0.026116172,
+   "hi": -0.0063013721,
+   "clear": true
+  },
+  {
+   "fold": "Mean",
+   "metric": "average_precision",
+   "estimate": -0.0205802129,
+   "lo": -0.0293538034,
+   "hi": -0.0117300068,
+   "clear": true
+  },
+  {
+   "fold": "2007",
+   "metric": "roc_auc",
+   "estimate": -0.0356080282,
+   "lo": -0.0468592818,
+   "hi": -0.0252000733,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "roc_auc",
+   "estimate": -0.0063453087,
+   "lo": -0.0137090846,
+   "hi": 0.0013998781,
+   "clear": false
+  },
+  {
+   "fold": "2009",
+   "metric": "roc_auc",
+   "estimate": -0.0017265702,
+   "lo": -0.0075137741,
+   "hi": 0.0043250128,
+   "clear": false
+  },
+  {
+   "fold": "Mean",
+   "metric": "roc_auc",
+   "estimate": -0.0145599691,
+   "lo": -0.0202119012,
+   "hi": -0.0092250151,
+   "clear": true
   }
  ],
  "test_cutoffs": [

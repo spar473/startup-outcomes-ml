@@ -6,7 +6,7 @@ Numbers in brackets are 95% intervals from resampling test companies 1,000 times
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit fd8cac8; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -38,6 +38,27 @@ The same steps in average precision. The label step changes the base rate, so co
 | + no company in both train and test | 0.593 (0.577 to 0.608) | 0.585 (0.569 to 0.602) |
 | Walk-forward in time instead | 0.517 (0.503 to 0.532) | 0.537 (0.523 to 0.552) |
 
+Boosting minus logistic, ROC AUC, at each step:
+
+| Step | Lead |
+| --- | ---: |
+| Public-notebook replication | 0.057 (0.050 to 0.064) |
+| Leaky features, final-status label, random split | 0.127 (0.115 to 0.138) |
+| + features as of the cutoff | 0.053 (0.045 to 0.060) |
+| + 24-month outcome label | 0.018 (0.014 to 0.021) |
+| + no company in both train and test | 0.006 (0.002 to 0.009) |
+| Walk-forward in time instead | -0.015 (-0.020 to -0.009) |
+| Control: any year, but as few training rows as walk-forward | -0.006 (-0.011 to -0.002) |
+
+The same under walk-forward, by test year:
+
+| 31 December | Average precision | ROC AUC |
+| --- | ---: | ---: |
+| 2007 | -0.045 (-0.062 to -0.027) | -0.036 (-0.047 to -0.025) |
+| 2008 | -0.001 (-0.014 to 0.012) | -0.006 (-0.014 to 0.001) |
+| 2009 | -0.016 (-0.026 to -0.006) | -0.002 (-0.008 to 0.004) |
+| Mean | -0.021 (-0.029 to -0.012) | -0.015 (-0.020 to -0.009) |
+
 Controls, as differences in ROC AUC:
 
 | Difference | Gradient boosting | Logistic regression |
@@ -57,7 +78,7 @@ Average ROC AUC lost to each fix over every order of applying them (Shapley valu
 
 ## Honest model ladder (development folds)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/04_model_ladder_walk_forward.ipynb`; commit fd8cac8; 2026-12-23.*
 
 | Mean over test cutoffs | Base rate | Logistic regression | Gradient boosting | Discrete-time hazard |
 | --- | ---: | ---: | ---: | ---: |
@@ -86,6 +107,15 @@ Paired differences between models:
 | Discrete-time hazard minus Gradient boosting | Average precision | 0.0117 (0.0033 to 0.0198) | yes |
 | Discrete-time hazard minus Logistic regression | Average precision | 0.0012 (-0.0018 to 0.0039) | no |
 
+Boosting minus logistic, by test year. The ranking is not stable:
+
+| 31 December | Average precision | ROC AUC |
+| --- | ---: | ---: |
+| 2007 | -0.036 (-0.053 to -0.017) | -0.028 (-0.038 to -0.017) |
+| 2008 | -0.002 (-0.014 to 0.009) | -0.010 (-0.017 to -0.003) |
+| 2009 | 0.007 (-0.002 to 0.016) | 0.006 (0.002 to 0.011) |
+| Mean | -0.011 (-0.019 to -0.002) | -0.010 (-0.015 to -0.006) |
+
 Change in average precision when one group of features is added to the base set:
 
 | Group | Logistic regression | Gradient boosting |
@@ -98,13 +128,13 @@ Change in average precision when one group of features is added to the base set:
 
 ## Calibration (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit fd8cac8; 2026-12-23.*
 
-| Test cutoff | Mean predicted | After calibration | Observed | Gap (as fitted) | Gap (calibrated) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2007 | 0.473 | 0.466 | 0.362 | 0.112 | 0.105 |
-| 2008 | 0.46 | 0.453 | 0.324 | 0.136 | 0.129 |
-| 2009 | 0.397 | 0.358 | 0.335 | 0.062 | 0.03 |
+| Test cutoff | Training rate | Mean predicted | After calibration | Observed | Gap (as fitted) | Gap (calibrated) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2007 | 0.427 | 0.473 | 0.466 | 0.362 | 0.112 | 0.105 |
+| 2008 | 0.419 | 0.46 | 0.453 | 0.324 | 0.136 | 0.129 |
+| 2009 | 0.39 | 0.397 | 0.358 | 0.335 | 0.062 | 0.03 |
 
 Change after isotonic calibration:
 
@@ -124,7 +154,7 @@ Precision of the top tenth of scores, and the same scores restated for a 1.9% ba
 
 ## Robustness (development folds, logistic regression)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/06_error_analysis_and_importance.ipynb`; commit fd8cac8; 2026-12-23.*
 
 By what was on file at the cutoff:
 
@@ -136,11 +166,11 @@ By what was on file at the cutoff:
 
 ROC AUC of each group minus that of everyone:
 
-| Record group | Mean |
-| --- | ---: |
-| Added to Crunchbase after the cutoff | -0.010 (-0.017 to -0.002) |
-| Company on file at the cutoff | -0.027 (-0.043 to -0.012) |
-| Company and all its rounds on file | -0.016 (-0.035 to 0.002) |
+| Record group | Mean | 2007 | 2008 | 2009 |
+| --- | ---: | ---: | ---: | ---: |
+| Added to Crunchbase after the cutoff | -0.010 (-0.017 to -0.002) | -0.005 (-0.011 to 0.001) | 0.000 (-0.010 to 0.010) | -0.024 (-0.042 to -0.008) |
+| Company on file at the cutoff | -0.027 (-0.043 to -0.012) | -0.058 (-0.097 to -0.022) | -0.018 (-0.034 to -0.001) | -0.006 (-0.014 to 0.002) |
+| Company and all its rounds on file | -0.016 (-0.035 to 0.002) | -0.061 (-0.107 to -0.015) | 0.008 (-0.013 to 0.028) | 0.005 (-0.006 to 0.016) |
 
 One choice changed at a time:
 
@@ -150,13 +180,25 @@ One choice changed at a time:
 | Equity rounds only (no debt, grants) | 0.534 (0.521 to 0.550) | 0.711 (0.702 to 0.720) | 0.329 (0.321 to 0.337) |
 | Rounds within 30 days merged | 0.552 (0.537 to 0.568) | 0.715 (0.706 to 0.724) | 0.340 (0.332 to 0.349) |
 | Companies with undated exits removed* | 0.551 (0.537 to 0.565) | 0.716 (0.707 to 0.724) | 0.339 (0.331 to 0.347) |
+| Blank sector and country hidden | 0.549 (0.535 to 0.564) | 0.710 (0.701 to 0.718) | 0.340 (0.332 to 0.349) |
 | 12-month horizon | 0.361 (0.349 to 0.376) | 0.697 (0.688 to 0.705) | 0.209 (0.203 to 0.215) |
 
 \* Uses final status, so it bounds a problem and is not point in time.
 
+Gain in average precision from the investor track record, by how much of the history may be used at test time:
+
+| Test cutoff | Investments dated before the cutoff (as used) | Only investments on file at the cutoff |
+| --- | ---: | ---: |
+| 2007, everyone (n = 5,817) | 0.0138 (0.0033 to 0.0240) | -0.0137 (-0.0211 to -0.0062) |
+| 2007, company and all its rounds on file (n = 494) | 0.0238 (-0.0143 to 0.0627) | 0.0175 (-0.0158 to 0.0509) |
+| 2008, everyone (n = 7,873) | 0.0164 (0.0107 to 0.0231) | -0.0112 (-0.0181 to -0.0040) |
+| 2008, company and all its rounds on file (n = 1,905) | 0.0136 (0.0009 to 0.0268) | 0.0014 (-0.0106 to 0.0136) |
+| 2009, everyone (n = 9,882) | 0.0091 (0.0060 to 0.0124) | 0.0014 (-0.0024 to 0.0053) |
+| 2009, company and all its rounds on file (n = 5,074) | 0.0131 (0.0082 to 0.0179) | 0.0123 (0.0075 to 0.0170) |
+
 ## Base rates by stage: US-heavy Crunchbase data, outside view only
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/08_base_rates_outside_view.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/08_base_rates_outside_view.ipynb`; commit fd8cac8; 2026-12-23.*
 
 | Highest stage so far | New round in 24 months | Acquired or listed in 24 months |
 | --- | ---: | ---: |
@@ -170,7 +212,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Naive replication (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/02_naive_replication.ipynb`; commit fd8cac8; 2026-12-23.*
 
 | Model and label | Average precision | ROC AUC | Base rate | Accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -185,7 +227,7 @@ Boosting ROC AUC over ten random 80/20 splits: 0.788 to 0.816, mean 0.802.
 
 ## Survivorship demo (leaky, not a result)
 
-*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit 5a97152; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702), `success923` (c3bb25e6a923); `notebooks/02_naive_replication.ipynb`; commit fd8cac8; 2026-12-23.*
 
 One model trained on the 923-company file, which leaves out operating companies:
 

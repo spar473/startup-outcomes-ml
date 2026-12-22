@@ -971,7 +971,7 @@ z
 L 226.499619 199.106262 
 " clip-path="url(#p694c517f72)" style="fill: none; stroke: #d55e00; stroke-width: 2"/>
     <path d="M 216.819094 156.163472 
-L 234.423642 156.163472 
+L 234.423825 156.163472 
 " clip-path="url(#p694c517f72)" style="fill: none; stroke: #d55e00; stroke-width: 2"/>
     <path d="M 241.365531 113.220683 
 L 256.604941 113.220683 
@@ -1003,7 +1003,7 @@ z
     </defs>
     <g clip-path="url(#p694c517f72)">
      <use xlink:href="#m994dee4f67" x="217.815107" y="199.106262" style="fill: #d55e00; stroke: #ffffff"/>
-     <use xlink:href="#m994dee4f67" x="225.884147" y="156.163472" style="fill: #d55e00; stroke: #ffffff"/>
+     <use xlink:href="#m994dee4f67" x="225.884276" y="156.163472" style="fill: #d55e00; stroke: #ffffff"/>
      <use xlink:href="#m994dee4f67" x="249.594168" y="113.220683" style="fill: #d55e00; stroke: #ffffff"/>
     </g>
    </g>
@@ -1039,7 +1039,7 @@ z
    </g>
    <g id="text_12">
     <!-- 0.75 -->
-    <g style="fill: #1f1f1f" transform="translate(215.864616 148.863198) scale(0.09 -0.09)">
+    <g style="fill: #1f1f1f" transform="translate(215.864745 148.863198) scale(0.09 -0.09)">
      <use xlink:href="#DejaVuSans-13"/>
      <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
      <use xlink:href="#DejaVuSans-1a" transform="translate(95.40625 0)"/>

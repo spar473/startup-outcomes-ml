@@ -3,9 +3,15 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "5a97152",
+  "commit": "fd8cac8",
   "date": "2026-12-23",
   "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
   "source": "notebooks/02_naive_replication.ipynb"
  },
  "table": [
@@ -48,9 +54,9 @@
   {
    "model": "random_forest",
    "metric": "roc_auc",
-   "estimate": 0.7547060364,
+   "estimate": 0.7547063195,
    "lo": 0.7348791447,
-   "hi": 0.7733834394,
+   "hi": 0.7733838396,
    "variant": "all",
    "n_test": 6342
   },
