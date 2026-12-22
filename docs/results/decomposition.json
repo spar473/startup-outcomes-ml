@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "6681b5b",
+  "commit": "e82b068",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -397,7 +397,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "boosting",
    "metric": "average_precision",
    "estimate": 0.6117097962,
@@ -406,7 +406,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "boosting",
    "metric": "roc_auc",
    "estimate": 0.7647348056,
@@ -415,7 +415,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "boosting",
    "metric": "base_rate",
    "estimate": 0.3400898623,
@@ -424,7 +424,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "logistic",
    "metric": "average_precision",
    "estimate": 0.5880503006,
@@ -433,7 +433,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "logistic",
    "metric": "roc_auc",
    "estimate": 0.746848071,
@@ -442,7 +442,7 @@
   },
   {
    "order": 1,
-   "step": "+ 24-month outcome label",
+   "step": "+ features as of the cutoff",
    "learner": "logistic",
    "metric": "base_rate",
    "estimate": 0.3400898623,

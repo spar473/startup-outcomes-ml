@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "6681b5b",
+  "commit": "e82b068",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -890,51 +890,6 @@
    "n": 11779
   },
   {
-   "model": "Sort by total raised",
-   "metric": "average_precision",
-   "estimate": 0.4335697271,
-   "lo": 0.4179259031,
-   "hi": 0.4478695816,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "average_precision",
-   "estimate": 0.3992714757,
-   "lo": 0.3854341541,
-   "hi": 0.4122396537,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "average_precision",
-   "estimate": 0.4711054081,
-   "lo": 0.4564279451,
-   "hi": 0.4869980358,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "average_precision",
-   "estimate": 0.4584636376,
-   "lo": 0.4439866004,
-   "hi": 0.4724260451,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "average_precision",
-   "estimate": 0.4088489196,
-   "lo": 0.3959757765,
-   "hi": 0.4201159263,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
    "model": "logistic",
    "metric": "roc_auc",
    "estimate": 0.7252824732,
@@ -949,51 +904,6 @@
    "estimate": 0.7479321686,
    "lo": 0.7384444944,
    "hi": 0.7571164185,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by total raised",
-   "metric": "roc_auc",
-   "estimate": 0.5921506015,
-   "lo": 0.5805262768,
-   "hi": 0.602677052,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "roc_auc",
-   "estimate": 0.56790878,
-   "lo": 0.5559322322,
-   "hi": 0.5784814665,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "roc_auc",
-   "estimate": 0.6605548218,
-   "lo": 0.6500900536,
-   "hi": 0.6715271012,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "roc_auc",
-   "estimate": 0.620595478,
-   "lo": 0.6101557529,
-   "hi": 0.630050786,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "roc_auc",
-   "estimate": 0.5827418265,
-   "lo": 0.572940431,
-   "hi": 0.5918345248,
    "companies": "Sector and country filled in",
    "n": 11779
   },
@@ -1016,51 +926,6 @@
    "n": 11779
   },
   {
-   "model": "Sort by total raised",
-   "metric": "top_decile_lift",
-   "estimate": 1.3736457176,
-   "lo": 1.2969513788,
-   "hi": 1.4520779365,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "top_decile_lift",
-   "estimate": 1.1835966603,
-   "lo": 1.1088282787,
-   "hi": 1.2653537965,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "top_decile_lift",
-   "estimate": 1.4147515401,
-   "lo": 1.3433620884,
-   "hi": 1.4891456605,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "top_decile_lift",
-   "estimate": 1.6118882067,
-   "lo": 1.5350156433,
-   "hi": 1.6856754622,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "top_decile_lift",
-   "estimate": 1.3919908372,
-   "lo": 1.3237549818,
-   "hi": 1.4594359886,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
    "model": "logistic",
    "metric": "base_rate",
    "estimate": 0.3531708974,
@@ -1071,51 +936,6 @@
   },
   {
    "model": "boosting",
-   "metric": "base_rate",
-   "estimate": 0.3531708974,
-   "lo": 0.3440826895,
-   "hi": 0.3614080143,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by total raised",
-   "metric": "base_rate",
-   "estimate": 0.3531708974,
-   "lo": 0.3440826895,
-   "hi": 0.3614080143,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "base_rate",
-   "estimate": 0.3531708974,
-   "lo": 0.3440826895,
-   "hi": 0.3614080143,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "base_rate",
-   "estimate": 0.3531708974,
-   "lo": 0.3440826895,
-   "hi": 0.3614080143,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "base_rate",
-   "estimate": 0.3531708974,
-   "lo": 0.3440826895,
-   "hi": 0.3614080143,
-   "companies": "Sector and country filled in",
-   "n": 11779
-  },
-  {
-   "model": "Sort by stage",
    "metric": "base_rate",
    "estimate": 0.3531708974,
    "lo": 0.3440826895,
@@ -1142,51 +962,6 @@
    "n": 1260
   },
   {
-   "model": "Sort by total raised",
-   "metric": "average_precision",
-   "estimate": 0.1052498793,
-   "lo": 0.0845023123,
-   "hi": 0.1310042853,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "average_precision",
-   "estimate": 0.1037109538,
-   "lo": 0.0831362273,
-   "hi": 0.1289634239,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "average_precision",
-   "estimate": 0.141348666,
-   "lo": 0.1083907894,
-   "hi": 0.1873807725,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "average_precision",
-   "estimate": 0.124006267,
-   "lo": 0.094981453,
-   "hi": 0.1651929058,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "average_precision",
-   "estimate": 0.1098769186,
-   "lo": 0.0871076579,
-   "hi": 0.1412099973,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
    "model": "logistic",
    "metric": "roc_auc",
    "estimate": 0.6260022305,
@@ -1201,51 +976,6 @@
    "estimate": 0.6379008922,
    "lo": 0.580830993,
    "hi": 0.6893971535,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by total raised",
-   "metric": "roc_auc",
-   "estimate": 0.5555107608,
-   "lo": 0.5019112926,
-   "hi": 0.6083040627,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "roc_auc",
-   "estimate": 0.5572627803,
-   "lo": 0.5042618634,
-   "hi": 0.6093932996,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "roc_auc",
-   "estimate": 0.6267482517,
-   "lo": 0.5729965929,
-   "hi": 0.6747970817,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "roc_auc",
-   "estimate": 0.5863651435,
-   "lo": 0.5311146707,
-   "hi": 0.638965236,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "roc_auc",
-   "estimate": 0.5500060285,
-   "lo": 0.4951347905,
-   "hi": 0.6078190604,
    "companies": "Sector or country blank",
    "n": 1260
   },
@@ -1268,51 +998,6 @@
    "n": 1260
   },
   {
-   "model": "Sort by total raised",
-   "metric": "top_decile_lift",
-   "estimate": 1.2068965517,
-   "lo": 0.642146789,
-   "hi": 1.8103617974,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "top_decile_lift",
-   "estimate": 1.0344827586,
-   "lo": 0.5217391304,
-   "hi": 1.5998075263,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "top_decile_lift",
-   "estimate": 1.724137931,
-   "lo": 1.1206724138,
-   "hi": 2.3223921418,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "top_decile_lift",
-   "estimate": 1.8038793103,
-   "lo": 1.195402162,
-   "hi": 2.4382878151,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by stage",
-   "metric": "top_decile_lift",
-   "estimate": 1.6891891892,
-   "lo": 1.130939441,
-   "hi": 2.2920130994,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
    "model": "logistic",
    "metric": "base_rate",
    "estimate": 0.0920634921,
@@ -1323,51 +1008,6 @@
   },
   {
    "model": "boosting",
-   "metric": "base_rate",
-   "estimate": 0.0920634921,
-   "lo": 0.076984127,
-   "hi": 0.1063492063,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by total raised",
-   "metric": "base_rate",
-   "estimate": 0.0920634921,
-   "lo": 0.076984127,
-   "hi": 0.1063492063,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by last round size",
-   "metric": "base_rate",
-   "estimate": 0.0920634921,
-   "lo": 0.076984127,
-   "hi": 0.1063492063,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by most recent round",
-   "metric": "base_rate",
-   "estimate": 0.0920634921,
-   "lo": 0.076984127,
-   "hi": 0.1063492063,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by number of investors",
-   "metric": "base_rate",
-   "estimate": 0.0920634921,
-   "lo": 0.076984127,
-   "hi": 0.1063492063,
-   "companies": "Sector or country blank",
-   "n": 1260
-  },
-  {
-   "model": "Sort by stage",
    "metric": "base_rate",
    "estimate": 0.0920634921,
    "lo": 0.076984127,

@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 6681b5b; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit e82b068; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -91,7 +91,7 @@ The rows above the last one are **leaky**: they are explained, never claimed. RO
 | Step | Gradient boosting | Logistic regression |
 | --- | ---: | ---: |
 | Features from the end of the data, random split | 0.874 (0.868 to 0.880) | 0.856 (0.849 to 0.863) |
-| + 24-month outcome label | 0.765 (0.756 to 0.773) | 0.747 (0.738 to 0.755) |
+| + features as of the cutoff | 0.765 (0.756 to 0.773) | 0.747 (0.738 to 0.755) |
 | + no company in both train and test | 0.750 (0.742 to 0.758) | 0.744 (0.736 to 0.753) |
 | Walk-forward in time instead | 0.693 (0.683 to 0.701) | 0.707 (0.698 to 0.716) |
 
@@ -292,7 +292,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Follow-up questions, asked after the sealed test
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 6681b5b; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit e82b068; 2026-12-23.*
 
 Nothing here changed the model or the sealed result.
 
@@ -342,22 +342,12 @@ The saved sealed predictions, described further. No model was fitted:
 | Everyone (n = 13,039): Sort by stage | 0.388 (0.377 to 0.399) | 0.589 (0.580 to 0.598) | 1.468 (1.393 to 1.541) | 0.328 (0.320 to 0.336) |
 | Sector and country filled in (n = 11,779): Logistic regression | 0.592 (0.574 to 0.609) | 0.725 (0.715 to 0.735) | 2.035 (1.962 to 2.117) | 0.353 (0.344 to 0.361) |
 | Sector and country filled in (n = 11,779): Gradient boosting | 0.613 (0.596 to 0.629) | 0.748 (0.738 to 0.757) | 2.062 (1.997 to 2.148) | 0.353 (0.344 to 0.361) |
-| Sector and country filled in (n = 11,779): Sort by total raised | 0.434 (0.418 to 0.448) | 0.592 (0.581 to 0.603) | 1.374 (1.297 to 1.452) | 0.353 (0.344 to 0.361) |
-| Sector and country filled in (n = 11,779): Sort by last round size | 0.399 (0.385 to 0.412) | 0.568 (0.556 to 0.578) | 1.184 (1.109 to 1.265) | 0.353 (0.344 to 0.361) |
-| Sector and country filled in (n = 11,779): Sort by most recent round | 0.471 (0.456 to 0.487) | 0.661 (0.650 to 0.672) | 1.415 (1.343 to 1.489) | 0.353 (0.344 to 0.361) |
-| Sector and country filled in (n = 11,779): Sort by number of investors | 0.458 (0.444 to 0.472) | 0.621 (0.610 to 0.630) | 1.612 (1.535 to 1.686) | 0.353 (0.344 to 0.361) |
-| Sector and country filled in (n = 11,779): Sort by stage | 0.409 (0.396 to 0.420) | 0.583 (0.573 to 0.592) | 1.392 (1.324 to 1.459) | 0.353 (0.344 to 0.361) |
 | Sector or country blank (n = 1,260): Logistic regression | 0.156 (0.120 to 0.213) | 0.626 (0.570 to 0.677) | 1.983 (1.327 to 2.667) | 0.092 (0.077 to 0.106) |
 | Sector or country blank (n = 1,260): Gradient boosting | 0.220 (0.156 to 0.299) | 0.638 (0.581 to 0.689) | 2.500 (1.765 to 3.214) | 0.092 (0.077 to 0.106) |
-| Sector or country blank (n = 1,260): Sort by total raised | 0.105 (0.085 to 0.131) | 0.556 (0.502 to 0.608) | 1.207 (0.642 to 1.810) | 0.092 (0.077 to 0.106) |
-| Sector or country blank (n = 1,260): Sort by last round size | 0.104 (0.083 to 0.129) | 0.557 (0.504 to 0.609) | 1.034 (0.522 to 1.600) | 0.092 (0.077 to 0.106) |
-| Sector or country blank (n = 1,260): Sort by most recent round | 0.141 (0.108 to 0.187) | 0.627 (0.573 to 0.675) | 1.724 (1.121 to 2.322) | 0.092 (0.077 to 0.106) |
-| Sector or country blank (n = 1,260): Sort by number of investors | 0.124 (0.095 to 0.165) | 0.586 (0.531 to 0.639) | 1.804 (1.195 to 2.438) | 0.092 (0.077 to 0.106) |
-| Sector or country blank (n = 1,260): Sort by stage | 0.110 (0.087 to 0.141) | 0.550 (0.495 to 0.608) | 1.689 (1.131 to 2.292) | 0.092 (0.077 to 0.106) |
 
 ## Outside check: a second Crunchbase export
 
-*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 6681b5b; 2026-12-23.*
+*Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit e82b068; 2026-12-23.*
 
 On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say. Market, place and founding date are as the file states them in 2014, so a blank is probably hindsight.
 
