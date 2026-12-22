@@ -99,9 +99,20 @@ def generate(n_companies: int = 2500, seed: int = 7) -> dict[str, pd.DataFrame]:
                     "category_code": None, "status": "operating", "founded_at": None,
                     "closed_at": None, "country_code": "USA", "funding_rounds": 0,
                     "funding_total_usd": np.nan, "milestones": 0, "relationships": 0})
+    # When each record was typed in: some at once, some years later. A separate generator keeps the
+    # companies and events above identical with or without these columns.
+    lag_rng = np.random.default_rng(seed + 1)
+    obj, fr = pd.DataFrame(objects), pd.DataFrame(rounds)
+
+    def recorded(dates: pd.Series) -> pd.Series:
+        lag = pd.to_timedelta(np.round(lag_rng.exponential(250, len(dates))), unit="D")
+        return (pd.to_datetime(dates).fillna(start) + lag).clip(upper=DATA_END).dt.date.astype(str)
+
+    fr["created_at"] = recorded(fr["funded_at"])
+    obj["created_at"] = recorded(obj["id"].map(fr.groupby("object_id")["funded_at"].min()))
     return {
-        "objects.csv": pd.DataFrame(objects),
-        "funding_rounds.csv": pd.DataFrame(rounds),
+        "objects.csv": obj,
+        "funding_rounds.csv": fr,
         "investments.csv": pd.DataFrame(invs),
         "acquisitions.csv": pd.DataFrame(acqs),
         "ipos.csv": pd.DataFrame(ipos),

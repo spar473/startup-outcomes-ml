@@ -57,4 +57,29 @@ those are additions to this plan, not changes.
 
 ## Changes
 
-None yet.
+### 2026-12-23: a sealed test period (approved by the owner, Kevin, on 2026-12-23)
+
+Written before any model had been fitted to real data. At this point only file shapes and date
+ranges had been read (they are in `data_registry.yaml`).
+
+- **What the dates allow.** The last dated event in `crunchbase2013` is 2013-12-12, so the
+  31 December 2011 cutoff would need labels up to 2013-12-31 and is refused as censored. The usable
+  cutoffs are 2005 to 2010, not 2005 to 2011 as written above.
+- **Sealed test:** cutoff 2010-12-31, trained on cutoffs 2005 to 2008. It is scored once, at the
+  end, in `notebooks/07_sealed_test.ipynb`, and the commit it ran on is logged in `docs/LOG.md`.
+- **Development folds:** test cutoffs 2007, 2008 and 2009. Every choice of model, feature,
+  hyperparameter and calibration uses these only.
+- **After the sealed score is read:** no tuning, and no re-run except for a bug fix, which is logged.
+
+Fixed in advance for the sealed run:
+
+- The whole ladder is scored in that one run, with one model named beforehand as *the* model.
+- "Better" means that the 95% interval of the paired difference in mean average precision excludes
+  zero (bootstrap over companies, 1,000 resamples). If it does not, the simpler model is the model.
+- Hyperparameters are tuned by walk-forward validation inside the training cutoffs. The 24-month gap
+  leaves no inner fold when only 2005 and 2006 are available, so test folds 2007 and 2008 use the
+  default settings. Fold 2009 has one inner fold and the sealed fold has two.
+- Precision is also restated at a 1.9% base rate, for comparison with VCBench.
+
+Clarification, not a change: this source writes some undisclosed amounts as 0. The plan says "missing
+is not zero", so a zero amount is read as missing.

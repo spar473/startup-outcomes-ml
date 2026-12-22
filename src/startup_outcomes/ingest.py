@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 REQUIRED_COLUMNS: dict[str, list[str]] = {
@@ -41,6 +42,11 @@ REQUIRED_COLUMNS: dict[str, list[str]] = {
     "acquisitions.csv": ["acquisition_id", "acquired_object_id", "acquired_at", "price_amount"],
     "ipos.csv": ["ipo_id", "object_id", "public_at"],
 }
+
+
+# When Crunchbase created each record. Read if present, for audits of backfilling only: these
+# columns are never features. Files without them still load.
+RECORDED_COLUMN = {"objects.csv": "created_at", "funding_rounds.csv": "created_at"}
 
 
 class SchemaError(ValueError):
@@ -84,7 +90,11 @@ def load(data_dir: str | Path) -> Tables:
     check_schema(data_dir)
 
     def read(name: str) -> pd.DataFrame:
-        return pd.read_csv(data_dir / name, usecols=REQUIRED_COLUMNS[name], low_memory=False)
+        wanted = {*REQUIRED_COLUMNS[name], RECORDED_COLUMN.get(name)}
+        return pd.read_csv(data_dir / name, usecols=lambda c: c in wanted, low_memory=False)
+
+    def recorded(df: pd.DataFrame) -> pd.Series:
+        return _dates(df["created_at"]) if "created_at" in df else pd.Series(pd.NaT, index=df.index)
 
     obj = read("objects.csv")
     obj = obj[obj["entity_type"] == "Company"].copy()
@@ -97,6 +107,7 @@ def load(data_dir: str | Path) -> Tables:
             "status": obj["status"].fillna("unknown"),
             "founded_at": _dates(obj["founded_at"]),
             "closed_at": _dates(obj["closed_at"]),
+            "recorded_at": recorded(obj),
         }
     ).reset_index(drop=True)
     snapshot = pd.DataFrame(
@@ -116,9 +127,14 @@ def load(data_dir: str | Path) -> Tables:
             "company_id": fr["object_id"].astype(str),
             "date": _dates(fr["funded_at"]),
             "round_type": fr["funding_round_type"].fillna("other"),
-            "amount_usd": pd.to_numeric(fr["raised_amount_usd"], errors="coerce"),
+            # The dump writes undisclosed amounts as 0. Missing is not zero.
+            "amount_usd": pd.to_numeric(fr["raised_amount_usd"], errors="coerce").replace(0, np.nan),
+            "recorded_at": recorded(fr),
         }
     ).dropna(subset=["date"])
+    # A few rounds point at companies that are not in objects.csv, so nothing is known about their
+    # status or exit. They are left out of the population.
+    rounds = rounds[rounds["company_id"].isin(companies["company_id"])]
 
     inv = read("investments.csv")
     investments = pd.DataFrame(
@@ -128,6 +144,8 @@ def load(data_dir: str | Path) -> Tables:
             "investor_id": inv["investor_object_id"].astype(str),
         }
     )
+
+    rounds, investments = _drop_duplicate_rounds(rounds, investments)
 
     acq = read("acquisitions.csv")
     acquisitions = pd.DataFrame(
@@ -144,6 +162,15 @@ def load(data_dir: str | Path) -> Tables:
     ).dropna(subset=["date"])
 
     return make_tables(companies, snapshot, rounds, investments, acquisitions, ipos)
+
+
+def _drop_duplicate_rounds(rounds: pd.DataFrame, investments: pd.DataFrame):
+    """Count a round once when company, date, type and amount all repeat; keep all its investors."""
+    key = ["company_id", "date", "round_type", "amount_usd"]
+    first = rounds.groupby(key, dropna=False)["round_id"].transform("first")
+    to_first = dict(zip(rounds["round_id"], first, strict=True))
+    kept = rounds[rounds["round_id"] == first].reset_index(drop=True)
+    return kept, investments.assign(round_id=investments["round_id"].map(lambda r: to_first.get(r, r)))
 
 
 def make_tables(companies, snapshot, rounds, investments, acquisitions, ipos) -> Tables:

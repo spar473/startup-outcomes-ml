@@ -4,7 +4,7 @@ import pytest
 from startup_outcomes.features import features_as_of
 from startup_outcomes.ingest import make_tables
 from startup_outcomes.labels import labels_at, usable_cutoffs
-from startup_outcomes.splits import walk_forward, yearly_cutoffs
+from startup_outcomes.splits import seal, walk_forward, yearly_cutoffs
 
 T = pd.Timestamp("2010-01-01")
 
@@ -66,3 +66,16 @@ def test_walk_forward_training_windows_close_before_test():
         for c in f.train_cutoffs:
             assert c + pd.DateOffset(months=24) <= f.test_cutoff
     assert folds[0].test_cutoff == pd.Timestamp("2006-12-31")
+
+
+def test_seal_holds_back_the_most_recent_fold():
+    folds = walk_forward(yearly_cutoffs(2005, 2010), horizon_months=24)
+    dev, sealed = seal(folds)
+    assert [f.test_cutoff.year for f in dev] == [2007, 2008, 2009]
+    assert sealed.test_cutoff == pd.Timestamp("2010-12-31")
+    assert [c.year for c in sealed.train_cutoffs] == [2005, 2006, 2007, 2008]
+    assert all(sealed.test_cutoff not in (*f.train_cutoffs, f.test_cutoff) for f in dev)
+
+
+def test_seal_without_folds():
+    assert seal([]) == ([], None)

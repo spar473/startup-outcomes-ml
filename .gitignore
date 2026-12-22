@@ -8,3 +8,6 @@ data/
 outputs/
 *.csv
 !tests/fixtures/*.csv
+# Local copy of the source datasets (AGENTS.md rule 6): never committed, whatever the file type.
+/startup-data/
+.ipynb_checkpoints/

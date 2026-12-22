@@ -31,6 +31,9 @@ def test_metrics_on_perfect_and_constant_scores():
 def test_end_to_end_on_synthetic(synth_dir, tmp_path):
     summary = run(str(synth_dir), str(tmp_path), 2005, 2011, 24)
     assert summary["folds"] >= 2
+    # `run` is a development command: it names the sealed cutoff but must not score it.
+    scored = pd.read_csv(tmp_path / "walk_forward_metrics.csv")["test_cutoff"]
+    assert scored.max() < summary["sealed_test_cutoff_not_scored"]
     assert set(summary["walk_forward_mean"]) == {"base_rate", "logistic", "boosting"}
     assert (tmp_path / "walk_forward_metrics.csv").exists()
     assert json.loads((tmp_path / "summary.json").read_text())["horizon_months"] == 24

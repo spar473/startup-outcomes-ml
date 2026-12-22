@@ -8,16 +8,32 @@ from pathlib import Path
 
 from . import synthetic
 from .evaluate import run_walk_forward
-from .ingest import load
+from .ingest import Tables, load
 from .labels import HORIZON_MONTHS, usable_cutoffs
 from .naive import run_naive
-from .splits import walk_forward, yearly_cutoffs
+from .registry import (
+    SYNTHETIC,
+    build_registry,
+    data_root,
+    load_dataset,
+    read_registry,
+    update_datasets_doc,
+    write_registry,
+)
+from .splits import seal, walk_forward, yearly_cutoffs
+
+
+def open_data(data: str) -> Tables:
+    """A registered dataset id (hash-checked), or a folder in the same layout (synthetic demos)."""
+    if data == SYNTHETIC or data in read_registry()["datasets"]:
+        return load_dataset(data)
+    return load(data)
 
 
 def run(data_dir: str, out_dir: str, first_year: int, last_year: int, horizon: int) -> dict:
-    tables = load(data_dir)
+    tables = open_data(data_dir)
     cutoffs = usable_cutoffs(tables, yearly_cutoffs(first_year, last_year), horizon)
-    folds = walk_forward(cutoffs, horizon)
+    folds, sealed = seal(walk_forward(cutoffs, horizon))
     honest, preds = run_walk_forward(tables, folds, horizon)
     naive = run_naive(tables)
 
@@ -33,10 +49,12 @@ def run(data_dir: str, out_dir: str, first_year: int, last_year: int, horizon: i
         .to_dict(orient="index")
     )
     summary = {
+        "data": str(data_dir),
         "data_end": tables.data_end.date().isoformat(),
         "horizon_months": horizon,
         "cutoffs": [c.date().isoformat() for c in cutoffs],
         "folds": len(folds),
+        "sealed_test_cutoff_not_scored": sealed.test_cutoff.date().isoformat() if sealed else None,
         "naive_replication": {k: (round(v, 4) if isinstance(v, float) else v)
                               for k, v in naive.items()},
         "walk_forward_mean": mean,
@@ -53,13 +71,19 @@ def main(argv=None) -> None:
     s.add_argument("--companies", type=int, default=2500)
     s.add_argument("--seed", type=int, default=7)
     r = sub.add_parser("run", help="naive replication + walk-forward model ladder")
-    r.add_argument("data")
+    r.add_argument("data", help="registered dataset id, or a folder in the 2013 layout")
     r.add_argument("out")
     r.add_argument("--first-year", type=int, default=2005)
     r.add_argument("--last-year", type=int, default=2011)
     r.add_argument("--horizon", type=int, default=HORIZON_MONTHS)
+    g = sub.add_parser("registry", help="rebuild data_registry.yaml from the data root")
+    g.add_argument("--root", default=None)
     a = p.parse_args(argv)
-    if a.cmd == "synth":
+    if a.cmd == "registry":
+        doc = build_registry(a.root or data_root())
+        print(write_registry(doc))
+        print(update_datasets_doc(doc))
+    elif a.cmd == "synth":
         print(synthetic.write(a.out, n_companies=a.companies, seed=a.seed))
     else:
         print(json.dumps(run(a.data, a.out, a.first_year, a.last_year, a.horizon), indent=2))

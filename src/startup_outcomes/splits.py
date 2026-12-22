@@ -33,3 +33,13 @@ def walk_forward(cutoffs, horizon_months: int = HORIZON_MONTHS, min_train: int =
 def yearly_cutoffs(first_year: int, last_year: int) -> list[pd.Timestamp]:
     """31 December of each year, inclusive."""
     return [pd.Timestamp(f"{y}-12-31") for y in range(first_year, last_year + 1)]
+
+
+def seal(folds: list[Fold]) -> tuple[list[Fold], Fold | None]:
+    """Split folds into (development folds, sealed test fold).
+
+    The sealed fold is the most recent one. Development code must only ever see the first item;
+    `sealed.py` is the only caller that may score the second.
+    """
+    folds = sorted(folds, key=lambda f: f.test_cutoff)
+    return folds[:-1], (folds[-1] if folds else None)
