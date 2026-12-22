@@ -294,7 +294,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 ## Follow-up questions, asked after the sealed test
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 1b75b4b; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/11_questions_after_the_test.ipynb`; commit 508678a; 2026-12-23.*
 
 Nothing here changed the model or the sealed result.
 
@@ -356,6 +356,23 @@ The fixed-question comparison fitted 30 times again (ROC AUC, middle 95% of refi
 | Honest last bar, resampled training companies | 0.682 (0.677 to 0.690) | 0.699 (0.693 to 0.707) |
 | Leaky first bar, other random splits | 0.874 (0.874 to 0.875) | 0.856 (0.856 to 0.857) |
 | Share of skill lost | 0.513 (0.493 to 0.528) | 0.441 (0.418 to 0.459) |
+
+Control: features rebuilt after deleting everything dated on or after the cutoff:
+
+| Cutoff | Companies | Features | Values changed | Companies changed if read at the end |
+| --- | ---: | ---: | ---: | ---: |
+| 2005-12-31 | 2,028 | 20 | 0 | 54% |
+| 2006-12-31 | 3,815 | 20 | 0 | 48% |
+| 2007-12-31 | 5,817 | 20 | 0 | 42% |
+| 2008-12-31 | 7,873 | 20 | 0 | 36% |
+| 2009-12-31 | 9,882 | 20 | 0 | 33% |
+
+Control: trained on shuffled labels (mean of 2007 to 2009; middle 95% of shuffles; 0.5 = nothing learned):
+
+| Model | ROC AUC |
+| --- | ---: |
+| Gradient boosting | 0.496 (0.481 to 0.507) |
+| Logistic regression | 0.489 (0.463 to 0.511) |
 
 Development folds, ROC AUC inside each group (private equity left out, too few events):
 

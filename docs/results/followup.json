@@ -3,7 +3,7 @@
   "datasets": {
    "crunchbase2013": "e29f66a87702"
   },
-  "commit": "1b75b4b",
+  "commit": "508678a",
   "date": "2026-12-23",
   "synthetic": false,
   "versions": {
@@ -1274,6 +1274,64 @@
    "lo": 0.4177755898,
    "hi": 0.4586003006,
    "refits": 30
+  }
+ ],
+ "rewind": [
+  {
+   "cutoff": "2005-12-31",
+   "companies": 2028,
+   "features": 20,
+   "same_companies": true,
+   "values_changed": 0,
+   "companies_changed_at_the_end": 0.5355029586
+  },
+  {
+   "cutoff": "2006-12-31",
+   "companies": 3815,
+   "features": 20,
+   "same_companies": true,
+   "values_changed": 0,
+   "companies_changed_at_the_end": 0.4846657929
+  },
+  {
+   "cutoff": "2007-12-31",
+   "companies": 5817,
+   "features": 20,
+   "same_companies": true,
+   "values_changed": 0,
+   "companies_changed_at_the_end": 0.4186006533
+  },
+  {
+   "cutoff": "2008-12-31",
+   "companies": 7873,
+   "features": 20,
+   "same_companies": true,
+   "values_changed": 0,
+   "companies_changed_at_the_end": 0.3612345993
+  },
+  {
+   "cutoff": "2009-12-31",
+   "companies": 9882,
+   "features": 20,
+   "same_companies": true,
+   "values_changed": 0,
+   "companies_changed_at_the_end": 0.3330297511
+  }
+ ],
+ "shuffled_labels": [
+  {
+   "model": "boosting",
+   "estimate": 0.4963583953,
+   "lo": 0.4805688041,
+   "hi": 0.5068168037,
+   "repeats": 20
+  },
+  {
+   "model": "logistic",
+   "estimate": 0.4887931121,
+   "lo": 0.4625547735,
+   "hi": 0.5113648011,
+   "repeats": 20
   }
  ],
  "within_groups": {

@@ -20,7 +20,7 @@ success read from the final status, and a random train/test split. This reposito
 removes one habit at a time, and shows what is left.
 
 - **Point-in-time features.** They come from events dated strictly before the prediction date, and tests change
-  every later event to check that nothing moves. Sector and country are the exception: the data only has them
+  every later event to check that nothing moves. On the real data, deleting the future changes no feature value. Sector and country are the exception: the data only has them
   as of 2013. The result page measures what blank ones give away; it cannot tell whether a filled-in one changed.
 - **Fixed 24-month outcome.** Did the company raise again, get acquired or go public? Dates whose window runs
   past the end of the data are refused.

@@ -105,6 +105,11 @@ scores 0.565 and boosting 0.589. One harmless-looking column, the round types a 
 
 ## Check it
 
+Two controls on the real data came out clean. After deleting everything dated on or after each prediction date,
+not one feature value changed; read at the end of the data instead, the features of 33% to 54% of companies
+change. And models trained on shuffled outcomes score a ROC AUC of 0.49 to 0.50, which is chance. Neither control
+can see hindsight in a field without a date, such as a blank sector, or in records typed in later.
+
 All numbers come from [RESULTS.md](RESULTS.md), which names the notebook and commit behind each table. The
 design was fixed in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), with dated changes; it also says what was added
 after the sealed test. That test ran once, at commit 11345ee, on 23 December 2026. Data problems are in the

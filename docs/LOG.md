@@ -200,3 +200,13 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Also corrected:** "no test shows boosting pulling ahead" was wrong (tuned, it led on 2009 ROC AUC by 0.006);
   "worst case" (the June figure is higher, 51%); the investor history without late records does not "help less",
   it does not help; the June 2009 label window overlaps the sealed one, now stated in the code.
+
+### 08:15 Two controls on the real data, and a reproduction check
+- **Rewind** (`crunchbase2013`, notebook 11): every event dated on or after each development cutoff deleted, final
+  status and snapshot totals wiped, 20 features rebuilt for 29,415 company rows. Values changed: 0. Read at the
+  end of the data, the same features change for 33% to 54% of companies.
+- **Shuffled labels:** 20 shuffles per learner. ROC AUC 0.496 (0.481 to 0.507) for boosting and 0.489 (0.463 to
+  0.511) for logistic regression.
+- **Reproduction:** `startup-outcomes decompose` gives the committed file digit for digit, and `registry` rebuilds
+  the committed registry unchanged. A fresh clone with `constraints.txt` installs and passes all 200 tests of
+  commit 3e63bb6 on Windows.
