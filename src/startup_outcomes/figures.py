@@ -132,21 +132,50 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None, n_s
         ax.set_title(head, fontsize=10.5, loc="left")
         ax.set_xlabel("ROC AUC (0.5 = chance)")
         ax.grid(axis="y", visible=False)
-    keys = [Patch(color=viz.LEAKY, label="Still leaking"), Patch(color=viz.HONEST, label="Honest about time")]
+    keys = [Patch(color=viz.LEAKY, label="Still leaking"),
+            Patch(color=viz.HONEST, label="Honest about dates")]
     auc = path.set_index(["learner", "order"])["estimate"]
-    last = path["order"].max()
-    naive = {m: auc[m][0] for m in heads}
-    honest = {m: sealed[m][0] if sealed else auc[m][last] for m in heads}
-    title = (f"The best score falls from {max(naive.values()):.2f} to {max(honest.values()):.2f} "
-             "once the leaks are fixed")
-    if naive["boosting"] - naive["logistic"] > 0.03 and honest["boosting"] - honest["logistic"] < 0.01:
-        title += ", and boosting loses its lead"
+    learner = max(heads, key=lambda m: auc[m][0])
+    honest = [auc[learner][path["order"].max()]] + ([sealed[learner][0]] if sealed else [])
+    title = (f"The usual recipe scores {auc[learner][0]:.2f}. Tested honestly, the same model scores "
+             + " to ".join(f"{x:.2f}" for x in sorted(honest)))
     end = f" Sealed test: the {n_sealed:,} companies at risk in 2010." if sealed else ""
     viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "
                f"Steps 2 to 6 score the same {result['n_test_rows']:,} rows ({result['n_test_companies']:,} "
                f"companies, 2007 to 2009).{end} Lines: 95% intervals from resampling test companies. Even "
                "the honest bars include companies that Crunchbase added after the cutoff.",
                legend={"handles": keys})
+    return fig
+
+
+def same_question(result: dict, dataset_id: str):
+    """ROC AUC on the study's own question, from fully leaky to honest, on the same companies."""
+    d = pd.DataFrame(result["same_question"]).query("metric == 'roc_auc'")
+    lost = pd.DataFrame(result["skill_lost"]).set_index("from")["estimate"]
+    steps = list(d.sort_values("order")["step"].drop_duplicates())
+    fig, axes = viz.subplots(10.5, 4.1, ncols=2, sharey=True, sharex=True)
+    heads = {"boosting": "Gradient boosting", "logistic": "Logistic regression"}
+    for ax, (learner, head) in zip(axes, heads.items(), strict=True):
+        g = d[d["learner"] == learner].set_index("step").loc[steps]
+        for i, r in enumerate(g.itertuples()):
+            y = len(steps) - 1 - i
+            ax.barh(y, r.estimate - 0.5, left=0.5, height=0.62,
+                    color=viz.HONEST if i == len(steps) - 1 else viz.LEAKY)
+            ax.hlines(y, r.lo, r.hi, color=viz.INK, linewidth=1.4)
+            ax.text(r.hi + 0.006, y, f"{r.estimate:.3f}", va="center", fontsize=9.5, fontweight="bold")
+        ax.set_yticks(range(len(steps)), steps[::-1], color=viz.INK)
+        ax.set_xlim(0.5, 0.95)
+        ax.set_title(head, fontsize=10.5, loc="left")
+        ax.set_xlabel("ROC AUC (0.5 = chance)")
+        ax.grid(axis="y", visible=False)
+    a, b = (lost[f"{m}, leaky, same rows and 24-month label"] for m in heads)
+    keys = [Patch(color=viz.LEAKY, label="Still leaking"),
+            Patch(color=viz.HONEST, label="Honest about dates")]
+    title = (f"Same question throughout: leaks were {a:.0%} of boosting's skill, "
+             f"{b:.0%} of logistic regression's")
+    viz.titled(fig, title, dataset_id, "Question: a new round, acquisition or listing within 24 months. "
+               f"Every bar scores the same {result['n_test_rows']:,} rows, 2007 to 2009. Skill = ROC AUC "
+               "above 0.5. Lines: 95% intervals over companies.", legend={"handles": keys})
     return fig
 
 
@@ -384,19 +413,21 @@ def development_and_sealed(dev: pd.DataFrame, sealed: pd.DataFrame, dataset_id: 
     return fig
 
 
-def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, dataset_id: str):
+def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, blanks: pd.DataFrame,
+               dataset_id: str):
     """ROC AUC on the flat file: the leaky recipe, the honest one for each reading of the labels, and the
-    honest one with a single leaky column added."""
+    honest one with a single leaky column added, with blanks hidden and with nothing but the blanks."""
     rows = [("Leaky recipe\n(final status, random folds)", naive)]
     rows += [(f"Honest, {name}", g) for name, g in honest.groupby("unknown", sort=False)]
     dropped = leak[leak["unknown"] == honest["unknown"].iloc[0]]
     rows.insert(2, ("The same, plus round types seen\nby 2014 (one leaky column)", dropped))
-    fig, ax = viz.subplots(8.5, 4.6)
+    rows += [(name.capitalize(), g) for name, g in blanks.groupby("version", sort=False)]
+    fig, ax = viz.subplots(8.5, 5.6)
     for i, (_, g) in enumerate(rows):
         g = g[g["metric"] == "roc_auc"].set_index("model")
         for j, m in enumerate(("logistic", "boosting")):
             y = len(rows) - 1 - i + (0.12 if j == 0 else -0.12)
-            colour = viz.LEAKY if i in (0, 2) else viz.HONEST
+            colour = viz.LEAKY if i in (0, 2) else viz.GREY if i == len(rows) - 1 else viz.HONEST
             viz.whiskers(ax, y, g.loc[m, "estimate"], g.loc[m, "lo"], g.loc[m, "hi"], colour,
                          horizontal=True, marker=viz.MODEL_MARKERS[m])
             ax.text(g.loc[m, "hi"] + 0.006, y, f"{g.loc[m, 'estimate']:.2f}", va="center", fontsize=8.5)
@@ -404,15 +435,20 @@ def flat_check(naive: pd.DataFrame, honest: pd.DataFrame, leak: pd.DataFrame, da
     ax.set_xlim(0.5, 1.0)
     ax.set_xlabel("ROC AUC (0.5 = chance)")
     ax.grid(axis="y", visible=False)
-    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Honest about time")]
+    colours = [Patch(color=viz.LEAKY, label="Leaky"), Patch(color=viz.HONEST, label="Honest about dates"),
+               Patch(color=viz.GREY, label="Blanks only")]
     marks = [Line2D([], [], color=viz.MUTED, linestyle="", marker=viz.MODEL_MARKERS[m],
                     label=viz.MODEL_NAMES[m]) for m in ("logistic", "boosting")]
     before, after = (g[(g["metric"] == "roc_auc") & (g["model"] == "logistic")]["estimate"].iloc[0]
                      for g in (honest, dropped))
-    viz.titled(fig, f"A second export: one leaky column lifts an honest {before:.2f} to {after:.2f}",
+    flags = blanks[(blanks["version"] == "only which fields are blank") & (blanks["metric"] == "roc_auc")]
+    flags = flags.set_index("model")["estimate"]["logistic"]
+    viz.titled(fig, f"A second export: one leaky column lifts {before:.2f} to {after:.2f}, and blank fields "
+               f"alone give {flags:.2f}",
                dataset_id, f"{int(naive['n'].iloc[0]):,} companies in the leaky row; "
-               f"{int(honest['n'].min()):,} to {int(honest['n'].max()):,} in the honest rows. The two use "
-               "different labels. Lines: 95% intervals.", legend={"handles": [*marks, *colours]})
+               f"{int(honest['n'].min()):,} to {int(honest['n'].max()):,} in the others, on a different "
+               "label. The last two leave out the unknown rows. Lines: 95% intervals.",
+               legend={"handles": [*marks, *colours]})
     return fig
 
 
@@ -438,4 +474,61 @@ def then_and_now(gaps: dict[str, pd.DataFrame], dataset_id: str):
                "Kaplan-Meier estimates; n = rounds. Lines: 95% intervals over companies. The new "
                "file misses rounds that made no news: descriptive only.",
                legend={"handles": handles, "labels": labels})
+    return fig
+
+
+def learning_curve(summary: pd.DataFrame, dataset_id: str, year: int):
+    """ROC AUC on one test year as the number of training rows grows."""
+    fig, ax = viz.subplots(8, 4.4)
+    for j, name in enumerate(("logistic", "boosting")):
+        g = summary[summary["model"] == name].sort_values("rows")
+        x = g["rows"] * (1.02 if j else 0.98)
+        ax.plot(x, g["estimate"], color=viz.MODEL_COLOURS[name], marker=viz.MODEL_MARKERS[name],
+                label=viz.MODEL_NAMES[name])
+        ax.vlines(x, g["lo"], g["hi"], color=viz.MODEL_COLOURS[name], linewidth=1.6)
+    sizes = sorted(summary["rows"].unique())
+    ax.set_xscale("log")
+    ax.set_xticks(sizes, [f"{s:,}" for s in sizes])
+    ax.minorticks_off()
+    ax.set_xlabel("Training rows (log scale)")
+    ax.set_ylabel(f"ROC AUC on {year}")
+    handles, labels = ax.get_legend_handles_labels()
+    lead = summary[summary["model"] == "boosting minus logistic"].set_index("rows")["estimate"]
+    title = (f"Boosting needs more data: {abs(lead.iloc[0]):.3f} behind with {sizes[0]:,} rows, "
+             f"{abs(lead.iloc[-1]):.3f} with {sizes[-1]:,}"
+             if lead.iloc[0] < lead.iloc[-1] < 0 else "Score of both learners by training size")
+    draws = int(summary["draws"].max())
+    viz.titled(fig, title, dataset_id, f"Test year {year}, default settings. Lines: the middle 95% of "
+               f"{draws} random sets of training companies. The last point uses all rows.",
+               legend={"handles": handles, "labels": labels})
+    return fig
+
+
+def rules_and_outcomes(scores: pd.DataFrame, halves: pd.DataFrame, dataset_id: str, n_rows: int):
+    """Left: the model against one-column rules. Right: the same scores on each half of the label."""
+    fig, (left, right) = viz.subplots(10.5, 4.6, ncols=2, width_ratios=[1.15, 1])
+    names = viz.MODEL_NAMES | {"trained_on_exits": "Logistic, trained on exits"}
+    s = scores[scores["metric"] == "roc_auc"].sort_values("estimate")
+    colour = [viz.HONEST if m in viz.MODEL_NAMES else viz.GREY for m in s["model"]]
+    for y, (r, c) in enumerate(zip(s.itertuples(), colour, strict=True)):
+        viz.whiskers(left, y, r.estimate, r.lo, r.hi, c, horizontal=True)
+        left.text(r.hi + 0.006, y, f"{r.estimate:.2f}", va="center", fontsize=9)
+    left.set_yticks(range(len(s)), [names.get(m, m) for m in s["model"]], color=viz.INK)
+    left.set_title("Any event", fontsize=10.5, loc="left")
+    h = halves[(halves["metric"] == "roc_auc") & (halves["outcome"] != "Any event (the study's label)")]
+    h = h.iloc[::-1].reset_index(drop=True)
+    for r in h.itertuples():
+        c = viz.GREY if r.model.startswith("Sort") else viz.HONEST
+        viz.whiskers(right, r.Index, r.estimate, r.lo, r.hi, c, horizontal=True)
+        right.text(r.hi + 0.006, r.Index, f"{r.estimate:.2f}", va="center", fontsize=9)
+    right.set_yticks(range(len(h)), [f"{r.outcome}:\n{names.get(r.model, r.model)}" for r in h.itertuples()],
+                     color=viz.INK, fontsize=9)
+    right.set_title("Each half of the label", fontsize=10.5, loc="left")
+    for ax in (left, right):
+        ax.set_xlim(0.5, 0.85)
+        ax.set_xlabel("ROC AUC (0.5 = chance)")
+        ax.grid(axis="y", visible=False)
+    viz.titled(fig, "The model beats sorting by one column, but it predicts funding, not exits", dataset_id,
+               f"{n_rows:,} company rows, test cutoffs 2007 to 2009. Blue: models. Grey: one-column rules. "
+               "Lines: 95% intervals over companies.")
     return fig

@@ -28,7 +28,8 @@ def test_sections_without_a_result_are_left_out(tmp_path):
     assert text.startswith("# Results")
 
 
-HAND_WRITTEN = ["README.md", "docs/RESULT.md", "docs/MODEL_CARD.md", "docs/MODEL_INFO_SHEET.md"]
+HAND_WRITTEN = ["README.md", "docs/RESULT.md", "docs/MODEL_CARD.md", "docs/MODEL_INFO_SHEET.md",
+                "docs/RELATED_WORK.md", "docs/DATA_CARD.md"]
 
 
 @pytest.mark.parametrize("page", HAND_WRITTEN)

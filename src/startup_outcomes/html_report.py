@@ -5,6 +5,7 @@ Code cells are left out; text, tables and figures are kept. The page loads nothi
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import json
 import re
@@ -52,11 +53,11 @@ def _embed(page: str, base: Path) -> str:
     return re.sub(r'<a href="(?!https?:|#)[^"]*">(.*?)</a>', r"\1", page)
 
 
-def _output(out: dict) -> str:
+def _output(out: dict, alt: str = "Figure") -> str:
     data = out.get("data", {})
     if "image/png" in data:
         source = f"data:image/png;base64,{data['image/png'].strip()}"
-        return f'<div class="wide"><img alt="Figure" src="{source}"></div>'
+        return f'<div class="wide"><img alt="{alt}" src="{source}"></div>'
     if "text/html" in data:
         table = re.sub(r"<style.*?</style>", "", "".join(data["text/html"]), flags=re.S)
         return f'<div class="wide">{table}</div>'
@@ -72,10 +73,18 @@ def _section(path: Path) -> tuple[str, str]:
         if cell["cell_type"] == "markdown":
             parts.append(_markdown("".join(cell["source"])))
         else:
-            parts += [_output(o) for o in cell.get("outputs", [])]
+            saved = re.search(r'viz\.save\(fig, "\d+_(\w+)"', "".join(cell["source"]))
+            alt = f"Figure: {saved[1].replace('_', ' ')}" if saved else "Figure"
+            parts += [_output(o, alt) for o in cell.get("outputs", [])]
     body = "\n".join(parts)
     title = re.search(r"<h1>(.*?)</h1>", body, flags=re.S)
     return (title[1] if title else path.stem), body.replace("<h1>", "<h2>", 1).replace("</h1>", "</h2>", 1)
+
+
+def source_hash(result: Path = DOCS / "RESULT.md", notebooks: Path = REPO / "notebooks") -> str:
+    """Changes when the result page or any notebook changes, so a test can tell that the page is stale."""
+    texts = [p.read_text(encoding="utf-8") for p in (result, *sorted(notebooks.glob("*.ipynb")))]
+    return hashlib.sha256("\n".join(texts).encode()).hexdigest()
 
 
 def build(result: Path = DOCS / "RESULT.md", notebooks: Path = REPO / "notebooks") -> str:
@@ -89,6 +98,7 @@ def build(result: Path = DOCS / "RESULT.md", notebooks: Path = REPO / "notebooks
     body = "\n".join(f'<section id="s{i}">{b}</section>' for i, (_, b) in enumerate(sections, 1))
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<meta name="source-hash" content="{source_hash(result, notebooks)}">'
             f"<title>What survives an honest test</title><style>{STYLE}</style></head>\n"
             f"<body><main>\n{front}\n<nav><strong>The notebooks behind it</strong><ol>{contents}</ol></nav>\n"
             f"{body}\n</main></body></html>\n")

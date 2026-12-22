@@ -2,7 +2,10 @@
 
 This file has one row per company and no dated events apart from the first and the last round, so the main
 study cannot be repeated on it. What can be asked is narrower: on the day of its first round, how well can
-one predict that a company will raise again within 24 months? Features are what is known that day.
+one predict that a company will raise again within 24 months? Features are the founding date, market and
+place. The export states them as of 2014, not as of that day, so a blank field is probably hindsight:
+nobody completed the profile of a company that went quiet. `blank_check` measures how
+much of the score that is.
 
 Label traps. Acquisitions and closures carry no date, so they are not outcomes here. If the last round is
 later than the window, a round inside the window may or may not exist: those rows are *unknown*, and they
@@ -71,11 +74,12 @@ def training_years(test_year: int, first: int = 2000) -> list[int]:
     return list(range(first, test_year - HORIZON_MONTHS // 12))
 
 
-def honest_scores(df: pd.DataFrame, n_boot: int = N_BOOT, extra: list[str] | None = None) -> pd.DataFrame:
+def honest_scores(df: pd.DataFrame, n_boot: int = N_BOOT, extra: list[str] | None = None,
+                  labels=tuple(LABELS)) -> pd.DataFrame:
     """Walk-forward by first-funding year, for each treatment of the unknown rows."""
     cats = [*CATEGORICAL, *(extra or [])]
     parts = []
-    for name, label in LABELS.items():
+    for name, label in ((k, LABELS[k]) for k in labels):
         d = df.dropna(subset=label)
         d = d.assign(target=d[label].astype(int), base_rate=np.nan)
         for year in TEST_YEARS:
@@ -88,6 +92,29 @@ def honest_scores(df: pd.DataFrame, n_boot: int = N_BOOT, extra: list[str] | Non
         ci = intervals(replicate(d, ["base_rate", *MODELS], y="target", fold="year", n_boot=n_boot))
         parts.append(ci[ci["fold"] == "mean"].drop(columns="fold").assign(unknown=name, n=len(d)))
     return pd.concat(parts, ignore_index=True)
+
+
+def fill_blanks(df: pd.DataFrame) -> pd.DataFrame:
+    """Blank text gets the most common value and a blank age the median, so that a blank says nothing."""
+    out = df.copy()
+    for c in CATEGORICAL:
+        out[c] = df[c].where(df[c] != "unknown", df.loc[df[c] != "unknown", c].mode().get(0, "unknown"))
+    return out.assign(age_months=df["age_months"].fillna(df["age_months"].median()))
+
+
+def only_blanks(df: pd.DataFrame) -> pd.DataFrame:
+    """Forget every value and keep only whether each field is filled in."""
+    blank = {c: np.where(df[c] == "unknown", "unknown", "known") for c in CATEGORICAL}
+    return df.assign(**blank, age_months=df["age_months"].where(df["age_months"].isna(), 0.0))
+
+
+def blank_check(df: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:
+    """Honest scores, certain labels only: with blanks hidden, and with nothing but the blanks."""
+    versions = {"blank fields filled in": fill_blanks(df),
+                "only which fields are blank": only_blanks(df)}
+    first = next(iter(LABELS))
+    return pd.concat([honest_scores(d, n_boot, labels=(first,)).assign(version=name)
+                      for name, d in versions.items()], ignore_index=True)
 
 
 def naive_scores(df: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:

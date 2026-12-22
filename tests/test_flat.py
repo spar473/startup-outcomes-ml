@@ -57,3 +57,19 @@ def test_scores_have_the_same_rows_for_low_and_high(df):
     base = s[s["metric"] == "base_rate"].groupby("unknown")["estimate"].first()
     assert base["unknown counted as no"] <= base["unknown counted as yes"]
     assert np.isfinite(s["estimate"]).all()
+
+
+def test_blank_check_hides_or_isolates_the_blanks(df):
+    holes = df.assign(market=df["market"].where(np.arange(len(df)) % 5 > 0, "unknown"),
+                      age_months=df["age_months"].where(np.arange(len(df)) % 7 > 0))
+    filled = flat.fill_blanks(holes)
+    assert not (filled["market"] == "unknown").any()
+    assert filled["age_months"].notna().all()
+    kept = holes["market"] != "unknown"
+    assert (filled.loc[kept, "market"] == holes.loc[kept, "market"]).all()
+    flags = flat.only_blanks(holes)
+    assert set(flags["market"]) == {"known", "unknown"}
+    assert (flags["market"] == "unknown").equals(holes["market"] == "unknown")
+    assert set(flags["age_months"].dropna()) == {0.0}
+    versions = flat.blank_check(holes, n_boot=5)["version"]
+    assert set(versions) == {"blank fields filled in", "only which fields are blank"}

@@ -81,6 +81,10 @@ def decomposition_section(r: dict) -> str:
         "## Leakage decomposition", _source(r),
         "The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.",
         markdown(path_table(r).rename(columns=heads), "Step"),
+        *(["**The same question throughout.** The path above also changes the question, and the 24-month "
+           "label is easier to rank, which hides part of the loss. Here the label and the rows stay fixed:",
+           markdown(path_table(r, path="same_question").rename(columns=heads), "Step")]
+          if "same_question" in r else []),
         "A negative share means that the honest score is the higher one.", markdown(share, "From → to"),
         "The same steps in average precision. The label step changes the base rate, so compare only rows "
         "with the same label.",
@@ -120,6 +124,7 @@ def calibration_section(r: dict) -> str:
     rare = pd.DataFrame(r["at_1.9_percent"]).set_index("test year")
     return "\n\n".join([
         "## Calibration (development folds, logistic regression)", _source(r),
+        "A gap is the average distance between predicted and observed within ten bins of scores.",
         markdown(y.rename(columns=str.capitalize), "Test cutoff"),
         "Change after isotonic calibration:",
         markdown(pd.DataFrame({"Change": with_interval(pd.DataFrame(r["change"]), 4).to_numpy()},
@@ -211,9 +216,11 @@ def _lost_on_sealed(sealed: dict, decomposition: dict) -> str:
         rows[MODELS[name]] = (f"{b['estimate']:.3f}", *(1 - (x - 0.5) / (y - 0.5) for x, y in (
             (b["estimate"], a["estimate"]), (b["hi"], a["lo"]), (b["lo"], a["hi"]))))
     table = pd.DataFrame({k: [v[0], f"{v[1]:.0%} ({v[2]:.0%} to {v[3]:.0%})"] for k, v in rows.items()},
-                         index=["Sealed ROC AUC", "Share of skill above chance that is gone"]).T
-    return (f"Against the best leaky replication (boosting, {a['estimate']:.3f}). The interval takes the "
-            "widest combination of the two:\n\n" + markdown(table, "Sealed model"))
+                         index=["Sealed ROC AUC", "Lower skill above chance"]).T
+    return (f"Drop from the leaky replication (boosting, {a['estimate']:.3f}). **This is not a clean size of "
+            "the leak:** the replication asks another question of other companies, and no leaky score exists "
+            "for 2010. The interval takes the widest combination of the two:\n\n"
+            + markdown(table, "Sealed model"))
 
 
 def flat_section(r: dict) -> str:
@@ -224,14 +231,17 @@ def flat_section(r: dict) -> str:
     honest, leak = auc(r["honest"]), auc(r["with_types_seen"])
     rows = pd.concat([auc(r["naive"]).assign(row="Leaky recipe: totals, final status, random folds"),
                       honest.assign(row="Honest, " + honest["unknown"]),
-                      leak.assign(row="Leaky: round types seen by 2014 added, " + leak["unknown"])])
+                      leak.assign(row="Leaky: round types seen by 2014 added, " + leak["unknown"]),
+                      *([auc(r["blanks"]).assign(row=lambda d: "Unknown rows dropped, " + d["version"])]
+                        if "blanks" in r else [])])
     counts = pd.DataFrame(r["label_counts"]).set_index("year").loc[r["test_years"]]
     unknown = counts["unknown"].sum() / counts.to_numpy().sum()
     return "\n\n".join([
         "## Outside check: a second Crunchbase export", _source(r),
         "On the day of the first round, will the company raise again within 24 months? ROC AUC, test years "
         f"{min(r['test_years'])} to {max(r['test_years'])}. For {unknown:.0%} of these companies the file "
-        "does not say.", markdown(_wide(rows, "row", "model").rename(columns=MODELS), "Version")])
+        "does not say. Market, place and founding date are as the file states them in 2014, so a blank is "
+        "probably hindsight.", markdown(_wide(rows, "row", "model").rename(columns=MODELS), "Version")])
 
 
 def then_section(r: dict) -> str:
@@ -243,6 +253,34 @@ def then_section(r: dict) -> str:
         "of collecting differ, so the cause of a gap cannot be read from this. The recent file is by "
         "Fliar BI (CC BY-NC 4.0, DOI 10.17632/p53tv2j78f.1).",
         markdown(_wide(both.rename(columns={"rate": "estimate"}), "stage", "period"), "Stage of the round")])
+
+
+def followup_section(r: dict) -> str:
+    names = MODELS | {"trained_on_exits": "Logistic regression, trained on exits"}
+
+    def table(records, columns, first, keep=("average_precision", "roc_auc", "top_decile_lift")):
+        d = pd.DataFrame(records)
+        d = d[d["metric"].isin(keep)].assign(model=lambda x: x["model"].map(lambda m: names.get(m, m)))
+        d["row"] = d[columns].agg(": ".join, axis=1)
+        return markdown(_wide(d, "row", "metric").rename(columns=METRICS), first)
+
+    curve = pd.DataFrame(r["learning_curve"])
+    curve["rows"] = curve["rows"].map("{:,}".format)
+    curve["model"] = curve["model"].map(lambda m: names.get(m, m.capitalize()))
+    sealed = pd.DataFrame(r["sealed_extras"])
+    sealed["companies"] += sealed["n"].map(" (n = {:,})".format)
+    return "\n\n".join([
+        "## Follow-up questions, asked after the sealed test", _source(r),
+        "Nothing here changed the model or the sealed result.",
+        "Development folds, model against sorting by one column:", table(r["rules"], ["model"], "Score"),
+        "Development folds, each half of the label:",
+        table(r["by_outcome"], ["outcome", "model"], "Judged on"),
+        f"ROC AUC on {r['learning_curve_test_year']} by number of training rows (default settings; the range "
+        "is the middle 95% of random training sets, and the last row has only one):",
+        markdown(_wide(curve, "rows", "model"), "Training rows"),
+        "The saved sealed predictions, described further. No model was fitted:",
+        table(sealed, ["companies", "model"], "Companies and score",
+              ("average_precision", "roc_auc", "top_decile_lift", "base_rate"))])
 
 
 def base_rate_section(r: dict) -> str:
@@ -276,7 +314,8 @@ def build(results: Path) -> str:
     for name, section in {"sealed_test": sealed_section, "decomposition": decomposition_section,
                           "ladder": ladder_section, "calibration": calibration_section,
                           "analysis": robustness_section, "base_rates": base_rate_section,
-                          "flat_check": flat_section, "then_and_now": then_section}.items():
+                          "followup": followup_section, "flat_check": flat_section,
+                          "then_and_now": then_section}.items():
         if (r := load(name)) is not None:
             parts.append(section(r))
             if name == "sealed_test" and load("decomposition"):

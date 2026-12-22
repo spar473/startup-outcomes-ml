@@ -182,3 +182,17 @@ sealed test.
   minus raw, the gap between companies on file and everyone, and precision at fixed recall.
 - **Added to the sensitivity checks** (development only): blank sector and country hidden, and the investor
   track record limited to rounds on file at the cutoff.
+
+### 2026-12-23: additions after the sealed test (third independent review)
+
+The sealed test had been read when these were written. They explain and qualify; they choose nothing. The
+target, horizon, splits, headline metric, model and sealed result are unchanged.
+
+- **The size of the leak, with the question held fixed.** The planned path changes the label on the way, and
+  the 24-month label is easier to rank, so the drop from first to last bar understates the leak. A second
+  path keeps the 24-month label and the same development rows from the first bar on. The planned path stays
+  the first figure.
+- **Model against one-column rules, each half of the label, and a learning curve,** on the development folds.
+- **The saved sealed predictions, described further:** next to one-column rules, and split by whether sector
+  and country are filled in. No model is fitted or scored again.
+- **Blank fields in the flat file:** the honest score with blanks filled in, and with nothing but the blanks.

@@ -87,6 +87,17 @@ def test_decomposition_output(result):
     assert lost["boosting, leaky, same rows"] == pytest.approx(total / (auc.loc[1, "estimate"] - 0.5))
 
 
+def test_same_question_path_keeps_the_label_and_ends_where_the_main_path_ends(result):
+    assert {c.label for _, c in dc.SAME_QUESTION} == {"window"}
+    q = result["same_question"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
+    main = result["path"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")
+    assert q.loc[3, "estimate"] == main.loc[5, "estimate"]
+    lost = result["skill_lost"].set_index("from")["estimate"]
+    first, last = q.loc[0, "estimate"], q.loc[3, "estimate"]
+    share = (first - last) / (first - 0.5)
+    assert lost["boosting, leaky, same rows and 24-month label"] == pytest.approx(share)
+
+
 def test_controls_split_the_last_step_exactly(result):
     c = result["controls"].query("learner == 'boosting'").set_index("difference")["estimate"]
     auc = result["path"].query("learner == 'boosting' and metric == 'roc_auc'").set_index("order")["estimate"]

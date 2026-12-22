@@ -64,9 +64,9 @@ ROC AUC of each group minus that of everyone:
 
 Precision of the top tenth of scores: 71.4%. Restated for a 1.9% base rate: 9.0%.
 
-Against the best leaky replication (boosting, 0.806). The interval takes the widest combination of the two:
+Drop from the leaky replication (boosting, 0.806). **This is not a clean size of the leak:** the replication asks another question of other companies, and no leaky score exists for 2010. The interval takes the widest combination of the two:
 
-| Sealed model | Sealed ROC AUC | Share of skill above chance that is gone |
+| Sealed model | Sealed ROC AUC | Lower skill above chance |
 | --- | ---: | ---: |
 | Boosting, untuned base features | 0.752 | 18% (13% to 22%) |
 | Logistic regression | 0.741 | 21% (17% to 26%) |
@@ -197,6 +197,8 @@ Change in average precision when one group of features is added to the base set:
 
 *Dataset `crunchbase2013` (e29f66a87702); `notebooks/05_calibration_and_uncertainty.ipynb`; commit fd8cac8; 2026-12-23.*
 
+A gap is the average distance between predicted and observed within ten bins of scores.
+
 | Test cutoff | Training rate | Mean predicted | After calibration | Observed | Gap (as fitted) | Gap (calibrated) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2007 | 0.427 | 0.473 | 0.466 | 0.362 | 0.112 | 0.105 |
@@ -281,7 +283,7 @@ Rates are per company-year: a company at risk in all three years counts three ti
 
 *Dataset `crunchbase_flat` (75746d027b4c); `notebooks/09_outside_check_flat_file.ipynb`; commit 955e2ca; 2026-12-23.*
 
-On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say.
+On the day of the first round, will the company raise again within 24 months? ROC AUC, test years 2009 to 2012. For 20% of these companies the file does not say. Market, place and founding date are as the file states them in 2014, so a blank is probably hindsight.
 
 | Version | Logistic regression | Gradient boosting |
 | --- | ---: | ---: |

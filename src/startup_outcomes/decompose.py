@@ -63,6 +63,13 @@ PATH = [
     ("Walk-forward in time instead", Cell("as_of_cutoff", "window", "walk_forward")),
 ]
 
+# The path above also changes the question, which hides part of the loss: the 24-month label is easier to
+# rank. This one asks the study's own question throughout. (Added after the third review.)
+SAME_QUESTION = [
+    ("Features from the end of the data, random split", Cell("snapshot", "window", "random_rows")),
+    *PATH[2:],
+]
+
 
 def development_folds(tables: Tables, first=2005, last=2011, horizon=HORIZON_MONTHS) -> list[Fold]:
     return seal(walk_forward(usable_cutoffs(tables, yearly_cutoffs(first, last), horizon), horizon))[0]
@@ -204,6 +211,9 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
                 honest - col("as_of_cutoff", "window", NEW_COMPANIES),
         }
         controls += [{"learner": m, "difference": k, **_summary(d)} for k, d in rows.items()]
+        asked = auc[replace(SAME_QUESTION[0][1], learner=m).key]
+        lost.append({"from": f"{m}, leaky, same rows and 24-month label", "to": f"{m}, honest",
+                     **_summary((asked - honest) / (asked - 0.5))})
     # Some companies are in both test sets, so treating the two sets of draws as independent is
     # approximate here. The same-rows shares above are properly paired.
     best_naive = max(LEARNERS, key=lambda m: start.loc[-1, m])
@@ -223,7 +233,11 @@ def decompose(tables: Tables, *, first=2005, last=2011, n_boot: int = N_BOOT) ->
     a, b = start[best_naive], finals[best_honest]
     lost.append({"from": f"best replication ({best_naive})", "to": f"best honest ({best_honest})",
                  **_summary((a - b) / (a - 0.5))})
-    return {"path": path.reset_index(drop=True), "skill_lost": pd.DataFrame(lost), "grid": grid,
+    same = pd.concat([grid[grid["cell"] == replace(c, learner=m).key].assign(step=name, order=i)
+                      for i, (name, c) in enumerate(SAME_QUESTION) for m in LEARNERS])
+    return {"path": path.reset_index(drop=True),
+            "same_question": same[["order", "step", "learner", "metric", "estimate", "lo", "hi"]],
+            "skill_lost": pd.DataFrame(lost), "grid": grid,
             "shapley": pd.DataFrame(shares), "controls": pd.DataFrame(controls),
             "boosting_lead": pd.DataFrame(lead), "boosting_lead_by_year": by_year,
             "test_cutoffs": [f.test_cutoff for f in folds], "n_test_rows": len(test),
@@ -237,8 +251,8 @@ def with_interval(df: pd.DataFrame, digits: int = 3, value: str = "estimate") ->
                       zip(df[value], df["lo"], df["hi"], strict=True)], index=df.index)
 
 
-def path_table(result: dict, metric: str = "roc_auc") -> pd.DataFrame:
-    """The headline table: one row per step, one column per learner, with intervals."""
-    p = pd.DataFrame(result["path"]).query("metric == @metric")
+def path_table(result: dict, metric: str = "roc_auc", path: str = "path") -> pd.DataFrame:
+    """One row per step, one column per learner, with intervals. `path` may be "same_question"."""
+    p = pd.DataFrame(result[path]).query("metric == @metric")
     wide = p.assign(text=with_interval(p)).pivot(index=["order", "step"], columns="learner", values="text")
     return wide.reset_index("order", drop=True)[list(LEARNERS)].rename_axis(columns=None)

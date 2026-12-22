@@ -30,9 +30,10 @@ def test_page_is_self_contained_and_shows_no_code(tmp_path):
     assert "First</a>" in page
 
 
-def test_committed_page_loads_nothing_from_the_network():
+def test_committed_page_is_current_and_loads_nothing_from_the_network():
     path = REPO / "docs" / "report.html"
     if not path.exists():
         pytest.skip("the page has not been built")
     page = path.read_text(encoding="utf-8")
+    assert html_report.source_hash() in page, "run `startup-outcomes html`"
     assert not re.search(r'<(script|link|iframe)|src="(?!data:)', page)

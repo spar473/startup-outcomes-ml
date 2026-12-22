@@ -122,6 +122,12 @@ def test_sealed_run_scores_once_and_keeps_its_predictions(real_run, monkeypatch)
     first = sealed.run_once("crunchbase2013", 5)
     saved = real_run / "scratch" / "sealed" / "sealed_test_predictions.csv"
     assert hashlib.sha256(saved.read_bytes()).hexdigest() == first["predictions_sha256"]
+    first["provenance"] = {"synthetic": False}
+    monkeypatch.setattr(sealed, "load_result", lambda *_: first)
+    assert len(sealed.saved_predictions("crunchbase2013")) == first["n"]
+    saved.write_bytes(saved.read_bytes() + b"x")
+    with pytest.raises(SealedError, match="not the file"):
+        sealed.saved_predictions("crunchbase2013")
     monkeypatch.setattr(sealed, "predict", lambda *a: pytest.fail("the sealed test was scored again"))
     assert sealed.run_once("crunchbase2013", 5) == first
 

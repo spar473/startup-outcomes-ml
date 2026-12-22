@@ -1,0 +1,127 @@
+"""Questions a reader will ask, answered on the development folds.
+
+Added after the sealed test had been read, so nothing here changes the model, the plan or the sealed result.
+`sealed_extras` describes the predictions that the sealed run saved. It fits and tunes nothing.
+Does the model beat a one-column rule? What does it predict: the next round or the exit? Why did the ranking
+of the two learners change from year to year?
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+from .bootstrap import N_BOOT, difference, intervals, replicate
+from .features import features_as_of
+from .ingest import Tables
+from .labels import HORIZON_MONTHS, window_end
+from .ladder import MAKERS, ladder_predictions, rows
+from .models import SEED
+from .splits import Fold
+
+# Column and direction. Each rule sorts companies by one thing an analyst could look up.
+RULES = {"Sort by total raised": ("log_total_raised", 1), "Sort by last round size": ("log_last_round", 1),
+         "Sort by most recent round": ("months_since_last_round", -1),
+         "Sort by number of investors": ("n_investors", 1), "Sort by stage": ("max_stage", 1)}
+OUTCOMES = {"y": "Any event (the study's label)", "y_round": "New round", "y_exit": "Acquired or listed"}
+SHOWN = ["average_precision", "roc_auc", "top_decile_lift", "base_rate"]
+
+
+def add_rules(data: pd.DataFrame, preds: pd.DataFrame) -> pd.DataFrame:
+    """One score column per rule. A missing value ranks in the middle of its year, not at the bottom."""
+    d = preds.merge(data[["company_id", "cutoff", *{c for c, _ in RULES.values()}]], how="left",
+                    on=["company_id", "cutoff"], validate="one_to_one")
+    for name, (column, sign) in RULES.items():
+        score = sign * d[column]
+        d[name] = score.fillna(score.groupby(d["cutoff"]).transform("median"))
+    return d
+
+
+def split_outcomes(tables: Tables, frame: pd.DataFrame, horizon: int = HORIZON_MONTHS) -> pd.DataFrame:
+    """The two halves of the label, in the same window: a new round, and an acquisition or listing."""
+    kinds = {"y_round": tables.rounds, "y_exit": pd.concat([tables.acquisitions, tables.ipos])}
+    out = pd.DataFrame(0, index=frame.index, columns=list(kinds))
+    for t, g in frame.groupby("cutoff"):
+        for name, events in kinds.items():
+            inside = events[(events["date"] >= t) & (events["date"] < window_end(t, horizon))]
+            out.loc[g.index, name] = g["company_id"].isin(inside["company_id"]).astype(int)
+    return out
+
+
+def _mean(reps: pd.DataFrame) -> pd.DataFrame:
+    ci = intervals(reps)
+    return ci[(ci["fold"] == "mean") & ci["metric"].isin(SHOWN)].drop(columns="fold")
+
+
+def against_rules(data: pd.DataFrame, preds: pd.DataFrame, n_boot: int = N_BOOT) -> dict:
+    d = add_rules(data, preds)
+    reps = replicate(d, ["logistic", "boosting", *RULES], n_boot=n_boot)
+    lead = [{"than": r, "metric": m, **difference(reps, "logistic", r, m)}
+            for r in RULES for m in ("average_precision", "roc_auc")]
+    return {"scores": _mean(reps), "lead": pd.DataFrame(lead)}
+
+
+def by_outcome(tables: Tables, data: pd.DataFrame, folds: list[Fold], preds: pd.DataFrame, numeric,
+               categorical, n_boot: int = N_BOOT) -> pd.DataFrame:
+    """The same scores judged on each half of the label, and logistic regression trained for exits alone."""
+    d = add_rules(data, preds)
+    d = d.join(split_outcomes(tables, d))
+    exits = data.assign(y=split_outcomes(tables, data)["y_exit"])
+    own, _ = ladder_predictions(tables, exits, folds, numeric=numeric, categorical=categorical,
+                                rungs=("logistic",))
+    d = d.merge(own[["company_id", "cutoff", "logistic"]].rename(columns={"logistic": "trained_on_exits"}),
+                on=["company_id", "cutoff"], validate="one_to_one")
+    models = ["logistic", "Sort by total raised"]
+    parts = [_mean(replicate(d, models + ["trained_on_exits"] * (y == "y_exit"), y=y, n_boot=n_boot))
+             .assign(outcome=name) for y, name in OUTCOMES.items()]
+    return pd.concat(parts, ignore_index=True)
+
+
+def learning_curve(data: pd.DataFrame, fold: Fold, numeric, categorical, sizes=(1500, 3000, 6000),
+                   repeats: int = 20) -> pd.DataFrame:
+    """Both learners on one test year, trained on random sets of companies of growing size.
+
+    Default settings, so only the number of rows changes. The last point uses all training rows."""
+    feats = [*numeric, *categorical]
+    train, test = rows(data, fold.train_cutoffs), rows(data, [fold.test_cutoff])
+    ids, rng, out = train["company_id"].unique(), np.random.default_rng(SEED), []
+    for repeat in range(repeats):
+        place = train["company_id"].map(pd.Series(rng.permutation(len(ids)), index=ids))
+        shuffled = train.assign(place=place).sort_values(["place", "cutoff"])
+        sizes_now = [s for s in sizes if s < len(train)] + ([len(train)] if repeat == 0 else [])
+        for size in sizes_now:
+            part = shuffled.iloc[:size]
+            for name, make in MAKERS.items():
+                p = make(numeric, categorical).fit(part[feats], part["y"]).predict_proba(test[feats])[:, 1]
+                out.append({"rows": size, "repeat": repeat, "model": name,
+                            "average_precision": average_precision_score(test["y"], p),
+                            "roc_auc": roc_auc_score(test["y"], p)})
+    return pd.DataFrame(out)
+
+
+def curve_summary(curve: pd.DataFrame, metric: str = "roc_auc") -> pd.DataFrame:
+    """Mean and the middle 95% of draws, per size, for each learner and for boosting minus logistic."""
+    wide = curve.pivot(index=["rows", "repeat"], columns="model", values=metric)
+    wide["boosting minus logistic"] = wide["boosting"] - wide["logistic"]
+    g = wide.melt(ignore_index=False, value_name="v").groupby(["rows", "model"])["v"]
+    return pd.DataFrame({"estimate": g.mean(), "lo": g.quantile(0.025), "hi": g.quantile(0.975),
+                         "draws": g.size()}).reset_index()
+
+
+def sealed_extras(tables: Tables, saved: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:
+    """The saved sealed predictions beside a one-column rule, and without companies whose sector or country is
+    blank (a blank is probably hindsight). No model is fitted."""
+    t = pd.Timestamp(saved["cutoff"].iloc[0])
+    known = features_as_of(tables, t).reset_index().assign(cutoff=t)
+    d = add_rules(known, saved.assign(cutoff=t)).merge(known[["company_id", "category", "country"]],
+                                                       on="company_id", validate="one_to_one")
+    blank = (d["category"] == "unknown") | (d["country"] == "unknown")
+    parts = []
+    for name, g in (("Everyone", d), ("Sector and country filled in", d[~blank]),
+                    ("Sector or country blank", d[blank])):
+        if g["y"].nunique() < 2:
+            continue  # nothing to rank, for example no blanks in synthetic data
+        scores = ["logistic", "boosting", *RULES]
+        parts.append(_mean(replicate(g, scores, n_boot=n_boot)).assign(companies=name, n=len(g)))
+    return pd.concat(parts, ignore_index=True)

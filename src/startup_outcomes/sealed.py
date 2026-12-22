@@ -134,6 +134,16 @@ def _keep(preds: pd.DataFrame, name: str, folder: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def saved_predictions(dataset_id: str) -> pd.DataFrame:
+    """The predictions of the recorded sealed run, checked against the hash in the result."""
+    result = load_result(RESULT, dataset_id)
+    folder = "synthetic-results" if result["provenance"]["synthetic"] else "sealed"
+    path = SCRATCH / folder / f"{RESULT}_predictions.csv"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != result["predictions_sha256"]:
+        raise SealedError(f"{path.name} is not the file that the sealed result was computed from.")
+    return pd.read_csv(path)
+
+
 def run_once(dataset_id: str, n_boot: int = N_BOOT, *, bugfix: str | None = None) -> dict:
     """Score the sealed test if it has never been scored; otherwise return the recorded result."""
     s = stamp(dataset_id)
