@@ -24,6 +24,8 @@ notebooks = [
     "matplotlib>=3.8",
     "ipykernel>=6",
 ]
+# Optional: only notebook 12 on real data needs these. TabICLv2 brings PyTorch and downloads its weights.
+challengers = ["catboost>=1.2", "tabicl>=2.2"]
 
 [project.scripts]
 startup-outcomes = "startup_outcomes.cli:main"

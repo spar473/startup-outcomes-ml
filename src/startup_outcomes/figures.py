@@ -564,3 +564,27 @@ def within_groups(dev: dict, sealed: dict, dataset_id: str):
     viz.titled(fig, title, dataset_id, "Companies are compared only with others of the same stage, or with a "
                "round equally long ago. Lines: 95% intervals over companies.", legend={"handles": handles})
     return fig
+
+
+def challengers(result: dict, dataset_id: str, title: str, n_rows: int):
+    """Lead over logistic regression in average precision, by test year and on average."""
+    d = pd.DataFrame(result["leads"])
+    d = d[(d["than"] == "logistic") & (d["metric"] == "average_precision")]
+    ticks, names = list(dict.fromkeys(d["fold"])), list(dict.fromkeys(d["model"]))
+    fig, ax = viz.subplots(8.5, 4.4)
+    for j, m in enumerate(names):
+        g = d[d["model"] == m].set_index("fold").loc[ticks]
+        x = [i + (j - (len(names) - 1) / 2) * 0.2 for i in range(len(ticks))]
+        viz.whiskers(ax, x, g["estimate"], g["lo"], g["hi"], viz.MODEL_COLOURS[m], label=viz.MODEL_NAMES[m],
+                     marker=viz.MODEL_MARKERS[m])
+    ax.axhline(0, color=viz.MODEL_COLOURS["logistic"], linewidth=1.5)
+    ax.axvline(len(ticks) - 1.5, color="#BDBDBD", linewidth=1)
+    ax.set_xticks(range(len(ticks)), ticks)
+    ax.set_xlabel("Test cutoff (31 December)")
+    ax.set_ylabel("Average precision minus\nlogistic regression")
+    ax.yaxis.set_major_formatter("{x:+.2f}")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=3, fontsize=9, handletextpad=0.2)
+    viz.titled(fig, title, dataset_id, f"Development folds, {n_rows:,} test rows. Green line: logistic "
+               "regression. Lines: 95% intervals of the paired difference, over companies.")
+    return fig

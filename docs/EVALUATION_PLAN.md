@@ -208,3 +208,18 @@ target, horizon, splits, headline metric, model and sealed result are unchanged.
   status and the snapshot totals, and rebuild the features; nothing may change. *Shuffled labels:* train on
   labels shuffled inside each training year; the honest test must then score about 0.5. Written here before they
   were run.
+
+### 2026-12-23: two newer models, asked for by the owner after the sealed test
+
+Written here before either model was run on real data.
+
+- **Models:** CatBoost, and TabICLv2 (checkpoint `tabicl-classifier-v2-20260212`, a network pretrained on synthetic
+  tables, so it cannot remember real companies). Same features, folds and test rows as the ladder.
+- **Development years only** (test cutoffs 2007, 2008, 2009). The sealed year 2010 has been read, so it cannot judge a
+  new model. *The* model and the sealed result do not change, whatever comes out.
+- **Settings:** CatBoost is tuned like the other models, inside each fold's training years, over depth 4 or 6 and 300
+  or 1,000 trees; its own defaults where no inner fold exists. TabICLv2 runs on its defaults and is not tuned.
+- **The question:** mean average precision of the three years, against logistic regression. "Better" means that the
+  95% interval of the paired difference is above zero. The same against gradient boosting is reported too. That
+  makes four comparisons, so an interval that only just clears zero is weak evidence.
+- **Also reported:** each year, ROC AUC, Brier score, and the spread over five random seeds.

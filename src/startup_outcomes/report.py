@@ -20,7 +20,7 @@ SHORT = {"average_precision": "Average precision", "roc_auc": "ROC AUC", "brier"
 MODELS = MODEL_NAMES | {"calibrated": "Logistic, calibrated",
                         "default_boosting": "Boosting, untuned base features",
                         "default_logistic": "Logistic, untuned base features"}
-RUNGS = list(MODEL_NAMES)
+RUNGS = ["base_rate", "logistic", "boosting", "hazard"]
 
 
 def markdown(df: pd.DataFrame, first: str = "") -> str:
@@ -340,6 +340,29 @@ def followup_section(r: dict) -> str:
               ("average_precision", "roc_auc", "top_decile_lift", "base_rate"))])
 
 
+def challenger_section(r: dict) -> str:
+    m = pd.DataFrame(r["metrics"])
+    m = m[(m["fold"] == "mean") & (m["metric"] != "base_rate")]
+    order = [x for x in MODEL_NAMES if x in set(m["model"])]
+    leads = pd.DataFrame(r["leads"])
+    leads["row"] = leads["model"].map(MODEL_NAMES) + " − " + leads["than"].map(MODEL_NAMES).str.lower()
+    seeds = pd.DataFrame(r["seeds"]).groupby("model", sort=False)["ap"].agg(["min", "max", "size"])
+    seeds = pd.DataFrame({"Lowest": seeds["min"].map("{:.3f}".format),
+                          "Highest": seeds["max"].map("{:.3f}".format),
+                          "Seeds": seeds["size"].astype(str)}).rename(index=MODEL_NAMES)
+    by_year = _wide(leads[leads["metric"] == "average_precision"], "row", "fold")
+    mean = _wide(leads[leads["fold"] == "Mean"], "row", "metric")
+    scores = _wide(m, "metric", "model")[order].rename(columns=MODEL_NAMES, index=METRICS)
+    return "\n\n".join([
+        "## Two newer models (development folds, after the sealed test)", _source(r),
+        "They choose nothing: the sealed year had been read, so it cannot judge them.",
+        markdown(scores, "Mean of three years"),
+        "Paired difference in average precision, by test year:", markdown(by_year, "Difference"),
+        "The same on average, for every metric (for the Brier score, below zero is better):",
+        markdown(mean.rename(columns=METRICS), "Difference"),
+        "Mean average precision over random seeds:", markdown(seeds, "Model")])
+
+
 def base_rate_section(r: dict) -> str:
     d = pd.DataFrame(r["by_stage"]).dropna(subset="rate")
     counts = d["rows"].map(" ({:,} company-years, ".format) + d["companies"].map("{:,} companies)".format)
@@ -372,7 +395,7 @@ def build(results: Path) -> str:
                           "ladder": ladder_section, "calibration": calibration_section,
                           "analysis": robustness_section, "base_rates": base_rate_section,
                           "followup": followup_section, "flat_check": flat_section,
-                          "then_and_now": then_section}.items():
+                          "challengers": challenger_section, "then_and_now": then_section}.items():
         if (r := load(name)) is not None:
             parts.append(section(r))
             if name == "sealed_test" and load("decomposition"):

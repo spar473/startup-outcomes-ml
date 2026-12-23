@@ -31,21 +31,22 @@ def rows(data: pd.DataFrame, cutoffs) -> pd.DataFrame:
 
 
 def tune(data: pd.DataFrame, fold: Fold, name: str, numeric, categorical,
-         horizon: int = HORIZON_MONTHS) -> tuple[dict, pd.DataFrame]:
+         horizon: int = HORIZON_MONTHS, *, make=None, space=None) -> tuple[dict, pd.DataFrame]:
     """Best parameters by walk-forward average precision inside the fold's training cutoffs.
 
+    `make` and `space` default to the ladder's own learner and search space of that name.
     Returns ({}, empty) when the 24-month gap leaves no inner fold; the defaults are then used."""
     inner = walk_forward(fold.train_cutoffs, horizon)
     if not inner:
         return {}, pd.DataFrame()
-    space = SEARCH_SPACE[name]
+    make, space = make or MAKERS[name], space or SEARCH_SPACE[name]
     scores = []
     for combo in product(*space.values()):
         params = dict(zip(space, combo, strict=True))
         ap = []
         for f in inner:
             tr, va = rows(data, f.train_cutoffs), rows(data, [f.test_cutoff])
-            m = MAKERS[name](numeric, categorical, **params).fit(tr[[*numeric, *categorical]], tr["y"])
+            m = make(numeric, categorical, **params).fit(tr[[*numeric, *categorical]], tr["y"])
             ap.append(average_precision_score(va["y"], m.predict_proba(va[[*numeric, *categorical]])[:, 1]))
         scores.append({**params, "inner_ap": float(np.mean(ap))})
     table = pd.DataFrame(scores)
