@@ -1,0 +1,2169 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "3c4e2fa",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/03_leakage_decomposition.ipynb"
+ },
+ "path": [
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.3218375905,
+   "lo": 0.3056402259,
+   "hi": 0.3385466839
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.2555640413,
+   "lo": 0.2416583152,
+   "hi": 0.2703324192
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8062546086,
+   "lo": 0.7988558993,
+   "hi": 0.8136777209
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.749232706,
+   "lo": 0.7399573876,
+   "hi": 0.7579022447
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.0972340493,
+   "lo": 0.093953228,
+   "hi": 0.1006402372
+  },
+  {
+   "order": 0,
+   "step": "Public-notebook replication",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.0972340493,
+   "lo": 0.093953228,
+   "hi": 0.1006402372
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5256897239,
+   "lo": 0.4999692195,
+   "hi": 0.5524187662
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7944094946,
+   "lo": 0.7828198229,
+   "hi": 0.8057740688
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.2886073687,
+   "lo": 0.2702184938,
+   "hi": 0.3097319037
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6669622987,
+   "lo": 0.6529771467,
+   "hi": 0.6806457454
+  },
+  {
+   "order": 1,
+   "step": "Leaky features, final-status label, random split",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.4016910095,
+   "lo": 0.3774818895,
+   "hi": 0.4256714499
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7567193851,
+   "lo": 0.7449870152,
+   "hi": 0.7675751782
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.3290523838,
+   "lo": 0.307360528,
+   "hi": 0.3526330101
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.70416665,
+   "lo": 0.6892987112,
+   "hi": 0.7164260734
+  },
+  {
+   "order": 2,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5880503006,
+   "lo": 0.5733879389,
+   "hi": 0.6048313953
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.746848071,
+   "lo": 0.7383380839,
+   "hi": 0.7553456766
+  },
+  {
+   "order": 3,
+   "step": "+ 24-month outcome label",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5847850163,
+   "lo": 0.5691522663,
+   "hi": 0.6015054004
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7444770733,
+   "lo": 0.7360664163,
+   "hi": 0.753114429
+  },
+  {
+   "order": 4,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5370944815,
+   "lo": 0.5229376604,
+   "hi": 0.5524363357
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7073354832,
+   "lo": 0.6979268563,
+   "hi": 0.7160120026
+  },
+  {
+   "order": 5,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
+ "same_question": [
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.7729893547,
+   "lo": 0.7616513996,
+   "hi": 0.784686004
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8744396839,
+   "lo": 0.8683356708,
+   "hi": 0.8797417101
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.756482393,
+   "lo": 0.7444497562,
+   "hi": 0.7693140566
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8564100787,
+   "lo": 0.8492871071,
+   "hi": 0.8627998719
+  },
+  {
+   "order": 0,
+   "step": "Features from the end of the data, random split",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5880503006,
+   "lo": 0.5733879389,
+   "hi": 0.6048313953
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.746848071,
+   "lo": 0.7383380839,
+   "hi": 0.7553456766
+  },
+  {
+   "order": 1,
+   "step": "+ features as of the cutoff",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5847850163,
+   "lo": 0.5691522663,
+   "hi": 0.6015054004
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7444770733,
+   "lo": 0.7360664163,
+   "hi": 0.753114429
+  },
+  {
+   "order": 2,
+   "step": "+ no company in both train and test",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5370944815,
+   "lo": 0.5229376604,
+   "hi": 0.5524363357
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7073354832,
+   "lo": 0.6979268563,
+   "hi": 0.7160120026
+  },
+  {
+   "order": 3,
+   "step": "Walk-forward in time instead",
+   "learner": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
+ "skill_lost": [
+  {
+   "from": "boosting, leaky, same rows",
+   "to": "boosting, honest",
+   "estimate": 0.3452129851,
+   "lo": 0.3070199633,
+   "hi": 0.3802006774
+  },
+  {
+   "from": "boosting, leaky, same rows and final-status label",
+   "to": "boosting, honest, final-status label",
+   "estimate": 0.3479511677,
+   "lo": 0.3088818998,
+   "hi": 0.3875035401
+  },
+  {
+   "from": "boosting, leaky, same rows and 24-month label",
+   "to": "boosting, honest",
+   "estimate": 0.4851627046,
+   "lo": 0.464933646,
+   "hi": 0.5067677965
+  },
+  {
+   "from": "boosting, leaky, same rows and 24-month label",
+   "to": "boosting, honest, without the part due to fewer training rows",
+   "estimate": 0.4383316935,
+   "lo": 0.4136654404,
+   "hi": 0.4649021265
+  },
+  {
+   "from": "logistic, leaky, same rows",
+   "to": "logistic, honest",
+   "estimate": -0.2418101861,
+   "lo": -0.3604426964,
+   "hi": -0.1334110747
+  },
+  {
+   "from": "logistic, leaky, same rows and final-status label",
+   "to": "logistic, honest, final-status label",
+   "estimate": -0.1857300066,
+   "lo": -0.2974748413,
+   "hi": -0.0836563928
+  },
+  {
+   "from": "logistic, leaky, same rows and 24-month label",
+   "to": "logistic, honest",
+   "estimate": 0.4182670592,
+   "lo": 0.3966405485,
+   "hi": 0.4417811106
+  },
+  {
+   "from": "logistic, leaky, same rows and 24-month label",
+   "to": "logistic, honest, without the part due to fewer training rows",
+   "estimate": 0.4017874004,
+   "lo": 0.3782213554,
+   "hi": 0.4266573086
+  },
+  {
+   "from": "best replication (boosting)",
+   "to": "best honest (logistic)",
+   "estimate": 0.3229963652,
+   "lo": 0.2897690562,
+   "hi": 0.3571962318
+  }
+ ],
+ "grid": [
+  {
+   "cell": "snapshot|final_status|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5256897239,
+   "lo": 0.4999692195,
+   "hi": 0.5524187662,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.3103896833,
+   "lo": 0.2920392415,
+   "hi": 0.334420304,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.4580803975,
+   "lo": 0.432836521,
+   "hi": 0.4835177299,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.7729893547,
+   "lo": 0.7616513996,
+   "hi": 0.784686004,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.7628229027,
+   "lo": 0.7514302346,
+   "hi": 0.775045604,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.6837231901,
+   "lo": 0.6699872285,
+   "hi": 0.6976566941,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5966961738,
+   "lo": 0.5715279478,
+   "hi": 0.620295208,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.3501983607,
+   "lo": 0.3272329525,
+   "hi": 0.3790360968,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5541906842,
+   "lo": 0.5301695292,
+   "hi": 0.5786800954,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.8436485657,
+   "lo": 0.8346897578,
+   "hi": 0.852382763,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.8440752394,
+   "lo": 0.8351254334,
+   "hi": 0.8528872365,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.3896435466,
+   "lo": 0.3792026739,
+   "hi": 0.4012684444,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.4016910095,
+   "lo": 0.3774818895,
+   "hi": 0.4256714499,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.3062012896,
+   "lo": 0.2874540707,
+   "hi": 0.3269571582,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.3321958234,
+   "lo": 0.3106907076,
+   "hi": 0.3550205974,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|boosting",
+   "metric": "average_precision",
+   "estimate": 0.6117097962,
+   "lo": 0.5974425411,
+   "hi": 0.6270397116,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5928375189,
+   "lo": 0.5765553499,
+   "hi": 0.6080686128,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5165142686,
+   "lo": 0.5025249358,
+   "hi": 0.5319283995,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.2886073687,
+   "lo": 0.2702184938,
+   "hi": 0.3097319037,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.2867301333,
+   "lo": 0.2686241029,
+   "hi": 0.3073979306,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.2896914138,
+   "lo": 0.2715213983,
+   "hi": 0.3114423565,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.756482393,
+   "lo": 0.7444497562,
+   "hi": 0.7693140566,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.7564479289,
+   "lo": 0.7443177295,
+   "hi": 0.7690850154,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.7541829555,
+   "lo": 0.7422438227,
+   "hi": 0.7666845656,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3244242248,
+   "lo": 0.3023372437,
+   "hi": 0.346782197,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3115403675,
+   "lo": 0.291326256,
+   "hi": 0.3334580516,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3177555171,
+   "lo": 0.2971192216,
+   "hi": 0.3407030746,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.7701285457,
+   "lo": 0.7584237103,
+   "hi": 0.781784281,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.7689658067,
+   "lo": 0.7572235753,
+   "hi": 0.7806899579,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.7406263261,
+   "lo": 0.7285907206,
+   "hi": 0.7526635713,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3290523838,
+   "lo": 0.307360528,
+   "hi": 0.3526330101,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3162981365,
+   "lo": 0.2950634518,
+   "hi": 0.3389684989,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.3227043752,
+   "lo": 0.3026099818,
+   "hi": 0.3453871705,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|logistic",
+   "metric": "average_precision",
+   "estimate": 0.5880503006,
+   "lo": 0.5733879389,
+   "hi": 0.6048313953,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|logistic",
+   "metric": "average_precision",
+   "estimate": 0.5847850163,
+   "lo": 0.5691522663,
+   "hi": 0.6015054004,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|logistic",
+   "metric": "average_precision",
+   "estimate": 0.5370944815,
+   "lo": 0.5229376604,
+   "hi": 0.5524363357,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5755768757,
+   "lo": 0.561779241,
+   "hi": 0.5914251425,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|boosting",
+   "metric": "average_precision",
+   "estimate": 0.5169918351,
+   "lo": 0.5035095715,
+   "hi": 0.5329745769,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|logistic",
+   "metric": "average_precision",
+   "estimate": 0.5752016952,
+   "lo": 0.5607978979,
+   "hi": 0.5917162617,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|logistic",
+   "metric": "average_precision",
+   "estimate": 0.5363057777,
+   "lo": 0.5219313487,
+   "hi": 0.551499093,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7944094946,
+   "lo": 0.7828198229,
+   "hi": 0.8057740688,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6974579525,
+   "lo": 0.685037893,
+   "hi": 0.7103236516,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7741046746,
+   "lo": 0.7621122352,
+   "hi": 0.7851090543,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8744396839,
+   "lo": 0.8683356708,
+   "hi": 0.8797417101,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8687667648,
+   "lo": 0.8627028741,
+   "hi": 0.8742074551,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8366512567,
+   "lo": 0.8296249722,
+   "hi": 0.8427608618,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8317699261,
+   "lo": 0.8210742919,
+   "hi": 0.8420290688,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7202624063,
+   "lo": 0.7075247155,
+   "hi": 0.7331123997,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8015304647,
+   "lo": 0.7903527856,
+   "hi": 0.8122941553,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.907421033,
+   "lo": 0.9024636385,
+   "hi": 0.9119160051,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.9038483658,
+   "lo": 0.898607848,
+   "hi": 0.908823493,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.5556014117,
+   "lo": 0.5465968545,
+   "hi": 0.5647096457,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7567193851,
+   "lo": 0.7449870152,
+   "hi": 0.7675751782,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6901328655,
+   "lo": 0.6771680144,
+   "hi": 0.7033408635,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6919693672,
+   "lo": 0.6800821656,
+   "hi": 0.703536973,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7647348056,
+   "lo": 0.7561672176,
+   "hi": 0.772590751,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7502993514,
+   "lo": 0.7415732645,
+   "hi": 0.7582484232,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6927755141,
+   "lo": 0.683374357,
+   "hi": 0.7014885064,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6669622987,
+   "lo": 0.6529771467,
+   "hi": 0.6806457454,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6651040046,
+   "lo": 0.6512372632,
+   "hi": 0.6789970687,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6640084501,
+   "lo": 0.6496950057,
+   "hi": 0.6786336797,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8564100787,
+   "lo": 0.8492871071,
+   "hi": 0.8627998719,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8564917052,
+   "lo": 0.8492427605,
+   "hi": 0.8628862948,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.851823783,
+   "lo": 0.8446275431,
+   "hi": 0.8582562153,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7090163741,
+   "lo": 0.6949375074,
+   "hi": 0.7222627715,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6957273244,
+   "lo": 0.6815712409,
+   "hi": 0.7091363323,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7020804848,
+   "lo": 0.6882928462,
+   "hi": 0.7154199016,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8667842985,
+   "lo": 0.8605663016,
+   "hi": 0.8727752164,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.865600895,
+   "lo": 0.8591974974,
+   "hi": 0.8714040819,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.833845919,
+   "lo": 0.826378443,
+   "hi": 0.8406935271,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.70416665,
+   "lo": 0.6892987112,
+   "hi": 0.7164260734,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.689514162,
+   "lo": 0.674769702,
+   "hi": 0.7020573249,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6979722075,
+   "lo": 0.6841553593,
+   "hi": 0.7105656921,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.746848071,
+   "lo": 0.7383380839,
+   "hi": 0.7553456766,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7444770733,
+   "lo": 0.7360664163,
+   "hi": 0.753114429,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7073354832,
+   "lo": 0.6979268563,
+   "hi": 0.7160120026,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7327639624,
+   "lo": 0.7246768094,
+   "hi": 0.7404134105,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|boosting",
+   "metric": "roc_auc",
+   "estimate": 0.690557239,
+   "lo": 0.6810796858,
+   "hi": 0.698922094,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7386035569,
+   "lo": 0.7296415801,
+   "hi": 0.7472032137,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7061350394,
+   "lo": 0.6970314501,
+   "hi": 0.7147126369,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "boosting"
+  },
+  {
+   "cell": "snapshot|final_status|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|final_status|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "snapshot|window|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|final_status|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "same_at_snapshot",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "same_at_snapshot|window|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "same_at_snapshot",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|final_status|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.1795060064,
+   "lo": 0.1714023599,
+   "hi": 0.1880935295,
+   "features": "as_of_cutoff",
+   "label": "final_status",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|random_rows|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "random_rows",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|boosting",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "boosting"
+  },
+  {
+   "cell": "as_of_cutoff|window|by_company_same_size|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "by_company_same_size",
+   "learner": "logistic"
+  },
+  {
+   "cell": "as_of_cutoff|window|walk_forward_new_companies|logistic",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "features": "as_of_cutoff",
+   "label": "window",
+   "split": "walk_forward_new_companies",
+   "learner": "logistic"
+  }
+ ],
+ "shapley": [
+  {
+   "learner": "boosting",
+   "fix": "features",
+   "estimate": 0.092495315,
+   "lo": 0.0858769056,
+   "hi": 0.099285352
+  },
+  {
+   "learner": "boosting",
+   "fix": "label",
+   "estimate": -0.0387057792,
+   "lo": -0.0487646656,
+   "hi": -0.028424924
+  },
+  {
+   "learner": "boosting",
+   "fix": "split",
+   "estimate": 0.0478444447,
+   "lo": 0.0445031067,
+   "hi": 0.0510208299
+  },
+  {
+   "learner": "logistic",
+   "fix": "features",
+   "estimate": 0.0483610245,
+   "lo": 0.0387463882,
+   "hi": 0.0580874222
+  },
+  {
+   "learner": "logistic",
+   "fix": "label",
+   "estimate": -0.1046864775,
+   "lo": -0.1158449569,
+   "hi": -0.0934962307
+  },
+  {
+   "learner": "logistic",
+   "fix": "split",
+   "estimate": 0.0159522685,
+   "lo": 0.0136560653,
+   "hi": 0.0182001506
+  }
+ ],
+ "controls": [
+  {
+   "learner": "boosting",
+   "difference": "Same features, measured at the end instead of at the cutoff",
+   "estimate": 0.075050541,
+   "lo": 0.0674412901,
+   "hi": 0.08325012
+  },
+  {
+   "learner": "boosting",
+   "difference": "Walk-forward step, part due to fewer training rows",
+   "estimate": 0.017535389,
+   "lo": 0.0134054199,
+   "hi": 0.0216729802
+  },
+  {
+   "learner": "boosting",
+   "difference": "Walk-forward step, part not explained by training size",
+   "estimate": 0.0399884483,
+   "lo": 0.0336707301,
+   "hi": 0.0467891877
+  },
+  {
+   "learner": "boosting",
+   "difference": "Walk-forward, gain from having seen the same company earlier",
+   "estimate": 0.0022182751,
+   "lo": -0.0011759281,
+   "hi": 0.005876304
+  },
+  {
+   "learner": "logistic",
+   "difference": "Same features, measured at the end instead of at the cutoff",
+   "estimate": 0.0048497241,
+   "lo": -0.0002005818,
+   "hi": 0.0103198462
+  },
+  {
+   "learner": "logistic",
+   "difference": "Walk-forward step, part due to fewer training rows",
+   "estimate": 0.0058735165,
+   "lo": 0.0036553777,
+   "hi": 0.0082203761
+  },
+  {
+   "learner": "logistic",
+   "difference": "Walk-forward step, part not explained by training size",
+   "estimate": 0.0312680737,
+   "lo": 0.0263850865,
+   "hi": 0.0363578583
+  },
+  {
+   "learner": "logistic",
+   "difference": "Walk-forward, gain from having seen the same company earlier",
+   "estimate": 0.0012004438,
+   "lo": -0.0003135506,
+   "hi": 0.0028135482
+  }
+ ],
+ "boosting_lead": [
+  {
+   "step": "Public-notebook replication",
+   "estimate": 0.0570219026,
+   "lo": 0.0504986036,
+   "hi": 0.0640081791
+  },
+  {
+   "step": "Leaky features, final-status label, random split",
+   "estimate": 0.127447196,
+   "lo": 0.1151785369,
+   "hi": 0.1383864116
+  },
+  {
+   "step": "+ features as of the cutoff",
+   "estimate": 0.0525527351,
+   "lo": 0.0450479652,
+   "hi": 0.0598146949
+  },
+  {
+   "step": "+ 24-month outcome label",
+   "estimate": 0.0178867346,
+   "lo": 0.0143269458,
+   "hi": 0.0213285576
+  },
+  {
+   "step": "+ no company in both train and test",
+   "estimate": 0.0058222781,
+   "lo": 0.0022719131,
+   "hi": 0.009355163
+  },
+  {
+   "step": "Walk-forward in time instead",
+   "estimate": -0.0145599691,
+   "lo": -0.0202119012,
+   "hi": -0.0092250151
+  },
+  {
+   "step": "Control: any year, but as few training rows as walk-forward",
+   "estimate": -0.0058395945,
+   "lo": -0.0105622543,
+   "hi": -0.0015561921
+  }
+ ],
+ "boosting_lead_by_year": [
+  {
+   "fold": "2007",
+   "metric": "average_precision",
+   "estimate": -0.0448216137,
+   "lo": -0.0624264876,
+   "hi": -0.0267182159,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "average_precision",
+   "estimate": -0.0007334015,
+   "lo": -0.0143075152,
+   "hi": 0.0122009567,
+   "clear": false
+  },
+  {
+   "fold": "2009",
+   "metric": "average_precision",
+   "estimate": -0.0161856236,
+   "lo": -0.026116172,
+   "hi": -0.0063013721,
+   "clear": true
+  },
+  {
+   "fold": "Mean",
+   "metric": "average_precision",
+   "estimate": -0.0205802129,
+   "lo": -0.0293538034,
+   "hi": -0.0117300068,
+   "clear": true
+  },
+  {
+   "fold": "2007",
+   "metric": "roc_auc",
+   "estimate": -0.0356080282,
+   "lo": -0.0468592818,
+   "hi": -0.0252000733,
+   "clear": true
+  },
+  {
+   "fold": "2008",
+   "metric": "roc_auc",
+   "estimate": -0.0063453087,
+   "lo": -0.0137090846,
+   "hi": 0.0013998781,
+   "clear": false
+  },
+  {
+   "fold": "2009",
+   "metric": "roc_auc",
+   "estimate": -0.0017265702,
+   "lo": -0.0075137741,
+   "hi": 0.0043250128,
+   "clear": false
+  },
+  {
+   "fold": "Mean",
+   "metric": "roc_auc",
+   "estimate": -0.0145599691,
+   "lo": -0.0202119012,
+   "hi": -0.0092250151,
+   "clear": true
+  }
+ ],
+ "test_cutoffs": [
+  "2007-12-31",
+  "2008-12-31",
+  "2009-12-31"
+ ],
+ "n_test_rows": 23572,
+ "n_test_companies": 10525,
+ "n_replication": 31707,
+ "n_boot": 1000
+}

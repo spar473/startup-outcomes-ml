@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "startup-outcomes"
+version = "0.1.0"
+description = "Leakage-aware startup outcome prediction on public venture data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+notebooks = [
+    "jupyter>=1",
+    "nbconvert>=7",
+    "nbclient>=0.10",
+    "matplotlib>=3.8",
+    "ipykernel>=6",
+]
+# Optional: only notebook 12 on real data needs these. TabICLv2 brings PyTorch and downloads its weights.
+challengers = ["catboost>=1.2", "tabicl>=2.2"]
+
+[project.scripts]
+startup-outcomes = "startup_outcomes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

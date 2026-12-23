@@ -1,0 +1,1539 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase_flat": "75746d027b4c"
+  },
+  "commit": "4dc3f7f",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/09_outside_check_flat_file.ipynb"
+ },
+ "label_counts": [
+  {
+   "year": 2000,
+   "yes": 18,
+   "no": 78,
+   "unknown": 92
+  },
+  {
+   "year": 2001,
+   "yes": 11,
+   "no": 51,
+   "unknown": 60
+  },
+  {
+   "year": 2002,
+   "yes": 10,
+   "no": 57,
+   "unknown": 68
+  },
+  {
+   "year": 2003,
+   "yes": 12,
+   "no": 65,
+   "unknown": 97
+  },
+  {
+   "year": 2004,
+   "yes": 27,
+   "no": 105,
+   "unknown": 156
+  },
+  {
+   "year": 2005,
+   "yes": 215,
+   "no": 652,
+   "unknown": 640
+  },
+  {
+   "year": 2006,
+   "yes": 262,
+   "no": 921,
+   "unknown": 811
+  },
+  {
+   "year": 2007,
+   "yes": 309,
+   "no": 1214,
+   "unknown": 831
+  },
+  {
+   "year": 2008,
+   "yes": 369,
+   "no": 1515,
+   "unknown": 829
+  },
+  {
+   "year": 2009,
+   "yes": 691,
+   "no": 2116,
+   "unknown": 1285
+  },
+  {
+   "year": 2010,
+   "yes": 882,
+   "no": 2757,
+   "unknown": 1352
+  },
+  {
+   "year": 2011,
+   "yes": 1261,
+   "no": 3538,
+   "unknown": 1245
+  },
+  {
+   "year": 2012,
+   "yes": 2146,
+   "no": 4423,
+   "unknown": 560
+  }
+ ],
+ "naive": [
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.1872381052,
+   "lo": 0.178583276,
+   "hi": 0.196625439,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.2073788735,
+   "lo": 0.1967864753,
+   "hi": 0.2184933863,
+   "n": 48092
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7495527868,
+   "lo": 0.7416289774,
+   "hi": 0.7575199609,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7620388312,
+   "lo": 0.7547330697,
+   "hi": 0.7698913018,
+   "n": 48092
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.0666096994,
+   "lo": 0.064767026,
+   "hi": 0.0683877223,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.0656473597,
+   "lo": 0.0637604065,
+   "hi": 0.0674466971,
+   "n": 48092
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.2369848156,
+   "lo": 0.2236350257,
+   "hi": 0.2509505047,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.2586767896,
+   "lo": 0.245375044,
+   "hi": 0.2709878431,
+   "n": 48092
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 3.0017517318,
+   "lo": 2.8761780427,
+   "hi": 3.1387613408,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 3.2132572738,
+   "lo": 3.0731273015,
+   "hi": 3.3436677069,
+   "n": 48092
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.0766863512,
+   "lo": 0.0741703402,
+   "hi": 0.0790983947,
+   "n": 48092
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.0766863512,
+   "lo": 0.0741703402,
+   "hi": 0.0790983947,
+   "n": 48092
+  }
+ ],
+ "honest": [
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.3561277834,
+   "lo": 0.3452462496,
+   "hi": 0.3703994339,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.3521964882,
+   "lo": 0.3410224908,
+   "hi": 0.3657903102,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6174265336,
+   "lo": 0.6083295476,
+   "hi": 0.6273503249,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6170934769,
+   "lo": 0.6068359859,
+   "hi": 0.6268856304,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1995245995,
+   "lo": 0.1955638467,
+   "hi": 0.2034858479,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1928005288,
+   "lo": 0.1891743615,
+   "hi": 0.1965644964,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1948487184,
+   "lo": 0.1911206629,
+   "hi": 0.1989097858,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.3723263436,
+   "lo": 0.3588045686,
+   "hi": 0.3871999102,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.3751992924,
+   "lo": 0.3592810357,
+   "hi": 0.3879362288,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.5292408319,
+   "lo": 1.4527985598,
+   "hi": 1.6227249756,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.4773026125,
+   "lo": 1.3862445801,
+   "hi": 1.5596590047,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.2405952337,
+   "lo": 0.2327964655,
+   "hi": 0.2502597689,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.2367157446,
+   "lo": 0.2287425805,
+   "hi": 0.2461300342,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.5440316469,
+   "lo": 0.5333935397,
+   "hi": 0.5532563761,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.5437023666,
+   "lo": 0.5334540168,
+   "hi": 0.5532757009,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1742766904,
+   "lo": 0.1702374878,
+   "hi": 0.178144448,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1750286611,
+   "lo": 0.170919758,
+   "hi": 0.1790547984,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1757440009,
+   "lo": 0.1716918214,
+   "hi": 0.1797261555,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.2522506825,
+   "lo": 0.2397269961,
+   "hi": 0.2648218405,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.2456785739,
+   "lo": 0.2326199922,
+   "hi": 0.2576983624,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.1780091408,
+   "lo": 1.0953731516,
+   "hi": 1.2715102384,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.1764776688,
+   "lo": 1.0911090689,
+   "hi": 1.2617501945,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.5753055586,
+   "lo": 0.56547208,
+   "hi": 0.5864607247,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.5815680608,
+   "lo": 0.571853932,
+   "hi": 0.593235668,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.6663550918,
+   "lo": 0.6587206931,
+   "hi": 0.6738612804,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6686983235,
+   "lo": 0.661421932,
+   "hi": 0.6757727791,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.253156435,
+   "lo": 0.2526560368,
+   "hi": 0.2537276197,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.235085778,
+   "lo": 0.2326359433,
+   "hi": 0.2375069431,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.2369389154,
+   "lo": 0.2343866874,
+   "hi": 0.2395320636,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5683126279,
+   "lo": 0.5597002871,
+   "hi": 0.5779358397,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.568400677,
+   "lo": 0.5588203999,
+   "hi": 0.5773750907,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.5128945248,
+   "lo": 1.4708631939,
+   "hi": 1.5551232353,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.5361870193,
+   "lo": 1.4932414977,
+   "hi": 1.580671127,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  }
+ ],
+ "with_types_seen": [
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.6764303642,
+   "lo": 0.6623545065,
+   "hi": 0.6892672677,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.6770741037,
+   "lo": 0.6635365579,
+   "hi": 0.6904406522,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.7835597797,
+   "lo": 0.7746081483,
+   "hi": 0.7920608433,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.7744619957,
+   "lo": 0.7650383541,
+   "hi": 0.7832282555,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1995245995,
+   "lo": 0.1955638467,
+   "hi": 0.2034858479,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1402704225,
+   "lo": 0.1358563801,
+   "hi": 0.144446789,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1407063538,
+   "lo": 0.1361912702,
+   "hi": 0.1450856278,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.5846657615,
+   "lo": 0.5706496484,
+   "hi": 0.5955354895,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.5838725337,
+   "lo": 0.570403097,
+   "hi": 0.5958381738,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 3.1943004348,
+   "lo": 3.1099370931,
+   "hi": 3.2958891098,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 3.2823568189,
+   "lo": 3.1962621258,
+   "hi": 3.3734079739,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814
+  },
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.365977757,
+   "lo": 0.3524291036,
+   "hi": 0.3808375117,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.3688851325,
+   "lo": 0.3563004491,
+   "hi": 0.383253593,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.635323421,
+   "lo": 0.6255720148,
+   "hi": 0.6441379731,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.6378241277,
+   "lo": 0.6279194856,
+   "hi": 0.6478580511,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1742766904,
+   "lo": 0.1702374878,
+   "hi": 0.178144448,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1658645795,
+   "lo": 0.1618248077,
+   "hi": 0.1702005923,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1649871002,
+   "lo": 0.1611317451,
+   "hi": 0.1691440908,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.3558990086,
+   "lo": 0.3433342292,
+   "hi": 0.3691060042,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.3560351596,
+   "lo": 0.3422660904,
+   "hi": 0.3678953217,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 2.2722679116,
+   "lo": 2.1726776655,
+   "hi": 2.3736804875,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 2.2445199565,
+   "lo": 2.1374188716,
+   "hi": 2.3432238123,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.2138112059,
+   "lo": 0.2082884037,
+   "hi": 0.2190576927,
+   "unknown": "unknown counted as no",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.8517565527,
+   "lo": 0.8455246191,
+   "hi": 0.8576265061,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.8540702197,
+   "lo": 0.8482225763,
+   "hi": 0.8596840897,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.8429734755,
+   "lo": 0.8371198184,
+   "hi": 0.8484352356,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.8425743236,
+   "lo": 0.8371105715,
+   "hi": 0.8480633995,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.253156435,
+   "lo": 0.2526560368,
+   "hi": 0.2537276197,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1426267785,
+   "lo": 0.1398232597,
+   "hi": 0.1456863282,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1435922965,
+   "lo": 0.1407382847,
+   "hi": 0.1468018473,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.7297916466,
+   "lo": 0.7226986274,
+   "hi": 0.7367564039,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.7297276663,
+   "lo": 0.7222436237,
+   "hi": 0.7371123738,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 2.3112898143,
+   "lo": 2.2806234552,
+   "hi": 2.3479012365,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 2.3258425446,
+   "lo": 2.2924223663,
+   "hi": 2.3634683609,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.4311753986,
+   "lo": 0.4245066958,
+   "hi": 0.4374487419,
+   "unknown": "unknown counted as yes",
+   "n": 22256
+  }
+ ],
+ "blanks": [
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.3172698696,
+   "lo": 0.3077384774,
+   "hi": 0.330029055,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.3376364141,
+   "lo": 0.3266184241,
+   "hi": 0.3513125062,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.5654634284,
+   "lo": 0.5563709029,
+   "hi": 0.5758836329,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.5887580836,
+   "lo": 0.5783075343,
+   "hi": 0.5980973672,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1995245995,
+   "lo": 0.1955638467,
+   "hi": 0.2034858479,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1980172828,
+   "lo": 0.1943709688,
+   "hi": 0.2019014773,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1980729147,
+   "lo": 0.1941366644,
+   "hi": 0.2020928027,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.3197258484,
+   "lo": 0.3069285007,
+   "hi": 0.3328227622,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.3557830931,
+   "lo": 0.3420616942,
+   "hi": 0.3693024806,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.3414785757,
+   "lo": 1.256738274,
+   "hi": 1.4249508857,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.4588430739,
+   "lo": 1.3787891853,
+   "hi": 1.5574010545,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "blank fields filled in"
+  },
+  {
+   "model": "base_rate",
+   "metric": "average_precision",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "average_precision",
+   "estimate": 0.3156376396,
+   "lo": 0.3068000086,
+   "hi": 0.3245515342,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "average_precision",
+   "estimate": 0.31558007,
+   "lo": 0.3066775767,
+   "hi": 0.3245044902,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "base_rate",
+   "metric": "roc_auc",
+   "estimate": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "roc_auc",
+   "estimate": 0.5943713013,
+   "lo": 0.5863727424,
+   "hi": 0.6026648254,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "roc_auc",
+   "estimate": 0.5941531126,
+   "lo": 0.5861620247,
+   "hi": 0.6025464145,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "base_rate",
+   "metric": "brier",
+   "estimate": 0.1995245995,
+   "lo": 0.1955638467,
+   "hi": 0.2034858479,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "brier",
+   "estimate": 0.1948923965,
+   "lo": 0.1909255439,
+   "hi": 0.1988068447,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "brier",
+   "estimate": 0.1948071451,
+   "lo": 0.190843797,
+   "hi": 0.198742122,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "base_rate",
+   "metric": "precision_at_k",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "precision_at_k",
+   "estimate": 0.3232055363,
+   "lo": 0.3137310465,
+   "hi": 0.3326194024,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "precision_at_k",
+   "estimate": 0.3232055363,
+   "lo": 0.3137310465,
+   "hi": 0.3326194024,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "base_rate",
+   "metric": "top_decile_lift",
+   "estimate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "top_decile_lift",
+   "estimate": 1.1976532678,
+   "lo": 1.1769456141,
+   "hi": 1.2210544603,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "top_decile_lift",
+   "estimate": 1.1976532678,
+   "lo": 1.1769456141,
+   "hi": 1.2210544603,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "base_rate",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "logistic",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  },
+  {
+   "model": "boosting",
+   "metric": "base_rate",
+   "estimate": 0.269498398,
+   "lo": 0.2624441186,
+   "hi": 0.2765152328,
+   "unknown": "unknown rows dropped",
+   "n": 17814,
+   "version": "only which fields are blank"
+  }
+ ],
+ "test_years": [
+  2009,
+  2010,
+  2011,
+  2012
+ ]
+}

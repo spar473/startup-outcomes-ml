@@ -1,0 +1,150 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "9aaeb65",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/08_base_rates_outside_view.ipynb"
+ },
+ "cutoffs": [
+  "2007-12-31",
+  "2008-12-31",
+  "2009-12-31"
+ ],
+ "overall": [
+  {
+   "outcome": "new_round",
+   "rows": 23572,
+   "companies": 10525,
+   "rate": 0.2746054641,
+   "lo": 0.266991176,
+   "hi": 0.2823532571
+  },
+  {
+   "outcome": "exit",
+   "rows": 23572,
+   "companies": 10525,
+   "rate": 0.0793314101,
+   "lo": 0.0750878914,
+   "hi": 0.0837930207
+  }
+ ],
+ "by_stage": [
+  {
+   "stage": "Angel or seed",
+   "outcome": "new_round",
+   "rows": 4284,
+   "companies": 2326,
+   "rate": 0.2173202614,
+   "lo": 0.2023103658,
+   "hi": 0.233118331
+  },
+  {
+   "stage": "Angel or seed",
+   "outcome": "exit",
+   "rows": 4284,
+   "companies": 2326,
+   "rate": 0.0436507937,
+   "lo": 0.0368769628,
+   "hi": 0.0516022261
+  },
+  {
+   "stage": "Series A",
+   "outcome": "new_round",
+   "rows": 6171,
+   "companies": 3124,
+   "rate": 0.3278236915,
+   "lo": 0.3127221907,
+   "hi": 0.3432901915
+  },
+  {
+   "stage": "Series A",
+   "outcome": "exit",
+   "rows": 6171,
+   "companies": 3124,
+   "rate": 0.0687084751,
+   "lo": 0.0612984147,
+   "hi": 0.0769408793
+  },
+  {
+   "stage": "Series B",
+   "outcome": "new_round",
+   "rows": 4000,
+   "companies": 2025,
+   "rate": 0.346,
+   "lo": 0.3269882246,
+   "hi": 0.3655168187
+  },
+  {
+   "stage": "Series B",
+   "outcome": "exit",
+   "rows": 4000,
+   "companies": 2025,
+   "rate": 0.10625,
+   "lo": 0.0951214427,
+   "hi": 0.1185100067
+  },
+  {
+   "stage": "Series C or later",
+   "outcome": "new_round",
+   "rows": 3386,
+   "companies": 1483,
+   "rate": 0.3417011223,
+   "lo": 0.3208038215,
+   "hi": 0.3632316858
+  },
+  {
+   "stage": "Series C or later",
+   "outcome": "exit",
+   "rows": 3386,
+   "companies": 1483,
+   "rate": 0.1432368576,
+   "lo": 0.1290179538,
+   "hi": 0.158737213
+  },
+  {
+   "stage": "Private equity",
+   "outcome": "new_round",
+   "rows": 48,
+   "companies": 21,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  {
+   "stage": "Private equity",
+   "outcome": "exit",
+   "rows": 48,
+   "companies": 21,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  {
+   "stage": "Stage not recorded",
+   "outcome": "new_round",
+   "rows": 5683,
+   "companies": 2754,
+   "rate": 0.1712123878,
+   "lo": 0.1590136626,
+   "hi": 0.1841420298
+  },
+  {
+   "stage": "Stage not recorded",
+   "outcome": "exit",
+   "rows": 5683,
+   "companies": 2754,
+   "rate": 0.0610592997,
+   "lo": 0.0537271648,
+   "hi": 0.0693187499
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702",
+   "ai_rounds_2021_2026": "02cfaf770304"
+  },
+  "commit": "9aaeb65",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/10_then_and_now.ipynb"
+ },
+ "mix": [
+  {
+   "stage": "Angel or seed",
+   "rounds 2008-13": 11306,
+   "share 2008-13": 0.4723034506,
+   "rounds 2021-26": 1451,
+   "share 2021-26": 0.4411675281
+  },
+  {
+   "stage": "Series A",
+   "rounds 2008-13": 6721,
+   "share 2008-13": 0.2807669814,
+   "rounds 2021-26": 898,
+   "share 2021-26": 0.2730313165
+  },
+  {
+   "stage": "Series B",
+   "rounds 2008-13": 3091,
+   "share 2008-13": 0.1291252402,
+   "rounds 2021-26": 503,
+   "share 2021-26": 0.1529340225
+  },
+  {
+   "stage": "Series C or later",
+   "rounds 2008-13": 2820,
+   "share 2008-13": 0.1178043278,
+   "rounds 2021-26": 437,
+   "share 2021-26": 0.1328671329
+  }
+ ],
+ "gaps_2008_13": [
+  {
+   "stage": "Angel or seed",
+   "rounds": 11205,
+   "rate": 0.3623972759,
+   "lo": 0.3516487062,
+   "hi": 0.3737434891
+  },
+  {
+   "stage": "Series A",
+   "rounds": 6679,
+   "rate": 0.4623598596,
+   "lo": 0.4472838496,
+   "hi": 0.4767618718
+  },
+  {
+   "stage": "Series B",
+   "rounds": 3075,
+   "rate": 0.457565118,
+   "lo": 0.4359371026,
+   "hi": 0.4773256766
+  },
+  {
+   "stage": "Series C or later",
+   "rounds": 2803,
+   "rate": 0.5133521411,
+   "lo": 0.4882854823,
+   "hi": 0.5350121555
+  }
+ ],
+ "gaps_2021_26": [
+  {
+   "stage": "Angel or seed",
+   "rounds": 1378,
+   "rate": 0.2671627831,
+   "lo": 0.2402720627,
+   "hi": 0.2922169407
+  },
+  {
+   "stage": "Series A",
+   "rounds": 865,
+   "rate": 0.3146419732,
+   "lo": 0.2808230435,
+   "hi": 0.3509491401
+  },
+  {
+   "stage": "Series B",
+   "rounds": 498,
+   "rate": 0.3590533554,
+   "lo": 0.3083731593,
+   "hi": 0.4112072206
+  },
+  {
+   "stage": "Series C or later",
+   "rounds": 434,
+   "rate": 0.4124827982,
+   "lo": 0.3500724815,
+   "hi": 0.4730152799
+  }
+ ]
+}

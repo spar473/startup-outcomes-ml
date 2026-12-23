@@ -1,0 +1,1183 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "9aaeb65",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/06_error_analysis_and_importance.ipynb"
+ },
+ "importance": [
+  {
+   "feature": "log_total_raised",
+   "drop": 0.0569398673,
+   "lo": 0.0516508335,
+   "hi": 0.0609387795
+  },
+  {
+   "feature": "log_last_round",
+   "drop": 0.0506703783,
+   "lo": 0.0461139416,
+   "hi": 0.0538139045
+  },
+  {
+   "feature": "category",
+   "drop": 0.0406390592,
+   "lo": 0.0347660043,
+   "hi": 0.0451927533
+  },
+  {
+   "feature": "amount_missing_share",
+   "drop": 0.0405723918,
+   "lo": 0.0338695323,
+   "hi": 0.0460397281
+  },
+  {
+   "feature": "age_months",
+   "drop": 0.0270712343,
+   "lo": 0.0243561221,
+   "hi": 0.0310609321
+  },
+  {
+   "feature": "country",
+   "drop": 0.0256064715,
+   "lo": 0.0209785081,
+   "hi": 0.0285405708
+  },
+  {
+   "feature": "investor_max_companies",
+   "drop": 0.0223970652,
+   "lo": 0.0194202136,
+   "hi": 0.0248661391
+  },
+  {
+   "feature": "n_rounds",
+   "drop": 0.0198769728,
+   "lo": 0.017312949,
+   "hi": 0.0240883719
+  },
+  {
+   "feature": "investor_max_exits",
+   "drop": 0.0102669479,
+   "lo": 0.0072369455,
+   "hi": 0.0119828166
+  },
+  {
+   "feature": "months_since_first_round",
+   "drop": 0.0043340396,
+   "lo": 0.0033866041,
+   "hi": 0.0053769672
+  },
+  {
+   "feature": "max_stage",
+   "drop": 0.0032031144,
+   "lo": 0.0013325088,
+   "hi": 0.0052758501
+  },
+  {
+   "feature": "n_investors",
+   "drop": 0.0024403171,
+   "lo": 0.0015958857,
+   "hi": 0.0031086752
+  },
+  {
+   "feature": "months_since_last_round",
+   "drop": 0.0010829083,
+   "lo": -0.0003555751,
+   "hi": 0.0018646657
+  }
+ ],
+ "records": [
+  {
+   "metric": "average_precision",
+   "estimate": 0.4999007566,
+   "lo": 0.4804381545,
+   "hi": 0.520627237,
+   "group": "added_later",
+   "n": 13566,
+   "positives": 4050
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7055712891,
+   "lo": 0.6931195162,
+   "hi": 0.7182080545,
+   "group": "added_later",
+   "n": 13566,
+   "positives": 4050
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.2927885988,
+   "lo": 0.2831859424,
+   "hi": 0.3028866678,
+   "group": "added_later",
+   "n": 13566,
+   "positives": 4050
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.6008216675,
+   "lo": 0.5789335357,
+   "hi": 0.627043453,
+   "group": "on_file",
+   "n": 10006,
+   "positives": 3912
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.6881058966,
+   "lo": 0.670596686,
+   "hi": 0.7053974355,
+   "group": "on_file",
+   "n": 10006,
+   "positives": 3912
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.4283790079,
+   "lo": 0.4131919977,
+   "hi": 0.4444939776,
+   "group": "on_file",
+   "n": 10006,
+   "positives": 3912
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.5884119259,
+   "lo": 0.5626550656,
+   "hi": 0.6195022813,
+   "group": "all_on_file",
+   "n": 7473,
+   "positives": 2638
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.699165162,
+   "lo": 0.6787696012,
+   "hi": 0.7205829433,
+   "group": "all_on_file",
+   "n": 7473,
+   "positives": 2638
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3984147811,
+   "lo": 0.3790706168,
+   "hi": 0.4172847264,
+   "group": "all_on_file",
+   "n": 7473,
+   "positives": 2638
+  }
+ ],
+ "record_gaps": [
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "Mean",
+   "gap": -0.0097451817,
+   "lo": -0.0173727324,
+   "hi": -0.002289234
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "Mean",
+   "gap": -0.0272105742,
+   "lo": -0.0431457819,
+   "hi": -0.0116806681
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "Mean",
+   "gap": -0.0161513088,
+   "lo": -0.0352577735,
+   "hi": 0.0024052639
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0049507661,
+   "lo": -0.011189786,
+   "hi": 0.0013682149
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0578250196,
+   "lo": -0.0973384946,
+   "hi": -0.0215002591
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2007",
+   "gap": -0.0612925217,
+   "lo": -0.1071566937,
+   "hi": -0.0147850007
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": 1.42235e-05,
+   "lo": -0.0104459944,
+   "hi": 0.0097636396
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": -0.0176296701,
+   "lo": -0.0342183323,
+   "hi": -0.0006401446
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2008",
+   "gap": 0.0078334635,
+   "lo": -0.0130812348,
+   "hi": 0.0282888569
+  },
+  {
+   "group": "added_later",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": -0.0242990025,
+   "lo": -0.0415023364,
+   "hi": -0.0082505296
+  },
+  {
+   "group": "on_file",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": -0.0061770328,
+   "lo": -0.0135525496,
+   "hi": 0.0015689053
+  },
+  {
+   "group": "all_on_file",
+   "metric": "roc_auc",
+   "year": "2009",
+   "gap": 0.0050051317,
+   "lo": -0.0055458017,
+   "hi": 0.0161355816
+  }
+ ],
+ "subgroups": {
+  "Sector": [
+   {
+    "metric": "average_precision",
+    "estimate": 0.6467594853,
+    "lo": 0.6066345601,
+    "hi": 0.6898415234,
+    "group": "business services",
+    "n": 2217,
+    "positives": 786
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.7883489422,
+    "lo": 0.7634758007,
+    "hi": 0.8126391954,
+    "group": "business services",
+    "n": 2217,
+    "positives": 786
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.3542757469,
+    "lo": 0.3267401129,
+    "hi": 0.3812637893,
+    "group": "business services",
+    "n": 2217,
+    "positives": 786
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5857446156,
+    "lo": 0.5180835213,
+    "hi": 0.6537485454,
+    "group": "commerce",
+    "n": 991,
+    "positives": 359
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6953593529,
+    "lo": 0.6496868948,
+    "hi": 0.7413162955,
+    "group": "commerce",
+    "n": 991,
+    "positives": 359
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.3675906728,
+    "lo": 0.3247986607,
+    "hi": 0.4118017993,
+    "group": "commerce",
+    "n": 991,
+    "positives": 359
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5404304844,
+    "lo": 0.5139700915,
+    "hi": 0.569610015,
+    "group": "consumer internet",
+    "n": 5993,
+    "positives": 2027
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6914464272,
+    "lo": 0.6733394639,
+    "hi": 0.7104367264,
+    "group": "consumer internet",
+    "n": 5993,
+    "positives": 2027
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.3506619588,
+    "lo": 0.3339425254,
+    "hi": 0.3675890954,
+    "group": "consumer internet",
+    "n": 5993,
+    "positives": 2027
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5375224019,
+    "lo": 0.497469723,
+    "hi": 0.5804316543,
+    "group": "hardware energy",
+    "n": 2848,
+    "positives": 1035
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6617571024,
+    "lo": 0.6341603044,
+    "hi": 0.6894942124,
+    "group": "hardware energy",
+    "n": 2848,
+    "positives": 1035
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.3721309541,
+    "lo": 0.3459037394,
+    "hi": 0.3955591827,
+    "group": "hardware energy",
+    "n": 2848,
+    "positives": 1035
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5704968155,
+    "lo": 0.530621101,
+    "hi": 0.616115289,
+    "group": "health",
+    "n": 2343,
+    "positives": 977
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6644658299,
+    "lo": 0.6329693977,
+    "hi": 0.6933977427,
+    "group": "health",
+    "n": 2343,
+    "positives": 977
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.4107717795,
+    "lo": 0.3851235022,
+    "hi": 0.4406442552,
+    "group": "health",
+    "n": 2343,
+    "positives": 977
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5995748472,
+    "lo": 0.5059333396,
+    "hi": 0.7003261663,
+    "group": "other",
+    "n": 691,
+    "positives": 161
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.7498658271,
+    "lo": 0.6803332866,
+    "hi": 0.8123893608,
+    "group": "other",
+    "n": 691,
+    "positives": 161
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2261796002,
+    "lo": 0.1831936539,
+    "hi": 0.2694840584,
+    "group": "other",
+    "n": 691,
+    "positives": 161
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5710324601,
+    "lo": 0.5462833513,
+    "hi": 0.5965509668,
+    "group": "software",
+    "n": 7154,
+    "positives": 2509
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.7160576184,
+    "lo": 0.7000696622,
+    "hi": 0.7315573168,
+    "group": "software",
+    "n": 7154,
+    "positives": 2509
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.350990449,
+    "lo": 0.3360031141,
+    "hi": 0.365300626,
+    "group": "software",
+    "n": 7154,
+    "positives": 2509
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.1329629099,
+    "lo": 0.0955386035,
+    "hi": 0.2128154165,
+    "group": "unknown",
+    "n": 1335,
+    "positives": 108
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6323576895,
+    "lo": 0.5663207858,
+    "hi": 0.7052180751,
+    "group": "unknown",
+    "n": 1335,
+    "positives": 108
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.0807643092,
+    "lo": 0.0619516807,
+    "hi": 0.0999615486,
+    "group": "unknown",
+    "n": 1335,
+    "positives": 108
+   }
+  ],
+  "Country": [
+   {
+    "metric": "average_precision",
+    "estimate": 0.594339893,
+    "lo": 0.5786329948,
+    "hi": 0.6108387995,
+    "group": "USA",
+    "n": 14628,
+    "positives": 5995
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6944850231,
+    "lo": 0.6827533381,
+    "hi": 0.7060504642,
+    "group": "USA",
+    "n": 14628,
+    "positives": 5995
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.410558927,
+    "lo": 0.3994985416,
+    "hi": 0.4215179645,
+    "group": "USA",
+    "n": 14628,
+    "positives": 5995
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.4459252901,
+    "lo": 0.3954916027,
+    "hi": 0.5109193645,
+    "group": "GBR",
+    "n": 1628,
+    "positives": 432
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.685555116,
+    "lo": 0.6461542676,
+    "hi": 0.7221474783,
+    "group": "GBR",
+    "n": 1628,
+    "positives": 432
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2675278918,
+    "lo": 0.2383127192,
+    "hi": 0.2981574754,
+    "group": "GBR",
+    "n": 1628,
+    "positives": 432
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.3173963413,
+    "lo": 0.2561269012,
+    "hi": 0.4182763493,
+    "group": "FRA",
+    "n": 830,
+    "positives": 169
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.667590585,
+    "lo": 0.610142,
+    "hi": 0.7220220077,
+    "group": "FRA",
+    "n": 830,
+    "positives": 169
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2052105086,
+    "lo": 0.1676358432,
+    "hi": 0.2427400836,
+    "group": "FRA",
+    "n": 830,
+    "positives": 169
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.4707338286,
+    "lo": 0.3956361781,
+    "hi": 0.5645351049,
+    "group": "CAN",
+    "n": 719,
+    "positives": 205
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.683044062,
+    "lo": 0.6331817854,
+    "hi": 0.7369241564,
+    "group": "CAN",
+    "n": 719,
+    "positives": 205
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2888982108,
+    "lo": 0.2463816918,
+    "hi": 0.3344884911,
+    "group": "CAN",
+    "n": 719,
+    "positives": 205
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.363285347,
+    "lo": 0.3300879047,
+    "hi": 0.4038067331,
+    "group": "other countries",
+    "n": 4516,
+    "positives": 981
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6660564699,
+    "lo": 0.6410204267,
+    "hi": 0.6902285123,
+    "group": "other countries",
+    "n": 4516,
+    "positives": 981
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2201300979,
+    "lo": 0.2032907044,
+    "hi": 0.2365431293,
+    "group": "other countries",
+    "n": 4516,
+    "positives": 981
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.2557722656,
+    "lo": 0.2095059247,
+    "hi": 0.3373901443,
+    "group": "unknown",
+    "n": 1251,
+    "positives": 180
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6859936755,
+    "lo": 0.6311320262,
+    "hi": 0.7373528949,
+    "group": "unknown",
+    "n": 1251,
+    "positives": 180
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.1519378505,
+    "lo": 0.1270207842,
+    "hi": 0.1803585694,
+    "group": "unknown",
+    "n": 1251,
+    "positives": 180
+   }
+  ],
+  "Founded": [
+   {
+    "metric": "average_precision",
+    "estimate": 0.4464985155,
+    "lo": 0.4140580027,
+    "hi": 0.4841948347,
+    "group": "before 2000",
+    "n": 4401,
+    "positives": 1247
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6793737162,
+    "lo": 0.6569537561,
+    "hi": 0.7013799931,
+    "group": "before 2000",
+    "n": 4401,
+    "positives": 1247
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2838542492,
+    "lo": 0.2651720725,
+    "hi": 0.302577381,
+    "group": "before 2000",
+    "n": 4401,
+    "positives": 1247
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.5756348001,
+    "lo": 0.5461164972,
+    "hi": 0.6074482605,
+    "group": "2000 to 2003",
+    "n": 4786,
+    "positives": 1814
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.7058106872,
+    "lo": 0.685670471,
+    "hi": 0.7248273222,
+    "group": "2000 to 2003",
+    "n": 4786,
+    "positives": 1814
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.3807842446,
+    "lo": 0.3627416111,
+    "hi": 0.3989599607,
+    "group": "2000 to 2003",
+    "n": 4786,
+    "positives": 1814
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.6257081042,
+    "lo": 0.6002815311,
+    "hi": 0.6507276258,
+    "group": "2004 to 2006",
+    "n": 6108,
+    "positives": 2592
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.7111543223,
+    "lo": 0.6943241778,
+    "hi": 0.7264867249,
+    "group": "2004 to 2006",
+    "n": 6108,
+    "positives": 2592
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.4293336609,
+    "lo": 0.4124913097,
+    "hi": 0.447403559,
+    "group": "2004 to 2006",
+    "n": 6108,
+    "positives": 2592
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.6081332499,
+    "lo": 0.5531471935,
+    "hi": 0.6597238201,
+    "group": "2007 or later",
+    "n": 1610,
+    "positives": 670
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6818607341,
+    "lo": 0.645837619,
+    "hi": 0.7173592246,
+    "group": "2007 or later",
+    "n": 1610,
+    "positives": 670
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.4133993549,
+    "lo": 0.3822803555,
+    "hi": 0.4441614535,
+    "group": "2007 or later",
+    "n": 1610,
+    "positives": 670
+   },
+   {
+    "metric": "average_precision",
+    "estimate": 0.4176233594,
+    "lo": 0.3891295689,
+    "hi": 0.4488605771,
+    "group": "unknown",
+    "n": 6667,
+    "positives": 1639
+   },
+   {
+    "metric": "roc_auc",
+    "estimate": 0.6934477214,
+    "lo": 0.6754598099,
+    "hi": 0.712647548,
+    "group": "unknown",
+    "n": 6667,
+    "positives": 1639
+   },
+   {
+    "metric": "base_rate",
+    "estimate": 0.2478067663,
+    "lo": 0.2338435631,
+    "hi": 0.2638528635,
+    "group": "unknown",
+    "n": 6667,
+    "positives": 1639
+   }
+  ]
+ },
+ "sensitivity": [
+  {
+   "metric": "average_precision",
+   "estimate": 0.5520644381,
+   "lo": 0.5376926704,
+   "hi": 0.5679890317,
+   "variant": "As in the plan",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7153164708,
+   "lo": 0.7056974789,
+   "hi": 0.7241311862,
+   "variant": "As in the plan",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "variant": "As in the plan",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.5343240252,
+   "lo": 0.5208346947,
+   "hi": 0.5500559617,
+   "variant": "Equity rounds only (no debt, grants)",
+   "horizon": 24,
+   "n": 23301
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7112409693,
+   "lo": 0.7019021464,
+   "hi": 0.7199887859,
+   "variant": "Equity rounds only (no debt, grants)",
+   "horizon": 24,
+   "n": 23301
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3289568758,
+   "lo": 0.3207534844,
+   "hi": 0.3374188885,
+   "variant": "Equity rounds only (no debt, grants)",
+   "horizon": 24,
+   "n": 23301
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.5518324978,
+   "lo": 0.5374699841,
+   "hi": 0.5680112634,
+   "variant": "Rounds within 30 days merged",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7150958279,
+   "lo": 0.7056307199,
+   "hi": 0.7237232026,
+   "variant": "Rounds within 30 days merged",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3399886682,
+   "lo": 0.3319943378,
+   "hi": 0.3487357396,
+   "variant": "Rounds within 30 days merged",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.551395483,
+   "lo": 0.536757603,
+   "hi": 0.5654444252,
+   "variant": "Companies with undated exits removed*",
+   "horizon": 24,
+   "n": 23440
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7161447142,
+   "lo": 0.7071758096,
+   "hi": 0.7240446535,
+   "variant": "Companies with undated exits removed*",
+   "horizon": 24,
+   "n": 23440
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3394703006,
+   "lo": 0.3313917157,
+   "hi": 0.3474699656,
+   "variant": "Companies with undated exits removed*",
+   "horizon": 24,
+   "n": 23440
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.5487635696,
+   "lo": 0.5346304745,
+   "hi": 0.5638741243,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.7099698036,
+   "lo": 0.7006814311,
+   "hi": 0.7183202748,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857,
+   "variant": "Blank sector and country hidden",
+   "horizon": 24,
+   "n": 23572
+  },
+  {
+   "metric": "average_precision",
+   "estimate": 0.3614115667,
+   "lo": 0.3492353609,
+   "hi": 0.3759487183,
+   "variant": "12-month horizon",
+   "horizon": 12,
+   "n": 23572
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": 0.6971910859,
+   "lo": 0.6882692312,
+   "hi": 0.7053276293,
+   "variant": "12-month horizon",
+   "horizon": 12,
+   "n": 23572
+  },
+  {
+   "metric": "base_rate",
+   "estimate": 0.2087870673,
+   "lo": 0.2026844268,
+   "hi": 0.2150119516,
+   "variant": "12-month horizon",
+   "horizon": 12,
+   "n": 23572
+  }
+ ],
+ "track_record_check": [
+  {
+   "year": 2007,
+   "companies": "everyone",
+   "n": 5817,
+   "history": "dated",
+   "missing": 0.1239470517,
+   "estimate": 0.0137501956,
+   "lo": 0.0033175637,
+   "hi": 0.0239813206,
+   "clear": true
+  },
+  {
+   "year": 2007,
+   "companies": "everyone",
+   "n": 5817,
+   "history": "recorded",
+   "missing": 0.9004641568,
+   "estimate": -0.0136551014,
+   "lo": -0.0211455652,
+   "hi": -0.0061591555,
+   "clear": true
+  },
+  {
+   "year": 2007,
+   "companies": "company and all its rounds on file",
+   "n": 494,
+   "history": "dated",
+   "missing": 0.0850202429,
+   "estimate": 0.02379894,
+   "lo": -0.0143064881,
+   "hi": 0.0626713086,
+   "clear": false
+  },
+  {
+   "year": 2007,
+   "companies": "company and all its rounds on file",
+   "n": 494,
+   "history": "recorded",
+   "missing": 0.0850202429,
+   "estimate": 0.0174992171,
+   "lo": -0.0158399887,
+   "hi": 0.0508553948,
+   "clear": false
+  },
+  {
+   "year": 2008,
+   "companies": "everyone",
+   "n": 7873,
+   "history": "dated",
+   "missing": 0.1491172361,
+   "estimate": 0.0164078039,
+   "lo": 0.0106634447,
+   "hi": 0.0230917801,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "everyone",
+   "n": 7873,
+   "history": "recorded",
+   "missing": 0.7736568017,
+   "estimate": -0.0112042744,
+   "lo": -0.0180544507,
+   "hi": -0.0040441147,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "company and all its rounds on file",
+   "n": 1905,
+   "history": "dated",
+   "missing": 0.2377952756,
+   "estimate": 0.013643896,
+   "lo": 0.0008569135,
+   "hi": 0.0268105246,
+   "clear": true
+  },
+  {
+   "year": 2008,
+   "companies": "company and all its rounds on file",
+   "n": 1905,
+   "history": "recorded",
+   "missing": 0.2377952756,
+   "estimate": 0.0013830345,
+   "lo": -0.0105664859,
+   "hi": 0.0135756179,
+   "clear": false
+  },
+  {
+   "year": 2009,
+   "companies": "everyone",
+   "n": 9882,
+   "history": "dated",
+   "missing": 0.1891317547,
+   "estimate": 0.0091288772,
+   "lo": 0.005991548,
+   "hi": 0.0123791984,
+   "clear": true
+  },
+  {
+   "year": 2009,
+   "companies": "everyone",
+   "n": 9882,
+   "history": "recorded",
+   "missing": 0.5051608986,
+   "estimate": 0.0014023098,
+   "lo": -0.0024034833,
+   "hi": 0.0052897647,
+   "clear": false
+  },
+  {
+   "year": 2009,
+   "companies": "company and all its rounds on file",
+   "n": 5074,
+   "history": "dated",
+   "missing": 0.2152148207,
+   "estimate": 0.0130535704,
+   "lo": 0.0081893035,
+   "hi": 0.0178676871,
+   "clear": true
+  },
+  {
+   "year": 2009,
+   "companies": "company and all its rounds on file",
+   "n": 5074,
+   "history": "recorded",
+   "missing": 0.2152148207,
+   "estimate": 0.0123019375,
+   "lo": 0.0074877904,
+   "hi": 0.0169906496,
+   "clear": true
+  }
+ ],
+ "confident_errors": [
+  {
+   "feature": "company-years",
+   "High score, no event": 798.0,
+   "High score, success": 1561.0,
+   "Low score, no event": 2133.0,
+   "Low score, success": 223.0
+  },
+  {
+   "feature": "n_rounds",
+   "High score, no event": 2.0,
+   "High score, success": 2.0,
+   "Low score, no event": 1.0,
+   "Low score, success": 1.0
+  },
+  {
+   "feature": "log_total_raised",
+   "High score, no event": 16.5433634517,
+   "High score, success": 16.4691375578,
+   "Low score, no event": 14.4520879161,
+   "Low score, success": 15.4249486704
+  },
+  {
+   "feature": "log_last_round",
+   "High score, no event": 15.9287450364,
+   "High score, success": 15.8949522246,
+   "Low score, no event": 14.4275024538,
+   "Low score, success": 15.3173610023
+  },
+  {
+   "feature": "months_since_first_round",
+   "High score, no event": 25.9876796715,
+   "High score, success": 25.0020533881,
+   "Low score, no event": 31.7700205339,
+   "Low score, success": 27.9917864476
+  },
+  {
+   "feature": "months_since_last_round",
+   "High score, no event": 8.0164271047,
+   "High score, success": 8.0492813142,
+   "Low score, no event": 30.4229979466,
+   "Low score, success": 24.9034907598
+  },
+  {
+   "feature": "age_months",
+   "High score, no event": 47.9671457906,
+   "High score, success": 39.9835728953,
+   "Low score, no event": 119.9835728953,
+   "Low score, success": 155.9589322382
+  },
+  {
+   "feature": "n_investors",
+   "High score, no event": 4.0,
+   "High score, success": 4.0,
+   "Low score, no event": 1.0,
+   "Low score, success": 1.0
+  },
+  {
+   "feature": "max_stage",
+   "High score, no event": 3.0,
+   "High score, success": 3.0,
+   "Low score, no event": 2.0,
+   "Low score, success": 2.0
+  },
+  {
+   "feature": "amount_missing_share",
+   "High score, no event": 0.0,
+   "High score, success": 0.0,
+   "Low score, no event": 0.0,
+   "Low score, success": 0.0
+  },
+  {
+   "feature": "investor_max_companies",
+   "High score, no event": 4.2195077052,
+   "High score, success": 4.2341065046,
+   "Low score, no event": 1.6094379124,
+   "Low score, success": 2.0794415417
+  },
+  {
+   "feature": "investor_max_exits",
+   "High score, no event": 2.0794415417,
+   "High score, success": 2.0794415417,
+   "Low score, no event": 0.0,
+   "Low score, success": 0.0
+  }
+ ]
+}

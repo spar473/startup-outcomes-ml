@@ -1,0 +1,747 @@
+version: 1
+note: Metadata only, never rows. Paths are relative to the data root.
+datasets:
+  crunchbase2013:
+    name: Crunchbase 2013 Snapshot (multi-table)
+    source: https://www.kaggle.com/datasets/justinas/startup-investments, a copy of https://data.crunchbase.com/docs/2013-snapshot
+    licence: CC BY 4.0
+    licence_status: 'confirmed: read from the Kaggle page, and the owner named this copy (2026-12-23).
+      Crunchbase''s policy before 12 December 2013 was also CC-BY. The official snapshot page returned
+      404 that day.'
+    citation: Crunchbase 2013 Snapshot © 2013. https://data.crunchbase.com/docs/2013-snapshot
+    use: 'Main dataset: every honest result, the decomposition and the sealed test.'
+    files:
+    - path: acquisitions.csv
+      bytes: 2099350
+      sha256: 5a89ca0f75502c335f67c0e0b91ab65872c6ed5ae987db8fb003683fadc51d93
+      encoding: utf-8
+      rows: 9562
+      n_columns: 12
+      columns:
+      - id
+      - acquisition_id
+      - acquiring_object_id
+      - acquired_object_id
+      - term_code
+      - price_amount
+      - price_currency_code
+      - acquired_at
+      - source_url
+      - source_description
+      - created_at
+      - updated_at
+      date_ranges:
+        acquired_at:
+          min: '1966-03-24'
+          max: '2013-12-12'
+          valid: 9533
+          missing: 29
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2007-05-31'
+          max: '2013-12-12'
+          valid: 9562
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-05'
+          max: '2013-12-12'
+          valid: 9562
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+    - path: degrees.csv
+      bytes: 11955128
+      sha256: b9987b748ae251b016b7b356f8d25c209be3636129b6b5c956fba5cb0245dc4c
+      encoding: utf-8
+      rows: 109610
+      n_columns: 8
+      columns:
+      - id
+      - object_id
+      - degree_type
+      - subject
+      - institution
+      - graduated_at
+      - created_at
+      - updated_at
+      date_ranges:
+        graduated_at:
+          min: '1920-01-01'
+          max: '2015-01-01'
+          valid: 58054
+          missing: 51556
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2008-02-19'
+          max: '2013-12-12'
+          valid: 109610
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-19'
+          max: '2013-12-12'
+          valid: 109610
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+    - path: funding_rounds.csv
+      bytes: 13134510
+      sha256: f622ea495d1909cfb347635edd4ccee52d91da7936e579380e34b4f95c8f5643
+      encoding: utf-8
+      rows: 52928
+      n_columns: 23
+      columns:
+      - id
+      - funding_round_id
+      - object_id
+      - funded_at
+      - funding_round_type
+      - funding_round_code
+      - raised_amount_usd
+      - raised_amount
+      - raised_currency_code
+      - pre_money_valuation_usd
+      - pre_money_valuation
+      - pre_money_currency_code
+      - post_money_valuation_usd
+      - post_money_valuation
+      - post_money_currency_code
+      - participants
+      - is_first_round
+      - is_last_round
+      - source_url
+      - source_description
+      - created_by
+      - created_at
+      - updated_at
+      date_ranges:
+        funded_at:
+          min: '1960-01-01'
+          max: '2013-12-12'
+          valid: 52680
+          missing: 248
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2007-05-27'
+          max: '2013-12-12'
+          valid: 52928
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-05'
+          max: '2013-12-12'
+          valid: 52928
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+    - path: funds.csv
+      bytes: 356805
+      sha256: 8b53b74384f6dcf356c493a0f9117b2fbc6c9bee4a67213ac4941da68f7cf903
+      encoding: utf-8
+      rows: 1564
+      n_columns: 11
+      columns:
+      - id
+      - fund_id
+      - object_id
+      - name
+      - funded_at
+      - raised_amount
+      - raised_currency_code
+      - source_url
+      - source_description
+      - created_at
+      - updated_at
+      date_ranges:
+        funded_at:
+          min: '1975-11-12'
+          max: '2014-01-01'
+          valid: 1449
+          missing: 115
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2008-12-17'
+          max: '2013-12-12'
+          valid: 1564
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-12-17'
+          max: '2013-12-12'
+          valid: 1564
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+    - path: investments.csv
+      bytes: 5374133
+      sha256: 332b4f678e1df731a85ec94b7fe079bf246970938540c460f556d712dfe4c44d
+      encoding: utf-8
+      rows: 80902
+      n_columns: 6
+      columns:
+      - id
+      - funding_round_id
+      - funded_object_id
+      - investor_object_id
+      - created_at
+      - updated_at
+      date_ranges:
+        created_at:
+          min: '2007-05-27'
+          max: '2013-12-12'
+          valid: 80902
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-05'
+          max: '2013-12-12'
+          valid: 80902
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+    - path: ipos.csv
+      bytes: 143038
+      sha256: 0e610556b450b9bfb031479e35a63e29aefcf66b7f3b023f1c20fbcc26e406f4
+      encoding: utf-8
+      rows: 1259
+      n_columns: 13
+      columns:
+      - id
+      - ipo_id
+      - object_id
+      - valuation_amount
+      - valuation_currency_code
+      - raised_amount
+      - raised_currency_code
+      - public_at
+      - stock_symbol
+      - source_url
+      - source_description
+      - created_at
+      - updated_at
+      date_ranges:
+        public_at:
+          min: '1969-06-09'
+          max: '2013-12-11'
+          valid: 659
+          missing: 600
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2008-02-09'
+          max: '2013-12-12'
+          valid: 1259
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-04-16'
+          max: '2013-12-12'
+          valid: 1259
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+    - path: milestones.csv
+      bytes: 9776144
+      sha256: 9f1069648a841662cba76c98053818113bc41465988f999eb5e203fd608f3911
+      encoding: utf-8
+      rows: 39456
+      n_columns: 9
+      columns:
+      - id
+      - object_id
+      - milestone_at
+      - milestone_code
+      - description
+      - source_url
+      - source_description
+      - created_at
+      - updated_at
+      date_ranges:
+        milestone_at:
+          min: '1960-01-01'
+          max: '2014-12-31'
+          valid: 39456
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2008-06-18'
+          max: '2013-12-12'
+          valid: 39456
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-06-18'
+          max: '2013-12-12'
+          valid: 39456
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+    - path: objects.csv
+      bytes: 284809039
+      sha256: 89d3d024f6b9c3c6b1360cb163f90a842ca298cf9cf9b3efd92b152763e43de7
+      encoding: utf-8
+      rows: 462651
+      n_columns: 40
+      columns:
+      - id
+      - entity_type
+      - entity_id
+      - parent_id
+      - name
+      - normalized_name
+      - permalink
+      - category_code
+      - status
+      - founded_at
+      - closed_at
+      - domain
+      - homepage_url
+      - twitter_username
+      - logo_url
+      - logo_width
+      - logo_height
+      - short_description
+      - description
+      - overview
+      - tag_list
+      - country_code
+      - state_code
+      - city
+      - region
+      - first_investment_at
+      - last_investment_at
+      - investment_rounds
+      - invested_companies
+      - first_funding_at
+      - last_funding_at
+      - funding_rounds
+      - funding_total_usd
+      - first_milestone_at
+      - last_milestone_at
+      - milestones
+      - relationships
+      - created_by
+      - created_at
+      - updated_at
+      date_ranges:
+        founded_at:
+          min: '1901-01-01'
+          max: '2014-10-01'
+          valid: 100441
+          missing: 362210
+          unparsed: 0
+          before_1900: 0
+        closed_at:
+          min: '1960-07-22'
+          max: '2014-12-31'
+          valid: 2809
+          missing: 459842
+          unparsed: 0
+          before_1900: 0
+        first_investment_at:
+          min: '1974-01-01'
+          max: '2013-12-12'
+          valid: 16956
+          missing: 445695
+          unparsed: 0
+          before_1900: 0
+        last_investment_at:
+          min: '1974-01-01'
+          max: '2013-12-12'
+          valid: 16956
+          missing: 445695
+          unparsed: 0
+          before_1900: 0
+        first_funding_at:
+          min: '1960-01-01'
+          max: '2013-12-12'
+          valid: 31507
+          missing: 431144
+          unparsed: 0
+          before_1900: 0
+        last_funding_at:
+          min: '1960-01-01'
+          max: '2013-12-12'
+          valid: 31507
+          missing: 431144
+          unparsed: 0
+          before_1900: 0
+        first_milestone_at:
+          min: '1960-01-01'
+          max: '2014-12-31'
+          valid: 100358
+          missing: 362293
+          unparsed: 0
+          before_1900: 0
+        last_milestone_at:
+          min: '1960-01-01'
+          max: '2014-12-31'
+          valid: 100358
+          missing: 362293
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2007-05-25'
+          max: '2013-12-12'
+          valid: 462591
+          missing: 60
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-05'
+          max: '2013-12-12'
+          valid: 462651
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+    - path: offices.csv
+      bytes: 11228820
+      sha256: fb88aa326a30911a42ed73eb8ec032f32cc60c642abf8931c328b26ac6f445f3
+      encoding: utf-8
+      rows: 112718
+      n_columns: 15
+      columns:
+      - id
+      - object_id
+      - office_id
+      - description
+      - region
+      - address1
+      - address2
+      - city
+      - zip_code
+      - state_code
+      - country_code
+      - latitude
+      - longitude
+      - created_at
+      - updated_at
+      date_ranges: {}
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+    - path: people.csv
+      bytes: 10162108
+      sha256: 6d3cd6dffdce65296633678f39e37599dc3252dbd641eb45a2fa8e944e44f15c
+      encoding: utf-8
+      rows: 226709
+      n_columns: 6
+      columns:
+      - id
+      - object_id
+      - first_name
+      - last_name
+      - birthplace
+      - affiliation_name
+      date_ranges: {}
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+    - path: relationships.csv
+      bytes: 41305358
+      sha256: 96436a82e8543753aa5cf50e668381e43866b383d24cb1734f6d53d754877731
+      encoding: utf-8
+      rows: 402878
+      n_columns: 11
+      columns:
+      - id
+      - relationship_id
+      - person_object_id
+      - relationship_object_id
+      - start_at
+      - end_at
+      - is_past
+      - sequence
+      - title
+      - created_at
+      - updated_at
+      date_ranges:
+        start_at:
+          min: '1960-01-01'
+          max: '2014-11-01'
+          valid: 206995
+          missing: 195883
+          unparsed: 0
+          before_1900: 0
+        end_at:
+          min: '1960-01-01'
+          max: '2014-12-31'
+          valid: 101046
+          missing: 301832
+          unparsed: 0
+          before_1900: 0
+        created_at:
+          min: '2007-05-25'
+          max: '2013-12-12'
+          valid: 402878
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        updated_at:
+          min: '2008-02-05'
+          max: '2013-12-12'
+          valid: 402878
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: inferred
+      evidence: table name and columns match the 2013 dump
+  ai_rounds_2021_2026:
+    name: AI Startup Funding Rounds 2021-2026 (sample)
+    source: Mendeley Data, DOI 10.17632/p53tv2j78f.1
+    licence: CC BY-NC 4.0
+    licence_status: 'confirmed: shipped README and Mendeley page agree (read 2026-12-23)'
+    citation: Fliar BI (2026). AI Startup Funding Rounds 2021-2026, version 1. Mendeley Data. https://doi.org/10.17632/p53tv2j78f.1.
+      CC BY-NC 4.0.
+    use: 'Stretch item only: a descriptive check of round gaps and stage mix.'
+    files:
+    - path: AI Startup Funding Rounds 2021-2026/ai_startup_funding_sample.csv
+      bytes: 2523168
+      sha256: bdc07c3f1dfebff3706d7370a94d9b5f42fd94231e9fb7e5a93958351a90f5a1
+      encoding: utf-8
+      rows: 5000
+      n_columns: 19
+      columns:
+      - round_id
+      - announced_date
+      - year
+      - company_name
+      - company_domain
+      - country
+      - city
+      - sector
+      - founded_year
+      - stage
+      - amount_usd
+      - amount_status
+      - lead_investor
+      - investor_count
+      - news_mentions
+      - news_source
+      - news_url
+      - news_excerpt
+      - fliar_profile_url
+      date_ranges:
+        announced_date:
+          min: '2021-01-03'
+          max: '2026-06-12'
+          valid: 5000
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: folder name matches
+    - path: AI Startup Funding Rounds 2021-2026/README.md
+      bytes: 56111
+      sha256: 241cb292199d886a7e31eb6f8750218effc461268107902f053fa0b46622836b
+      match: confirmed
+      evidence: folder name matches
+    - path: AI Startup Funding Rounds 2021-2026/report.pdf
+      bytes: 1024057
+      sha256: 1b205d418676db4335ebe7c0ced5d2b1c1093284ccde14fe7bf976ec398cbf1f
+      match: confirmed
+      evidence: folder name matches
+  crunchbase_flat:
+    name: Startup Investments (Crunchbase), flat file
+    source: https://www.kaggle.com/datasets/arindam235/startup-investments-crunchbase (the copy the owner
+      named on 2026-12-23)
+    licence: 'CC0: Public Domain, as the Kaggle page states'
+    licence_status: 'unconfirmed: the copy is confirmed, the licence is not. The uploader may not hold
+      the rights to Crunchbase data.'
+    citation: Startup Investments (Crunchbase), investments_VC.csv, Kaggle. Data to Dec 2014.
+    use: 'Secondary: an outside check on a different Crunchbase export. Never mixed with crunchbase2013.'
+    files:
+    - path: investments_VC.csv
+      bytes: 12534978
+      sha256: 4232d61be9e91e99194cb93b01688448295a0d38ce3f0496756eb70c81b9e9b6
+      encoding: latin-1
+      rows: 54294
+      n_columns: 39
+      columns:
+      - permalink
+      - name
+      - homepage_url
+      - category_list
+      - ' market '
+      - ' funding_total_usd '
+      - status
+      - country_code
+      - state_code
+      - region
+      - city
+      - funding_rounds
+      - founded_at
+      - founded_month
+      - founded_quarter
+      - founded_year
+      - first_funding_at
+      - last_funding_at
+      - seed
+      - venture
+      - equity_crowdfunding
+      - undisclosed
+      - convertible_note
+      - debt_financing
+      - angel
+      - grant
+      - private_equity
+      - post_ipo_equity
+      - post_ipo_debt
+      - secondary_market
+      - product_crowdfunding
+      - round_A
+      - round_B
+      - round_C
+      - round_D
+      - round_E
+      - round_F
+      - round_G
+      - round_H
+      date_ranges:
+        founded_at:
+          min: '1636-09-08'
+          max: '2014-12-13'
+          valid: 38554
+          missing: 15740
+          unparsed: 0
+          before_1900: 68
+        first_funding_at:
+          min: '0001-05-14'
+          max: '2014-12-31'
+          valid: 49438
+          missing: 4856
+          unparsed: 0
+          before_1900: 10
+        last_funding_at:
+          min: '0001-05-14'
+          max: '2015-01-01'
+          valid: 49438
+          missing: 4856
+          unparsed: 0
+          before_1900: 6
+      match: confirmed
+      evidence: file named by the owner; expected columns present
+  success923:
+    name: Startup Success Prediction (923 companies)
+    source: https://www.kaggle.com/datasets/manishkc06/startup-success-prediction (the copy the owner
+      named on 2026-12-23)
+    licence: 'CC0: Public Domain, as the Kaggle page states'
+    licence_status: 'unconfirmed: the copy is confirmed, the licence is not. The uploader may not hold
+      the rights to Crunchbase data.'
+    citation: Startup Success Prediction, Kaggle (manishkc06/startup-success-prediction).
+    use: Survivorship demonstration only.
+    files:
+    - path: startup data.csv
+      bytes: 210063
+      sha256: 48fb89d773ad5552511f61561a4a3d7f01b94224ecfaaec40dd719b6db1d998c
+      encoding: utf-8
+      rows: 923
+      n_columns: 49
+      columns:
+      - 'Unnamed: 0'
+      - state_code
+      - latitude
+      - longitude
+      - zip_code
+      - id
+      - city
+      - 'Unnamed: 6'
+      - name
+      - labels
+      - founded_at
+      - closed_at
+      - first_funding_at
+      - last_funding_at
+      - age_first_funding_year
+      - age_last_funding_year
+      - age_first_milestone_year
+      - age_last_milestone_year
+      - relationships
+      - funding_rounds
+      - funding_total_usd
+      - milestones
+      - state_code.1
+      - is_CA
+      - is_NY
+      - is_MA
+      - is_TX
+      - is_otherstate
+      - category_code
+      - is_software
+      - is_web
+      - is_mobile
+      - is_enterprise
+      - is_advertising
+      - is_gamesvideo
+      - is_ecommerce
+      - is_biotech
+      - is_consulting
+      - is_othercategory
+      - object_id
+      - has_VC
+      - has_angel
+      - has_roundA
+      - has_roundB
+      - has_roundC
+      - has_roundD
+      - avg_participants
+      - is_top500
+      - status
+      date_ranges:
+        founded_at:
+          min: '1984-01-01'
+          max: '2013-04-16'
+          valid: 923
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        closed_at:
+          min: '2001-01-01'
+          max: '2013-10-30'
+          valid: 335
+          missing: 588
+          unparsed: 0
+          before_1900: 0
+        first_funding_at:
+          min: '2000-01-01'
+          max: '2013-11-20'
+          valid: 923
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+        last_funding_at:
+          min: '2001-01-01'
+          max: '2013-11-20'
+          valid: 923
+          missing: 0
+          unparsed: 0
+          before_1900: 0
+      match: confirmed
+      evidence: dataset named by the owner; expected columns present

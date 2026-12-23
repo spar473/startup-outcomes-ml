@@ -1,0 +1,478 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "9aaeb65",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/05_calibration_and_uncertainty.ipynb"
+ },
+ "by_year": [
+  {
+   "test year": 2007,
+   "training rate": 0.4270216963,
+   "mean predicted": 0.4731352423,
+   "after calibration": 0.4662570762,
+   "observed": 0.3615265601,
+   "gap (as fitted)": 0.1116086822,
+   "gap (calibrated)": 0.1047305161
+  },
+  {
+   "test year": 2008,
+   "training rate": 0.4187917166,
+   "mean predicted": 0.4600796485,
+   "after calibration": 0.4532559861,
+   "observed": 0.323891782,
+   "gap (as fitted)": 0.1361878665,
+   "gap (calibrated)": 0.1293642041
+  },
+  {
+   "test year": 2009,
+   "training rate": 0.3902229846,
+   "mean predicted": 0.3965831897,
+   "after calibration": 0.3583473757,
+   "observed": 0.3348512447,
+   "gap (as fitted)": 0.061731945,
+   "gap (calibrated)": 0.0296108774
+  }
+ ],
+ "change": [
+  {
+   "metric": "brier",
+   "estimate": -0.0014863147,
+   "lo": -0.0020550175,
+   "hi": -0.0009295941,
+   "clear": true
+  },
+  {
+   "metric": "average_precision",
+   "estimate": -0.0168782101,
+   "lo": -0.020447142,
+   "hi": -0.0139626533,
+   "clear": true
+  },
+  {
+   "metric": "roc_auc",
+   "estimate": -0.0020307047,
+   "lo": -0.0028288846,
+   "hi": -0.001218952,
+   "clear": true
+  }
+ ],
+ "metrics": [
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "average_precision",
+   "estimate": 0.5603391266,
+   "lo": 0.5373751939,
+   "hi": 0.5844851752
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "average_precision",
+   "estimate": 0.5226369984,
+   "lo": 0.5024459721,
+   "hi": 0.5439836577
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "average_precision",
+   "estimate": 0.5732171892,
+   "lo": 0.5545306952,
+   "hi": 0.5920851137
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "average_precision",
+   "estimate": 0.5520644381,
+   "lo": 0.5376926704,
+   "hi": 0.5679890317
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "average_precision",
+   "estimate": 0.5305169201,
+   "lo": 0.5092213695,
+   "hi": 0.5517047251
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "average_precision",
+   "estimate": 0.51226403,
+   "lo": 0.4931115928,
+   "hi": 0.5322467246
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "average_precision",
+   "estimate": 0.5627777338,
+   "lo": 0.5448648115,
+   "hi": 0.5811367109
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "average_precision",
+   "estimate": 0.535186228,
+   "lo": 0.5214623927,
+   "hi": 0.5496746816
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "roc_auc",
+   "estimate": 0.7092521236,
+   "lo": 0.6947297763,
+   "hi": 0.7226857525
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "roc_auc",
+   "estimate": 0.7079934284,
+   "lo": 0.6949966912,
+   "hi": 0.7199821581
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "roc_auc",
+   "estimate": 0.7287038604,
+   "lo": 0.718152492,
+   "hi": 0.7388935676
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "roc_auc",
+   "estimate": 0.7153164708,
+   "lo": 0.7056974789,
+   "hi": 0.7241311862
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "roc_auc",
+   "estimate": 0.7044401016,
+   "lo": 0.6902879804,
+   "hi": 0.7174087204
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "roc_auc",
+   "estimate": 0.7075783227,
+   "lo": 0.6947776948,
+   "hi": 0.7196236686
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "roc_auc",
+   "estimate": 0.7278388742,
+   "lo": 0.7171254374,
+   "hi": 0.7379223649
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "roc_auc",
+   "estimate": 0.7132857662,
+   "lo": 0.7038389973,
+   "hi": 0.7220388049
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "brier",
+   "estimate": 0.2165667357,
+   "lo": 0.2122086525,
+   "hi": 0.2210440369
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "brier",
+   "estimate": 0.2148827937,
+   "lo": 0.2109850694,
+   "hi": 0.2189112658
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "brier",
+   "estimate": 0.1942329387,
+   "lo": 0.1910717112,
+   "hi": 0.1975944807
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "brier",
+   "estimate": 0.2085608227,
+   "lo": 0.2056660941,
+   "hi": 0.2117236514
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "brier",
+   "estimate": 0.2161499005,
+   "lo": 0.21220564,
+   "hi": 0.2204440456
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "brier",
+   "estimate": 0.2135098649,
+   "lo": 0.2093836385,
+   "hi": 0.2178315124
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "brier",
+   "estimate": 0.1915637586,
+   "lo": 0.1879137586,
+   "hi": 0.1955375923
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "brier",
+   "estimate": 0.207074508,
+   "lo": 0.2042067828,
+   "hi": 0.2103524138
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "precision_at_k",
+   "estimate": 0.5482643842,
+   "lo": 0.5301112319,
+   "hi": 0.5670898545
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "precision_at_k",
+   "estimate": 0.5188235294,
+   "lo": 0.499995014,
+   "hi": 0.538733224
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "precision_at_k",
+   "estimate": 0.5593834995,
+   "lo": 0.5443138373,
+   "hi": 0.5756604619
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "precision_at_k",
+   "estimate": 0.5421571377,
+   "lo": 0.5291024216,
+   "hi": 0.5553124721
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "precision_at_k",
+   "estimate": 0.5499933992,
+   "lo": 0.5308420103,
+   "hi": 0.5687663295
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "precision_at_k",
+   "estimate": 0.5223185856,
+   "lo": 0.5038393662,
+   "hi": 0.5396480386
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "precision_at_k",
+   "estimate": 0.5599597298,
+   "lo": 0.5453845507,
+   "hi": 0.5750875332
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "precision_at_k",
+   "estimate": 0.5440905715,
+   "lo": 0.5316528433,
+   "hi": 0.5558907869
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "top_decile_lift",
+   "estimate": 1.8186411839,
+   "lo": 1.7171613993,
+   "hi": 1.9232317048
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "top_decile_lift",
+   "estimate": 1.9301472457,
+   "lo": 1.825441229,
+   "hi": 2.0300333442
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "top_decile_lift",
+   "estimate": 2.0705308672,
+   "lo": 1.9792232119,
+   "hi": 2.1592044345
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "top_decile_lift",
+   "estimate": 1.9397730989,
+   "lo": 1.8690558329,
+   "hi": 2.007247942
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "top_decile_lift",
+   "estimate": 1.6609070112,
+   "lo": 1.5916380007,
+   "hi": 1.7274068286
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "top_decile_lift",
+   "estimate": 1.9292918409,
+   "lo": 1.8287221623,
+   "hi": 2.0250452776
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "top_decile_lift",
+   "estimate": 2.0547331245,
+   "lo": 1.9668948998,
+   "hi": 2.1354169579
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "top_decile_lift",
+   "estimate": 1.8816439922,
+   "lo": 1.8183276495,
+   "hi": 1.9420445417
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "raw",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "raw",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  },
+  {
+   "fold": "2007-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "base_rate",
+   "estimate": 0.3615265601,
+   "lo": 0.3492832905,
+   "hi": 0.3731488888
+  },
+  {
+   "fold": "2008-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "base_rate",
+   "estimate": 0.323891782,
+   "lo": 0.3135442413,
+   "hi": 0.3345938223
+  },
+  {
+   "fold": "2009-12-31T00:00:00.000",
+   "model": "calibrated",
+   "metric": "base_rate",
+   "estimate": 0.3348512447,
+   "lo": 0.3251689695,
+   "hi": 0.3451390881
+  },
+  {
+   "fold": "mean",
+   "model": "calibrated",
+   "metric": "base_rate",
+   "estimate": 0.3400898623,
+   "lo": 0.3320648545,
+   "hi": 0.348860857
+  }
+ ],
+ "at_1.9_percent": [
+  {
+   "test year": 2007,
+   "tpr": 0.1816452687,
+   "fpr": 0.0535810447,
+   "observed_precision": 0.6574870912,
+   "restated_precision": 0.0616139497
+  },
+  {
+   "test year": 2008,
+   "tpr": 0.1929411765,
+   "fpr": 0.055419876,
+   "observed_precision": 0.625158831,
+   "restated_precision": 0.0631691659
+  },
+  {
+   "test year": 2009,
+   "tpr": 0.2070111816,
+   "fpr": 0.0460976723,
+   "observed_precision": 0.6933198381,
+   "restated_precision": 0.0800164812
+  }
+ ]
+}
