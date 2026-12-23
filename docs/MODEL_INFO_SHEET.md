@@ -38,10 +38,11 @@ asks for the arguments that a model does not suffer from leakage.
 12. **Preprocessing:** drop undated events, read zero amounts as missing, build features as of the cutoff,
     median imputation with missing flags, scaling, one-hot encoding.
 13. **Split during preprocessing:** cleaning rules are fixed and look at no outcome. Imputation, scaling and
-    encoding are fitted on training rows only, inside a scikit-learn pipeline.
+    encoding are fitted on training rows only, inside a scikit-learn pipeline. The two newer
+    models of notebook 12 do their own, also from training rows only.
 14. **Modelling steps:** choice among five candidate feature groups, tuning, choice among three models,
-    isotonic calibration. After the sealed
-    test, two newer models were compared on the development folds only; that chose nothing.
+    isotonic calibration. After the sealed test, two newer models were compared on the development folds only;
+    that chose nothing.
 15. **Split during modelling:** tuning uses earlier cutoffs inside each training period. The calibrator uses
     the last training cutoff only. Feature groups and the model were chosen on the development test folds, so
     development scores are slightly flattered. The sealed test was not used for any choice.

@@ -56,8 +56,8 @@ one-column rules on 2010. On 2007 to 2009 the number of investors was the strong
   picked the simpler model. On 2010 boosting was better by 0.022 average precision (0.014 to 0.031). More
   training data may be the reason.
 - **Newer models did not clearly do better.** On 2007 to 2009, CatBoost scored 0.544 and TabICLv2, a 2026 network
-  pretrained on synthetic tables, 0.559, against 0.552 for logistic regression. Neither lead is clear, and TabICLv2's
-  shrinks with other random seeds ([figure](figures/12_challengers.png)). Both were tried after the sealed test, so
+  pretrained on synthetic tables, 0.559, against 0.552 for logistic regression. CatBoost was slightly behind;
+  TabICLv2's lead is not clear and averages 0.003 over five seeds ([figure](figures/12_challengers.png)). Both were tried after the sealed test, so
   they were not scored on 2010.
 - **The line drawn in advance was not crossed.** Above a sealed ROC AUC of 0.78, the plan would have said that
   leakage is not the main story. The three scores it named are 0.741, 0.752 and 0.734.

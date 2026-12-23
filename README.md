@@ -28,7 +28,7 @@ removes one habit at a time, and shows what is left.
 - **Walk-forward testing.** A model is trained only on years whose outcomes were already known.
 - **A sealed test year.** 2010 was held back and scored once, after every choice was fixed.
 - **Checked by separate AI agents.** One tried to leak the future into the features. Others reviewed the work
-  five times with their own code, and failed parts of it each time. The fixes are in the
+  seven times with their own code, and failed parts of it the first six times. The fixes are in the
   [work log](docs/LOG.md). No outside person has reviewed this yet.
 
 ## Read more

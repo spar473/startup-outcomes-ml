@@ -464,7 +464,7 @@ On the day of the first round, will the company raise again within 24 months? RO
 
 ## Two newer models (development folds, after the sealed test)
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/12_newer_models.ipynb`; commit 49000fe; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/12_newer_models.ipynb`; commit a171b3d; 2026-12-23.*
 
 They choose nothing: the sealed year had been read, so it cannot judge them.
 

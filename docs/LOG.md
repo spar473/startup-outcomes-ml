@@ -251,3 +251,13 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   warnings that showed local paths.
 - **Not verified:** other encodings of sector and country for TabICLv2 (it gets plain numbers), a CPU run, and
   whether either model would have done better in 2010.
+
+### 23 December, 13:45: seventh review, of notebook 12, read at 8b5a60d
+- **Verdict:** plan and numbers PASS; code, wording and tests PASS WITH NOTES. The reviewer refitted both models and
+  got the same scores and intervals. Corrupting all other test rows did not change a TabICLv2 prediction.
+- **Fixed:** the rule check answered "better" for a misspelled model name, though no result used one. Tests now fail
+  if the label reaches a new model, if the search space changes or if another seed is reported. The pages now say that
+  TabICLv2's lead averages 0.003 over five seeds with one seed behind, and that CatBoost was behind.
+- **Fair to the new models?** The features were chosen on these years with logistic regression and boosting. TabICLv2
+  gets missing numbers as the mean, without a flag; the reviewer tried flags with three seeds and they did not help.
+- **CI** installs CatBoost but not TabICLv2, so the row-independence test runs only where the weights are on disk.
