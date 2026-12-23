@@ -3,6 +3,8 @@ before it is worth keeping."""
 
 from __future__ import annotations
 
+import inspect
+
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.compose import ColumnTransformer
@@ -44,6 +46,13 @@ def _onehot() -> OneHotEncoder:
     return OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=20, sparse_output=False)
 
 
+def regularisation(C: float) -> dict[str, float]:
+    """The same penalty under either name: `C` up to scikit-learn 1.9, `alpha` = 1/C from 1.10 on.
+
+    `C` is deprecated in 1.10 and removed in 1.14. Reading the signature avoids parsing versions."""
+    return {"alpha": 1 / C} if "alpha" in inspect.signature(LogisticRegression).parameters else {"C": C}
+
+
 def logistic(numeric=NUMERIC_FEATURES, categorical=CATEGORICAL_FEATURES, C: float = 1.0) -> Pipeline:
     pre = ColumnTransformer(
         [
@@ -55,7 +64,7 @@ def logistic(numeric=NUMERIC_FEATURES, categorical=CATEGORICAL_FEATURES, C: floa
             ("cat", _onehot(), list(categorical)),
         ]
     )
-    return Pipeline([("pre", pre), ("clf", LogisticRegression(max_iter=2000, C=C))])
+    return Pipeline([("pre", pre), ("clf", LogisticRegression(max_iter=2000, **regularisation(C)))])
 
 
 def boosting(numeric=NUMERIC_FEATURES, categorical=CATEGORICAL_FEATURES, **params) -> Pipeline:

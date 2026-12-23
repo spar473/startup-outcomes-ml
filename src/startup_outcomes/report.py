@@ -72,6 +72,16 @@ def _gaps(records) -> str:
     return markdown(_wide(g, "group", "year"), "Record group")
 
 
+def _grid(records) -> pd.DataFrame:
+    g = pd.DataFrame(records).query("metric == 'roc_auc' and split == 'random_rows'")
+    labels = {"final_status": "Final status", "window": "24 months"}
+    sets = {"as_of_cutoff": "features at the cutoff", "same_at_snapshot": "same features, read at the end",
+            "snapshot": "the recipe's columns, read at the end"}
+    parts = [g[(g["label"] == a) & (g["features"] == b)].assign(row=f"{labels[a]}: {sets[b]}")
+             for a in labels for b in sets]
+    return _wide(pd.concat(parts), "row", "learner")
+
+
 def decomposition_section(r: dict) -> str:
     lost = pd.DataFrame(r["skill_lost"])
     share = pd.DataFrame({"Share of skill above chance that is lost": with_interval(lost, 2).to_numpy()},
@@ -96,6 +106,9 @@ def decomposition_section(r: dict) -> str:
                                  index=[x["step"] for x in r["boosting_lead"]]), "Step"),
            "The same under walk-forward, by test year:", _by_year(r["boosting_lead_by_year"])]
           if "boosting_lead" in r else []),
+        "Every combination of features and label, random split, ROC AUC. The recipe's columns are not the "
+        "study's features, so compare the first two rows of each label to see what reading late adds:",
+        markdown(_grid(r["grid"]).rename(columns=heads), "Label and features"),
         "Controls, as differences in ROC AUC:",
         markdown(_wide(r["controls"], "difference", "learner").rename(columns=heads), "Difference"),
         "Average ROC AUC lost to each fix over every order of applying them (Shapley values; negative means "
@@ -364,6 +377,31 @@ def challenger_section(r: dict) -> str:
         "Mean average precision of the three years, over five random seeds:", markdown(seeds, "Model")])
 
 
+def records_section(r: dict) -> str:
+    """Both learners inside each record group, then each test year on its own."""
+    names = {"everyone": "Everyone"} | GROUP_NAMES
+    out = ["## Records on file at the time (both models, after the sealed test)", _source(r),
+           "The three groups fixed in the evaluation plan. Compare ROC AUC between groups; average precision "
+           "moves with the share that had an event, given in the last column."]
+    heads = {"development": "Development folds, mean of 2007 to 2009. The models of the ladder above, fitted "
+                            "again with the same scores:",
+             "sealed": "Sealed year 2010. Re-slice of the sealed run, no refit:"}
+    for key, head in heads.items():
+        d = pd.DataFrame(r[key]["scores"])
+        d["row"] = [f"{names[x.group]} (n = {x.n:,}): {MODELS[x.model].lower()}" for x in
+                    d[["group", "n", "model"]].itertuples()]
+        gap = pd.DataFrame(r[key]["gaps"]).rename(columns={"gap": "estimate"})
+        gap["group"], gap["model"] = gap["group"].map(GROUP_NAMES), gap["model"].map(MODELS)
+        table = _wide(d, "row", "metric")[["roc_auc", "average_precision", "top_decile_lift", "base_rate"]]
+        out += [head, markdown(table.rename(columns=METRICS), "Record group and model"),
+                "ROC AUC of each group minus that of everyone:",
+                markdown(_wide(gap, "group", "model"), "Record group")]
+    y = pd.DataFrame(r["by_year"])
+    y["model"] = y["model"].map(MODELS)
+    return "\n\n".join([*out, "ROC AUC of the tuned models in each test year (2010 is the sealed test), from "
+                        "`ladder.json` and `sealed_test.json`:", markdown(_wide(y, "year", "model"), "Year")])
+
+
 def base_rate_section(r: dict) -> str:
     d = pd.DataFrame(r["by_stage"]).dropna(subset="rate")
     counts = d["rows"].map(" ({:,} company-years, ".format) + d["companies"].map("{:,} companies)".format)
@@ -396,7 +434,8 @@ def build(results: Path) -> str:
                           "ladder": ladder_section, "calibration": calibration_section,
                           "analysis": robustness_section, "base_rates": base_rate_section,
                           "followup": followup_section, "flat_check": flat_section,
-                          "challengers": challenger_section, "then_and_now": then_section}.items():
+                          "challengers": challenger_section, "record_groups": records_section,
+                          "then_and_now": then_section}.items():
         if (r := load(name)) is not None:
             parts.append(section(r))
             if name == "sealed_test" and load("decomposition"):

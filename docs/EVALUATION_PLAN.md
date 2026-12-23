@@ -223,3 +223,15 @@ Written here before either model was run on real data.
   95% interval of the paired difference is above zero. The same against gradient boosting is reported too. That
   makes four comparisons, so an interval that only just clears zero is weak evidence.
 - **Also reported:** each year, ROC AUC, Brier score, and the spread over five random seeds.
+
+### 2026-12-23: after a further review (an addition, not a change)
+
+Written after the numbers below had been read. The target, horizon, population, splits, headline metric, model and sealed
+result are unchanged.
+
+- **Boosting beside logistic regression in the three record groups.** The check above was planned for the predictions in
+  general, but had been reported for *the* model only. The development models are fitted again and must give the scores in
+  `ladder.json`. The 2010 groups are a re-slice of the sealed run, no refit.
+- **The 0.78 line does not apply to a group.** It was set for three scores on all companies. Tuned boosting scores 0.784
+  on the 2010 companies with all rounds on file. That does not cross the line, and is stated on the result page.
+- **ROC AUC by test year,** read from `ladder.json` and `sealed_test.json`.
