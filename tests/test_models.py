@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from sklearn.linear_model import LogisticRegression
 
+from startup_outcomes import models
 from startup_outcomes.models import logistic, regularisation
 
 
@@ -18,6 +19,20 @@ def test_the_renamed_penalty_gives_the_same_coefficients_as_plain_c(C):
         plain = LogisticRegression(max_iter=2000, C=C).fit(X, y)
     np.testing.assert_array_equal(ours.coef_, plain.coef_)
     np.testing.assert_array_equal(ours.intercept_, plain.intercept_)
+
+
+def test_the_new_name_is_used_where_it_exists_and_only_there(monkeypatch):
+    """Both branches, whichever version is installed: `alpha` is 1/C, from scikit-learn 1.10 on."""
+    class New:
+        def __init__(self, *, alpha=1.0, C="deprecated"): ...
+
+    class Old:
+        def __init__(self, *, C=1.0): ...
+
+    monkeypatch.setattr(models, "LogisticRegression", New)
+    assert models.regularisation(0.1) == {"alpha": pytest.approx(10.0)}
+    monkeypatch.setattr(models, "LogisticRegression", Old)
+    assert models.regularisation(0.1) == {"C": 0.1}
 
 
 def test_the_logistic_rung_uses_the_penalty_it_was_given():

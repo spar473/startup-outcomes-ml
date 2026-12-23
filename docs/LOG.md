@@ -274,8 +274,9 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   claims no leak size.
 - **One point of the review did not hold, and is not on the pages.** It read 0.744 (last leaky step) against 0.734
   (sealed) as a sign that simple models barely use the leaked columns. At that step the features are already as of the
-  cutoff, so it says nothing about those columns. On the 24-month label they lift logistic regression from 0.747 to 0.856.
-  Only on the recipe's own label is the leak a boosting story (0.757 to 0.794, against 0.704 to 0.667). The page says so.
+  cutoff, so it says nothing about those columns. Reading the same features at the end of the data lifts logistic regression
+  from 0.747 to 0.867 on the 24-month label. Only on the recipe's own label is the leak a boosting story (0.757 to 0.832,
+  against 0.704 to 0.709). The page says so.
 - **Records on file, both models** (notebook 13, new). The tuned development predictions had never been saved, so the
   ladder's models were fitted again on the development folds and gave the scores in `ladder.json`. The 2010 groups are a
   **re-slice of the sealed run, no refit**. With the company and all its rounds on file, ROC AUC against everyone is
@@ -291,3 +292,14 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   boosting moves by up to 0.0007 average precision, which is not caused by the helper. Committed numbers stay on 1.9.0.
 - **Notebooks run again:** 03 and 13 in full; 07 only showed the recorded result (`sealed_test.json` is byte for byte the
   same). 04 was not touched.
+
+### 23 December, evening: eighth review, of these fixes, read at 0cf51ce
+- **Verdict:** PASS WITH NOTES. The reviewer recomputed the 2010 record groups from the saved predictions with their own
+  code, matched the file to its hash, and found no wrong figure, no refit on the sealed year and no weakened test.
+- **A mistake of mine, fixed.** Commit 0cf51ce said that reading the features late *lowers* logistic regression from 0.704
+  to 0.667 on the recipe's label. Those two scores also use different columns. With the same columns it goes from 0.704 to
+  0.709 (+0.005, -0.000 to 0.010). `RESULTS.md` now shows the whole random-split grid.
+- **Also fixed:** "flattered" now says probably; the base rates of the survivorship example are back; the year bullet names
+  training size; "records were complete" became "funding rounds were already on file". New tests reach the `alpha` branch on
+  any version and tie boosting to the earlier results.
+- **Left as is:** the page is longer than before (the new table and the plain summary).

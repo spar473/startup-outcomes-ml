@@ -141,6 +141,17 @@ The same under walk-forward, by test year:
 | 2009 | -0.016 (-0.026 to -0.006) | -0.002 (-0.008 to 0.004) |
 | Mean | -0.021 (-0.029 to -0.012) | -0.015 (-0.020 to -0.009) |
 
+Every combination of features and label, random split, ROC AUC. The recipe's columns are not the study's features, so compare the first two rows of each label to see what reading late adds:
+
+| Label and features | Gradient boosting | Logistic regression |
+| --- | ---: | ---: |
+| Final status: features at the cutoff | 0.757 (0.745 to 0.768) | 0.704 (0.689 to 0.716) |
+| Final status: same features, read at the end | 0.832 (0.821 to 0.842) | 0.709 (0.695 to 0.722) |
+| Final status: the recipe's columns, read at the end | 0.794 (0.783 to 0.806) | 0.667 (0.653 to 0.681) |
+| 24 months: features at the cutoff | 0.765 (0.756 to 0.773) | 0.747 (0.738 to 0.755) |
+| 24 months: same features, read at the end | 0.907 (0.902 to 0.912) | 0.867 (0.861 to 0.873) |
+| 24 months: the recipe's columns, read at the end | 0.874 (0.868 to 0.880) | 0.856 (0.849 to 0.863) |
+
 Controls, as differences in ROC AUC:
 
 | Difference | Gradient boosting | Logistic regression |

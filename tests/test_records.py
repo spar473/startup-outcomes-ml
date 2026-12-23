@@ -1,4 +1,4 @@
-"""The record groups of notebook 13 must agree with the results they re-slice, and must not touch a model."""
+"""The record groups of notebook 13 must agree with the results they re-slice."""
 
 import json
 
@@ -53,6 +53,18 @@ def test_the_committed_re_slice_agrees_with_the_earlier_results(part, source, ke
     assert len(both) == 9
     for c in ("estimate", "lo", "hi", "n", "positives"):
         assert both[f"{c}_ours"].to_numpy() == pytest.approx(both[c].to_numpy(), abs=1e-9)
+
+
+@pytest.mark.parametrize("part, source", [("development", "ladder"), ("sealed", "sealed_test")])
+def test_everyone_scores_as_in_the_run_that_made_the_predictions(part, source):
+    """Both learners, boosting included."""
+    before = pd.DataFrame(_load(source)["metrics"])
+    before = before[before["fold"] == "mean"] if "fold" in before else before
+    ours = pd.DataFrame(_load("record_groups")[part]["scores"]).query("group == 'everyone'")
+    both = ours.merge(before, on=["model", "metric"], suffixes=("", "_before"))
+    assert len(both) == len(records.LEARNERS) * len(records.SHOWN)
+    for c in ("estimate", "lo", "hi"):
+        assert both[c].to_numpy() == pytest.approx(both[f"{c}_before"].to_numpy(), abs=1e-9)
 
 
 def test_the_scores_by_year_are_read_from_the_saved_results():
