@@ -37,7 +37,10 @@ def catboost(numeric, categorical, seed: int = SEED, **params):
 
 
 def tabicl(numeric, categorical, seed: int = SEED):
-    """Pretrained: `fit` stores the training rows, and `predict` reads them as context."""
+    """Pretrained: `fit` stores the training rows, and `predict` reads them as context.
+
+    On its defaults a missing number becomes the training mean, without the flag that logistic
+    regression gets."""
     # Said once here instead of on every call: sector and country reach the model as plain numbers, one per
     # name. TabICL warns that columns with more than 40 names may do better with another encoding.
     warnings.filterwarnings("ignore", message=".*cardinality above 40.*")
@@ -105,8 +108,11 @@ def compare(preds: pd.DataFrame, names, n_boot: int = N_BOOT) -> dict:
 def clearly_better(result: dict, model: str, than: str = "logistic") -> bool:
     """The rule in the plan: the interval of the mean difference in average precision is above zero."""
     d = pd.DataFrame(result["leads"])
-    d = d[(d["model"] == model) & (d["than"] == than) & (d["fold"] == "Mean")]
-    return bool((d.loc[d["metric"] == "average_precision", "lo"] > 0).all())
+    d = d[(d["model"] == model) & (d["than"] == than) & (d["fold"] == "Mean")
+          & (d["metric"] == "average_precision")]
+    if len(d) != 1:
+        raise KeyError(f"No single comparison of {model} with {than}")
+    return bool(d["lo"].iloc[0] > 0)
 
 
 def used(names) -> dict[str, str]:

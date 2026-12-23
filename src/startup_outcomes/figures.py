@@ -586,5 +586,6 @@ def challengers(result: dict, dataset_id: str, title: str, n_rows: int):
     ax.grid(axis="x", visible=False)
     ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=3, fontsize=9, handletextpad=0.2)
     viz.titled(fig, title, dataset_id, f"Development folds, {n_rows:,} test rows. Green line: logistic "
-               "regression. Lines: 95% intervals of the paired difference, over companies.")
+               "regression. Lines: 95% intervals of the paired difference, over companies. "
+               "New models: the first of five seeds.")
     return fig

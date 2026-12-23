@@ -18,15 +18,17 @@ class Spy:
     fitted, scored = [], []
 
     def __init__(self, numeric, categorical, seed=0, **params):
-        pass
+        self.seed = seed
 
     def fit(self, X, y):
+        assert list(X) == [*FINAL_NUMERIC, *FINAL_CATEGORICAL]  # nothing else, above all not the label
         Spy.fitted.append(X.index)
         return self
 
     def predict_proba(self, X):
+        assert list(X) == [*FINAL_NUMERIC, *FINAL_CATEGORICAL]
         Spy.scored.append(X.index)
-        return np.full((len(X), 2), 0.5)
+        return np.full((len(X), 2), self.seed / 10)
 
 
 def test_models_train_on_the_past_only_and_never_see_the_sealed_year(setup):
@@ -40,6 +42,19 @@ def test_models_train_on_the_past_only_and_never_see_the_sealed_year(setup):
         assert set(data.loc[scored, "cutoff"]) == {fold.test_cutoff}
         assert max(fold.train_cutoffs) + pd.DateOffset(months=24) <= fold.test_cutoff
         assert fold.test_cutoff < SEALED_CUTOFF
+
+
+def test_the_first_seed_is_the_one_reported(setup):
+    folds, data = setup
+    preds, _, spread = ch.predictions(data, folds, FINAL_NUMERIC, FINAL_CATEGORICAL, ["tabicl"],
+                                      seeds=(1, 2, 3), makers={"tabicl": Spy})
+    assert (preds["tabicl"] == 0.1).all()
+    assert spread["seed"].tolist() == [1, 2, 3]
+
+
+def test_the_settings_are_those_in_the_plan():
+    assert ch.SEARCH_SPACE == {"catboost": {"depth": [4, 6], "iterations": [300, 1000]}}
+    assert len(ch.SEEDS) == 5 and ch.CHECKPOINT == "tabicl-classifier-v2-20260212.ckpt"
 
 
 def test_real_data_needs_both_models_and_synthetic_data_needs_none(monkeypatch):
@@ -60,6 +75,8 @@ def test_better_needs_an_interval_above_zero():
     r = ch.compare(frame, ["catboost", "tabicl"], n_boot=200)
     assert not ch.clearly_better(r, "catboost")
     assert ch.clearly_better(r, "tabicl") and ch.clearly_better(r, "tabicl", "boosting")
+    with pytest.raises(KeyError):
+        ch.clearly_better(r, "a misspelled name")
 
 
 def test_catboost_scores_every_test_row_and_is_tuned_only_with_an_inner_fold(setup):
