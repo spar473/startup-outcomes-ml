@@ -73,7 +73,7 @@ Drop from the leaky replication (boosting, 0.806). **This is not a clean size of
 
 ## Leakage decomposition
 
-*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 3c4e2fa; 2026-12-23.*
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/03_leakage_decomposition.ipynb`; commit 7722b5e; 2026-12-23.*
 
 The rows above the last one are **leaky**: they are explained, never claimed. ROC AUC.
 
@@ -502,6 +502,63 @@ Mean average precision of the three years, over five random seeds:
 | --- | ---: | ---: | ---: | ---: |
 | CatBoost | 0.544 | 0.545 | 0.544 | 0.546 |
 | TabICLv2 | 0.559 | 0.555 | 0.551 | 0.559 |
+
+## Records on file at the time (both models, after the sealed test)
+
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/13_records_and_years.ipynb`; commit 7722b5e; 2026-12-23.*
+
+The three groups fixed in the evaluation plan. Compare ROC AUC between groups; average precision moves with the share that had an event, given in the last column.
+
+Development folds, mean of 2007 to 2009. The models of the ladder above, fitted again with the same scores:
+
+| Record group and model | ROC AUC | Average precision | Top-decile lift | Base rate |
+| --- | ---: | ---: | ---: | ---: |
+| Everyone (n = 23,572): logistic regression | 0.715 (0.706 to 0.724) | 0.552 (0.538 to 0.568) | 1.940 (1.869 to 2.007) | 0.340 (0.332 to 0.349) |
+| Everyone (n = 23,572): gradient boosting | 0.705 (0.696 to 0.713) | 0.542 (0.527 to 0.557) | 1.928 (1.858 to 1.995) | 0.340 (0.332 to 0.349) |
+| Added to Crunchbase after the cutoff (n = 13,566): logistic regression | 0.706 (0.693 to 0.718) | 0.500 (0.480 to 0.521) | 2.089 (1.989 to 2.196) | 0.293 (0.283 to 0.303) |
+| Added to Crunchbase after the cutoff (n = 13,566): gradient boosting | 0.693 (0.682 to 0.705) | 0.482 (0.463 to 0.502) | 2.007 (1.905 to 2.108) | 0.293 (0.283 to 0.303) |
+| Company on file at the cutoff (n = 10,006): logistic regression | 0.688 (0.671 to 0.705) | 0.601 (0.579 to 0.627) | 1.624 (1.523 to 1.709) | 0.428 (0.413 to 0.444) |
+| Company on file at the cutoff (n = 10,006): gradient boosting | 0.684 (0.667 to 0.700) | 0.604 (0.583 to 0.630) | 1.654 (1.563 to 1.758) | 0.428 (0.413 to 0.444) |
+| Company and all its rounds on file (n = 7,473): logistic regression | 0.699 (0.679 to 0.721) | 0.588 (0.563 to 0.620) | 1.792 (1.668 to 1.911) | 0.398 (0.379 to 0.417) |
+| Company and all its rounds on file (n = 7,473): gradient boosting | 0.697 (0.678 to 0.717) | 0.592 (0.566 to 0.624) | 1.739 (1.618 to 1.868) | 0.398 (0.379 to 0.417) |
+
+ROC AUC of each group minus that of everyone:
+
+| Record group | Logistic regression | Gradient boosting |
+| --- | ---: | ---: |
+| Added to Crunchbase after the cutoff | -0.010 (-0.017 to -0.002) | -0.012 (-0.019 to -0.004) |
+| Company on file at the cutoff | -0.027 (-0.043 to -0.012) | -0.022 (-0.037 to -0.007) |
+| Company and all its rounds on file | -0.016 (-0.035 to 0.002) | -0.008 (-0.028 to 0.011) |
+
+Sealed year 2010. Re-slice of the sealed run, no refit:
+
+| Record group and model | ROC AUC | Average precision | Top-decile lift | Base rate |
+| --- | ---: | ---: | ---: | ---: |
+| Everyone (n = 13,039): logistic regression | 0.741 (0.732 to 0.749) | 0.584 (0.567 to 0.599) | 2.176 (2.097 to 2.262) | 0.328 (0.320 to 0.336) |
+| Everyone (n = 13,039): gradient boosting | 0.762 (0.753 to 0.770) | 0.606 (0.589 to 0.622) | 2.212 (2.131 to 2.286) | 0.328 (0.320 to 0.336) |
+| Added to Crunchbase after the cutoff (n = 1,789): logistic regression | 0.668 (0.642 to 0.693) | 0.530 (0.491 to 0.571) | 1.569 (1.408 to 1.760) | 0.380 (0.358 to 0.404) |
+| Added to Crunchbase after the cutoff (n = 1,789): gradient boosting | 0.698 (0.673 to 0.723) | 0.566 (0.528 to 0.609) | 1.732 (1.578 to 1.935) | 0.380 (0.358 to 0.404) |
+| Company on file at the cutoff (n = 11,250): logistic regression | 0.761 (0.751 to 0.770) | 0.597 (0.580 to 0.616) | 2.252 (2.173 to 2.344) | 0.320 (0.310 to 0.329) |
+| Company on file at the cutoff (n = 11,250): gradient boosting | 0.778 (0.769 to 0.787) | 0.618 (0.601 to 0.635) | 2.271 (2.198 to 2.370) | 0.320 (0.310 to 0.329) |
+| Company and all its rounds on file (n = 10,254): logistic regression | 0.766 (0.756 to 0.776) | 0.584 (0.564 to 0.602) | 2.409 (2.310 to 2.511) | 0.297 (0.288 to 0.306) |
+| Company and all its rounds on file (n = 10,254): gradient boosting | 0.784 (0.774 to 0.794) | 0.609 (0.589 to 0.627) | 2.448 (2.359 to 2.549) | 0.297 (0.288 to 0.306) |
+
+ROC AUC of each group minus that of everyone:
+
+| Record group | Logistic regression | Gradient boosting |
+| --- | ---: | ---: |
+| Added to Crunchbase after the cutoff | -0.073 (-0.097 to -0.049) | -0.064 (-0.087 to -0.041) |
+| Company on file at the cutoff | 0.020 (0.016 to 0.024) | 0.016 (0.012 to 0.020) |
+| Company and all its rounds on file | 0.026 (0.020 to 0.032) | 0.022 (0.017 to 0.027) |
+
+ROC AUC of the tuned models in each test year (2010 is the sealed test), from `ladder.json` and `sealed_test.json`:
+
+| Year | Logistic regression | Gradient boosting |
+| --- | ---: | ---: |
+| 2007 | 0.709 (0.695 to 0.723) | 0.682 (0.667 to 0.696) |
+| 2008 | 0.708 (0.695 to 0.720) | 0.698 (0.685 to 0.710) |
+| 2009 | 0.729 (0.718 to 0.739) | 0.735 (0.724 to 0.745) |
+| 2010 | 0.741 (0.732 to 0.749) | 0.762 (0.753 to 0.770) |
 
 ## Then and now (descriptive only)
 

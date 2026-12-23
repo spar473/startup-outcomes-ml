@@ -265,3 +265,29 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 ### 23 December, later: last open question answered
 - The owner confirmed the source page of `crunchbase_flat` (Kaggle, arindam235/startup-investments-crunchbase). Its CC0
   label stays "unconfirmed". No result changes.
+
+### 23 December, evening: fixes after an outside review
+- **Branch** `fix/review-2026-12-23`, code commit 7722b5e. **Dataset:** `crunchbase2013`. Target, horizon, population,
+  splits, headline metric, model, tests, seeds and the sealed result are unchanged.
+- **Headline.** README and result page now lead with the same-question loss (boosting 49%, 46% to 51%; logistic regression
+  42%, 40% to 44%). "0.806 against 0.693 and 0.752" comes second, marked as different questions, and the figure's title
+  claims no leak size.
+- **One point of the review did not hold, and is not on the pages.** It read 0.744 (last leaky step) against 0.734
+  (sealed) as a sign that simple models barely use the leaked columns. At that step the features are already as of the
+  cutoff, so it says nothing about those columns. On the 24-month label they lift logistic regression from 0.747 to 0.856.
+  Only on the recipe's own label is the leak a boosting story (0.757 to 0.794, against 0.704 to 0.667). The page says so.
+- **Records on file, both models** (notebook 13, new). The tuned development predictions had never been saved, so the
+  ladder's models were fitted again on the development folds and gave the scores in `ladder.json`. The 2010 groups are a
+  **re-slice of the sealed run, no refit**. With the company and all its rounds on file, ROC AUC against everyone is
+  -0.016 (-0.035 to 0.002) for logistic regression and -0.008 (-0.028 to 0.011) for boosting on 2007 to 2009, and +0.026
+  and +0.022 on 2010. So the earlier headline is flattered, not clearly, and the sealed one is not.
+- **0.784.** Tuned boosting on the 2010 companies with all rounds on file scores above the plan's 0.78. The line was set
+  for three scores on all companies, so it was not crossed; the page and the plan say this openly.
+- **Years.** Tuned models by test year are on the page, with a figure. The review compared an untuned boosting score with a
+  tuned logistic one; the page compares tuned with tuned.
+- **scikit-learn 1.10** renames `C` to `alpha` = 1/C. One helper in `models.py` handles both; `ladder.py` already goes
+  through it, so it needed no change. On 1.9.0 the ladder gives `ladder.json` exactly, and `decompose` gives every number
+  of `decomposition.json` exactly. On 1.10.0 logistic regression and the hazard model score the same to six decimals;
+  boosting moves by up to 0.0007 average precision, which is not caused by the helper. Committed numbers stay on 1.9.0.
+- **Notebooks run again:** 03 and 13 in full; 07 only showed the recorded result (`sealed_test.json` is byte for byte the
+  same). 04 was not touched.

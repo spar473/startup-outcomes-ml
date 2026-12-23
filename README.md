@@ -5,11 +5,12 @@ was known at the time?
 
 ![Leaky and honest scores for two models](docs/figures/07_decomposition_with_sealed.png)
 
-**The usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013. Tested honestly, the same model
-scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year.** On the same companies, boosting loses 35%
-of its apparent skill above chance when judged on the recipe's own question, and 49% on this study's 24-month
-question, the harsher one. Logistic regression loses nothing on
-the first and 42% on the second. What is left mostly predicts the next funding round. It is much weaker on exits.
+**Asked the same 24-month question on the same companies, boosting loses 49% (46% to 51%) of its apparent skill above
+chance once it may use only the past, and logistic regression loses 42% (40% to 44%).** The figure compares different
+questions: the usual public-notebook recipe scores a ROC AUC of 0.806 on Crunchbase 2013, and the same model tested
+honestly scores 0.693 on 2007 to 2009 and 0.752 on a sealed test year. The 24-month question is the harsher one; judged
+on the recipe's own question, boosting loses 35% and logistic regression nothing. What is left mostly predicts the next
+funding round. It is much weaker on exits.
 
 **Start here:** [the one-page result](docs/RESULT.md).
 
@@ -48,7 +49,8 @@ removes one habit at a time, and shows what is left.
 The notebooks in [`notebooks/`](notebooks) run in order and show aggregates only:
 registry and audit (01), naive replication (02), leakage decomposition (03), model ladder (04), calibration
 (05), error analysis (06), sealed test (07), base rates (08), a second Crunchbase export (09), recent AI
-rounds (10), follow-up questions asked after the sealed test (11), and two newer models (12).
+rounds (10), follow-up questions asked after the sealed test (11), two newer models (12), and scores by what was on
+file and by year (13).
 
 ## Run it
 
@@ -91,7 +93,7 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 | `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
 | `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |
 | `src/startup_outcomes/base_rates.py`, `flat.py`, `then_and_now.py` | Base rates and the two outside checks |
-| `src/startup_outcomes/followup.py`, `controls.py` | Questions asked after the sealed test, and two leak controls |
+| `src/startup_outcomes/followup.py`, `controls.py`, `records.py` | Questions asked after the sealed test, two leak controls, and scores by what was on file |
 | `src/startup_outcomes/figures.py`, `viz.py`, `report.py`, `html_report.py` | Figures and the generated pages |
 
 ## Limits

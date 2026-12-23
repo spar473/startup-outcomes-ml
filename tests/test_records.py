@@ -1,5 +1,8 @@
 """The record groups of notebook 13 must agree with the results they re-slice, and must not touch a model."""
 
+import json
+
+import pandas as pd
 import pytest
 
 from startup_outcomes import records
@@ -7,6 +10,13 @@ from startup_outcomes.analysis import GROUP_NAMES, record_group
 from startup_outcomes.decompose import development_folds
 from startup_outcomes.evaluate import panel
 from startup_outcomes.ladder import ladder_predictions
+from startup_outcomes.registry import REPO
+
+RESULTS = REPO / "docs" / "results"
+
+
+def _load(name):
+    return json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -32,3 +42,21 @@ def test_the_gap_is_the_group_minus_everyone(scored):
     auc = r["scores"].query("metric == 'roc_auc'").set_index(["group", "model"])["estimate"]
     for g in r["gaps"].itertuples():
         assert g.gap == pytest.approx(auc[g.group, g.model] - auc["everyone", g.model])
+
+
+@pytest.mark.parametrize("part, source, key", [("development", "analysis", "records"),
+                                               ("sealed", "sealed_test", "record_groups")])
+def test_the_committed_re_slice_agrees_with_the_earlier_results(part, source, key):
+    """Logistic regression was scored in these groups before: in notebook 6 and in the sealed run itself."""
+    ours = pd.DataFrame(_load("record_groups")[part]["scores"]).query("model == 'logistic'")
+    both = pd.DataFrame(_load(source)[key]).merge(ours, on=["group", "metric"], suffixes=("", "_ours"))
+    assert len(both) == 9
+    for c in ("estimate", "lo", "hi", "n", "positives"):
+        assert both[f"{c}_ours"].to_numpy() == pytest.approx(both[c].to_numpy(), abs=1e-9)
+
+
+def test_the_scores_by_year_are_read_from_the_saved_results():
+    y = pd.DataFrame(_load("record_groups")["by_year"])
+    again = records.scores_by_year(_load("ladder"), _load("sealed_test"))
+    pd.testing.assert_frame_equal(y, again)
+    assert list(y.loc[y["sealed"], "year"].unique()) == ["2010"]

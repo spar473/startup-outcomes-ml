@@ -1,0 +1,831 @@
+{
+ "provenance": {
+  "datasets": {
+   "crunchbase2013": "e29f66a87702"
+  },
+  "commit": "7722b5e",
+  "date": "2026-12-23",
+  "synthetic": false,
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0"
+  },
+  "source": "notebooks/13_records_and_years.ipynb"
+ },
+ "development": {
+  "scores": [
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5520644381,
+    "lo": 0.5376926704,
+    "hi": 0.5679890317,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.5415068503,
+    "lo": 0.5269844101,
+    "hi": 0.5568558007,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.7153164708,
+    "lo": 0.7056974789,
+    "hi": 0.7241311862,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.7050458184,
+    "lo": 0.6958398086,
+    "hi": 0.7134787964,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 1.9397730989,
+    "lo": 1.8690558329,
+    "hi": 2.007247942,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 1.9279524193,
+    "lo": 1.8578137747,
+    "hi": 1.9945765371,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.3400898623,
+    "lo": 0.3320648545,
+    "hi": 0.348860857,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.3400898623,
+    "lo": 0.3320648545,
+    "hi": 0.348860857,
+    "group": "everyone",
+    "n": 23572,
+    "positives": 7962
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.4999007566,
+    "lo": 0.4804381545,
+    "hi": 0.520627237,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.482140724,
+    "lo": 0.4631344307,
+    "hi": 0.5016829128,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.7055712891,
+    "lo": 0.6931195162,
+    "hi": 0.7182080545,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.6934111324,
+    "lo": 0.6819574233,
+    "hi": 0.7053916605,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 2.0891841633,
+    "lo": 1.9885021488,
+    "hi": 2.1957133278,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 2.0070335181,
+    "lo": 1.9046089005,
+    "hi": 2.1075066306,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.2927885988,
+    "lo": 0.2831859424,
+    "hi": 0.3028866678,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.2927885988,
+    "lo": 0.2831859424,
+    "hi": 0.3028866678,
+    "group": "added_later",
+    "n": 13566,
+    "positives": 4050
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.6008216675,
+    "lo": 0.5789335357,
+    "hi": 0.627043453,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.6039323772,
+    "lo": 0.5826946255,
+    "hi": 0.6296955843,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.6881058966,
+    "lo": 0.670596686,
+    "hi": 0.7053974355,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.6835224628,
+    "lo": 0.6673992615,
+    "hi": 0.7003443179,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 1.6235034148,
+    "lo": 1.5234323106,
+    "hi": 1.7094655378,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 1.6537600508,
+    "lo": 1.5633957582,
+    "hi": 1.7575875868,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.4283790079,
+    "lo": 0.4131919977,
+    "hi": 0.4444939776,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.4283790079,
+    "lo": 0.4131919977,
+    "hi": 0.4444939776,
+    "group": "on_file",
+    "n": 10006,
+    "positives": 3912
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5884119259,
+    "lo": 0.5626550656,
+    "hi": 0.6195022813,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.5919828555,
+    "lo": 0.5659258987,
+    "hi": 0.6240344868,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.699165162,
+    "lo": 0.6787696012,
+    "hi": 0.7205829433,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.6970324909,
+    "lo": 0.6782422161,
+    "hi": 0.7173800713,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 1.7916539445,
+    "lo": 1.6675933075,
+    "hi": 1.9106017368,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 1.7388416337,
+    "lo": 1.6181041708,
+    "hi": 1.8681160485,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.3984147811,
+    "lo": 0.3790706168,
+    "hi": 0.4172847264,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.3984147811,
+    "lo": 0.3790706168,
+    "hi": 0.4172847264,
+    "group": "all_on_file",
+    "n": 7473,
+    "positives": 2638
+   }
+  ],
+  "gaps": [
+   {
+    "group": "added_later",
+    "metric": "roc_auc",
+    "gap": -0.0097451817,
+    "lo": -0.0173727324,
+    "hi": -0.002289234,
+    "model": "logistic"
+   },
+   {
+    "group": "on_file",
+    "metric": "roc_auc",
+    "gap": -0.0272105742,
+    "lo": -0.0431457819,
+    "hi": -0.0116806681,
+    "model": "logistic"
+   },
+   {
+    "group": "all_on_file",
+    "metric": "roc_auc",
+    "gap": -0.0161513088,
+    "lo": -0.0352577735,
+    "hi": 0.0024052639,
+    "model": "logistic"
+   },
+   {
+    "group": "added_later",
+    "metric": "roc_auc",
+    "gap": -0.011634686,
+    "lo": -0.0193116948,
+    "hi": -0.0043514913,
+    "model": "boosting"
+   },
+   {
+    "group": "on_file",
+    "metric": "roc_auc",
+    "gap": -0.0215233557,
+    "lo": -0.0374542572,
+    "hi": -0.0067051312,
+    "model": "boosting"
+   },
+   {
+    "group": "all_on_file",
+    "metric": "roc_auc",
+    "gap": -0.0080133275,
+    "lo": -0.0281962436,
+    "hi": 0.0107097807,
+    "model": "boosting"
+   }
+  ]
+ },
+ "sealed": {
+  "scores": [
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5835654368,
+    "lo": 0.5667189787,
+    "hi": 0.5992376012,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.6059648772,
+    "lo": 0.589398091,
+    "hi": 0.621645272,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.7406850941,
+    "lo": 0.7320241563,
+    "hi": 0.7491245143,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.7623611217,
+    "lo": 0.7534591581,
+    "hi": 0.7702780398,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 2.1764320949,
+    "lo": 2.0965947684,
+    "hi": 2.2615729405,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 2.2115358384,
+    "lo": 2.1306359875,
+    "hi": 2.286496141,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.3279392591,
+    "lo": 0.319731191,
+    "hi": 0.3358386379,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.3279392591,
+    "lo": 0.319731191,
+    "hi": 0.3358386379,
+    "group": "everyone",
+    "n": 13039,
+    "positives": 4276
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5295656643,
+    "lo": 0.4912021486,
+    "hi": 0.5707494828,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.5660768277,
+    "lo": 0.5278648143,
+    "hi": 0.6090510868,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.6679231514,
+    "lo": 0.6424206881,
+    "hi": 0.6928700141,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.6983315421,
+    "lo": 0.673386135,
+    "hi": 0.7228868814,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 1.5690125929,
+    "lo": 1.4079548929,
+    "hi": 1.7600289627,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 1.7318346544,
+    "lo": 1.5777268116,
+    "hi": 1.9345583243,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.3795416434,
+    "lo": 0.3582867524,
+    "hi": 0.4035774176,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.3795416434,
+    "lo": 0.3582867524,
+    "hi": 0.4035774176,
+    "group": "added_later",
+    "n": 1789,
+    "positives": 679
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5973095643,
+    "lo": 0.5800572246,
+    "hi": 0.6156544545,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.6180285029,
+    "lo": 0.600825981,
+    "hi": 0.6351942435,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.7606225457,
+    "lo": 0.750884642,
+    "hi": 0.7702266251,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.7781874176,
+    "lo": 0.7694167475,
+    "hi": 0.7872313438,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 2.2518765638,
+    "lo": 2.1730521799,
+    "hi": 2.343504022,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 2.2713372255,
+    "lo": 2.1979391974,
+    "hi": 2.3698587405,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.3197333333,
+    "lo": 0.3103111111,
+    "hi": 0.3291555556,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.3197333333,
+    "lo": 0.3103111111,
+    "hi": 0.3291555556,
+    "group": "on_file",
+    "n": 11250,
+    "positives": 3597
+   },
+   {
+    "model": "logistic",
+    "metric": "average_precision",
+    "estimate": 0.5841718126,
+    "lo": 0.5641699022,
+    "hi": 0.6017046577,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "boosting",
+    "metric": "average_precision",
+    "estimate": 0.6085994789,
+    "lo": 0.5893553351,
+    "hi": 0.6271104505,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "logistic",
+    "metric": "roc_auc",
+    "estimate": 0.76635521,
+    "lo": 0.7556003143,
+    "hi": 0.7763694773,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "boosting",
+    "metric": "roc_auc",
+    "estimate": 0.7839799811,
+    "lo": 0.7743988041,
+    "hi": 0.7936381327,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "logistic",
+    "metric": "top_decile_lift",
+    "estimate": 2.4090762435,
+    "lo": 2.3097179232,
+    "hi": 2.5111322522,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "boosting",
+    "metric": "top_decile_lift",
+    "estimate": 2.4484616862,
+    "lo": 2.3587916505,
+    "hi": 2.5491940132,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "logistic",
+    "metric": "base_rate",
+    "estimate": 0.2972498537,
+    "lo": 0.2881802224,
+    "hi": 0.3061244392,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   },
+   {
+    "model": "boosting",
+    "metric": "base_rate",
+    "estimate": 0.2972498537,
+    "lo": 0.2881802224,
+    "hi": 0.3061244392,
+    "group": "all_on_file",
+    "n": 10254,
+    "positives": 3048
+   }
+  ],
+  "gaps": [
+   {
+    "group": "added_later",
+    "metric": "roc_auc",
+    "gap": -0.0727619427,
+    "lo": -0.096629066,
+    "hi": -0.0493905749,
+    "model": "logistic"
+   },
+   {
+    "group": "on_file",
+    "metric": "roc_auc",
+    "gap": 0.0199374516,
+    "lo": 0.0155316975,
+    "hi": 0.0242645227,
+    "model": "logistic"
+   },
+   {
+    "group": "all_on_file",
+    "metric": "roc_auc",
+    "gap": 0.0256701158,
+    "lo": 0.0199302193,
+    "hi": 0.0316008216,
+    "model": "logistic"
+   },
+   {
+    "group": "added_later",
+    "metric": "roc_auc",
+    "gap": -0.0640295796,
+    "lo": -0.0870141458,
+    "hi": -0.0411815943,
+    "model": "boosting"
+   },
+   {
+    "group": "on_file",
+    "metric": "roc_auc",
+    "gap": 0.0158262959,
+    "lo": 0.0119561183,
+    "hi": 0.0197495446,
+    "model": "boosting"
+   },
+   {
+    "group": "all_on_file",
+    "metric": "roc_auc",
+    "gap": 0.0216188594,
+    "lo": 0.016632644,
+    "hi": 0.0267720302,
+    "model": "boosting"
+   }
+  ]
+ },
+ "by_year": [
+  {
+   "year": "2007",
+   "model": "logistic",
+   "estimate": 0.7092521236,
+   "lo": 0.6947297763,
+   "hi": 0.7226857525,
+   "sealed": false
+  },
+  {
+   "year": "2008",
+   "model": "logistic",
+   "estimate": 0.7079934284,
+   "lo": 0.6949966912,
+   "hi": 0.7199821581,
+   "sealed": false
+  },
+  {
+   "year": "2009",
+   "model": "logistic",
+   "estimate": 0.7287038604,
+   "lo": 0.718152492,
+   "hi": 0.7388935676,
+   "sealed": false
+  },
+  {
+   "year": "2007",
+   "model": "boosting",
+   "estimate": 0.6817056998,
+   "lo": 0.6667528516,
+   "hi": 0.6958818653,
+   "sealed": false
+  },
+  {
+   "year": "2008",
+   "model": "boosting",
+   "estimate": 0.6982706936,
+   "lo": 0.6849387102,
+   "hi": 0.7101123587,
+   "sealed": false
+  },
+  {
+   "year": "2009",
+   "model": "boosting",
+   "estimate": 0.7351610619,
+   "lo": 0.7243374907,
+   "hi": 0.7450713716,
+   "sealed": false
+  },
+  {
+   "year": "2010",
+   "model": "logistic",
+   "estimate": 0.7406850941,
+   "lo": 0.7320241563,
+   "hi": 0.7491245143,
+   "sealed": true
+  },
+  {
+   "year": "2010",
+   "model": "boosting",
+   "estimate": 0.7623611217,
+   "lo": 0.7534591581,
+   "hi": 0.7702780398,
+   "sealed": true
+  }
+ ]
+}
