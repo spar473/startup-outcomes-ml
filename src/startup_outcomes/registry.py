@@ -49,10 +49,10 @@ SOURCES: dict[str, dict] = {
     "crunchbase_flat": {
         "name": "Startup Investments (Crunchbase), flat file",
         "source": "https://www.kaggle.com/datasets/arindam235/startup-investments-crunchbase "
-                  "(file name and size match; other copies exist)",
+                  "(the copy the owner named on 2026-12-23)",
         "licence": "CC0: Public Domain, as the Kaggle page states",
-        "licence_status": "unconfirmed: read from the Kaggle page on 2026-12-23, owner to confirm. The "
-                          "uploader may not hold the rights to Crunchbase data.",
+        "licence_status": "unconfirmed: the copy is confirmed, the licence is not. The uploader may not "
+                          "hold the rights to Crunchbase data.",
         "citation": "Startup Investments (Crunchbase), investments_VC.csv, Kaggle. Data to Dec 2014.",
         "use": "Secondary: an outside check on a different Crunchbase export. Never mixed with "
                "crunchbase2013.",

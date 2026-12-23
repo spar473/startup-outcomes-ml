@@ -117,7 +117,7 @@ auditor found five errors in the data card and twelve traps; both lists are hand
 
 ## Open questions
 
-Asked at the end of the night. All but one were answered later on 23 December; see [QUESTIONS.md](QUESTIONS.md).
+Asked at the end of the night. All were answered later on 23 December; see [QUESTIONS.md](QUESTIONS.md).
 
 1. Which copy of each Kaggle dataset did you download, and do the licences read there hold? Two stay "unconfirmed".
 2. The data folder is inside the clone (ignored by git), while the rules ask for a folder outside it. Move it?

@@ -261,3 +261,7 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - **Fair to the new models?** The features were chosen on these years with logistic regression and boosting. TabICLv2
   gets missing numbers as the mean, without a flag; the reviewer tried flags with three seeds and they did not help.
 - **CI** installs CatBoost but not TabICLv2, so the row-independence test runs only where the weights are on disk.
+
+### 23 December, later: last open question answered
+- The owner confirmed the source page of `crunchbase_flat` (Kaggle, arindam235/startup-investments-crunchbase). Its CC0
+  label stays "unconfirmed". No result changes.

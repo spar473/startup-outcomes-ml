@@ -71,8 +71,8 @@ present and would not be loaded: its terms have not been read.
 
 ### `crunchbase_flat`: Startup Investments (Crunchbase), flat file
 
-- **Source:** https://www.kaggle.com/datasets/arindam235/startup-investments-crunchbase (file name and size match; other copies exist)
-- **Licence:** CC0: Public Domain, as the Kaggle page states. *unconfirmed: read from the Kaggle page on 2026-12-23, owner to confirm. The uploader may not hold the rights to Crunchbase data.*
+- **Source:** https://www.kaggle.com/datasets/arindam235/startup-investments-crunchbase (the copy the owner named on 2026-12-23)
+- **Licence:** CC0: Public Domain, as the Kaggle page states. *unconfirmed: the copy is confirmed, the licence is not. The uploader may not hold the rights to Crunchbase data.*
 - **Used for:** Secondary: an outside check on a different Crunchbase export. Never mixed with crunchbase2013.
 - **Cite as:** Startup Investments (Crunchbase), investments_VC.csv, Kaggle. Data to Dec 2014.
 - **Registry fingerprint:** `75746d027b4c`

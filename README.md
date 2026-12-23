@@ -43,7 +43,7 @@ removes one habit at a time, and shows what is left.
 | [DATASETS.md](docs/DATASETS.md) | Every file, its source, licence and hash |
 | [MODEL_CARD.md](docs/MODEL_CARD.md) and [MODEL_INFO_SHEET.md](docs/MODEL_INFO_SHEET.md) | Intended use, limits, and the argument against leakage |
 | [RELATED_WORK.md](docs/RELATED_WORK.md) | Sources, and what each one contributed |
-| [QUESTIONS.md](docs/QUESTIONS.md) | Open questions |
+| [QUESTIONS.md](docs/QUESTIONS.md) | Questions to the owner, and the answers |
 
 The notebooks in [`notebooks/`](notebooks) run in order and show aggregates only:
 registry and audit (01), naive replication (02), leakage decomposition (03), model ladder (04), calibration
