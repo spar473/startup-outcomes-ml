@@ -8,6 +8,7 @@ first use; the data stays on this machine.
 from __future__ import annotations
 
 import hashlib
+import warnings
 from importlib import metadata
 from importlib.util import find_spec
 from pathlib import Path
@@ -37,6 +38,10 @@ def catboost(numeric, categorical, seed: int = SEED, **params):
 
 def tabicl(numeric, categorical, seed: int = SEED):
     """Pretrained: `fit` stores the training rows, and `predict` reads them as context."""
+    # Said once here instead of on every call: sector and country reach the model as plain numbers, one per
+    # name. TabICL warns that columns with more than 40 names may do better with another encoding.
+    warnings.filterwarnings("ignore", message=".*cardinality above 40.*")
+    warnings.filterwarnings("ignore", message="IProgress not found.*")
     from tabicl import TabICLClassifier
 
     return TabICLClassifier(checkpoint_version=CHECKPOINT, random_state=seed)

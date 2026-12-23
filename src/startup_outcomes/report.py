@@ -346,10 +346,11 @@ def challenger_section(r: dict) -> str:
     order = [x for x in MODEL_NAMES if x in set(m["model"])]
     leads = pd.DataFrame(r["leads"])
     leads["row"] = leads["model"].map(MODEL_NAMES) + " − " + leads["than"].map(MODEL_NAMES).str.lower()
-    seeds = pd.DataFrame(r["seeds"]).groupby("model", sort=False)["ap"].agg(["min", "max", "size"])
-    seeds = pd.DataFrame({"Lowest": seeds["min"].map("{:.3f}".format),
-                          "Highest": seeds["max"].map("{:.3f}".format),
-                          "Seeds": seeds["size"].astype(str)}).rename(index=MODEL_NAMES)
+    seeds = pd.DataFrame(r["seeds"]).groupby("model", sort=False)["ap"].agg(["first", "mean", "min", "max"])
+    seeds = pd.DataFrame({"Seed used above": seeds["first"].map("{:.3f}".format),
+                          "Mean": seeds["mean"].map("{:.3f}".format),
+                          "Lowest": seeds["min"].map("{:.3f}".format),
+                          "Highest": seeds["max"].map("{:.3f}".format)}).rename(index=MODEL_NAMES)
     by_year = _wide(leads[leads["metric"] == "average_precision"], "row", "fold")
     mean = _wide(leads[leads["fold"] == "Mean"], "row", "metric")
     scores = _wide(m, "metric", "model")[order].rename(columns=MODEL_NAMES, index=METRICS)
@@ -360,7 +361,7 @@ def challenger_section(r: dict) -> str:
         "Paired difference in average precision, by test year:", markdown(by_year, "Difference"),
         "The same on average, for every metric (for the Brier score, below zero is better):",
         markdown(mean.rename(columns=METRICS), "Difference"),
-        "Mean average precision over random seeds:", markdown(seeds, "Model")])
+        "Mean average precision of the three years, over five random seeds:", markdown(seeds, "Model")])
 
 
 def base_rate_section(r: dict) -> str:

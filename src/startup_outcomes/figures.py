@@ -582,7 +582,7 @@ def challengers(result: dict, dataset_id: str, title: str, n_rows: int):
     ax.set_xticks(range(len(ticks)), ticks)
     ax.set_xlabel("Test cutoff (31 December)")
     ax.set_ylabel("Average precision minus\nlogistic regression")
-    ax.yaxis.set_major_formatter("{x:+.2f}")
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:+.2f}" if abs(v) > 1e-9 else "0")
     ax.grid(axis="x", visible=False)
     ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=3, fontsize=9, handletextpad=0.2)
     viz.titled(fig, title, dataset_id, f"Development folds, {n_rows:,} test rows. Green line: logistic "

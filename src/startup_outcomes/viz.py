@@ -21,7 +21,7 @@ MODEL_COLOURS = {"base_rate": GREY, "logistic": THIRD, "boosting": HONEST, "haza
                   "catboost": "#E69F00", "tabicl": INK}
 # Shape as well as colour, so the rungs can be told apart without colour vision.
 MODEL_MARKERS = {"base_rate": "s", "logistic": "o", "boosting": "^", "hazard": "D",
-                 "catboost": "s", "tabicl": "P"}
+                 "catboost": "s", "tabicl": "v"}
 MODEL_NAMES = {"base_rate": "Base rate", "logistic": "Logistic regression",
                "boosting": "Gradient boosting", "hazard": "Discrete-time hazard",
                "catboost": "CatBoost", "tabicl": "TabICLv2"}
