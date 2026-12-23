@@ -14,6 +14,8 @@ record was open, it says so.
 | Chen et al. (2025). "VCBench: Benchmarking LLMs in Venture Capital." arXiv 2509.14448. | Reading precision against a realistic base rate (1.9%). Its benchmark data is not used: the terms were not read. | arXiv abstract and paper |
 | Mitchell et al. (2019). "Model Cards for Model Reporting." *FAT\* '19*. | The structure of [MODEL_CARD.md](MODEL_CARD.md). | arXiv record 1810.03993 |
 | Gebru et al. (2021). "Datasheets for Datasets." *Communications of the ACM* 64(12), 86–92. | The datasheet part of [DATASETS.md](DATASETS.md). | Crossref record |
+| Qu, Holzmüller, Varoquaux and Le Morvan (2026). "TabICLv2: A better, faster, scalable, and open tabular foundation model." *ICML 2026*, PMLR 306. | One of the two newer models of notebook 12. It is pretrained on synthetic tables only, so it cannot recall real companies. The paper leaves distribution shift to future work. | PMLR page; parts of arXiv 2602.11139 |
+| Prokhorenkova, Gusev, Vorobev, Dorogush and Gulin (2017). "CatBoost: unbiased boosting with categorical features." arXiv 1706.09516. | The other newer comparison in notebook 12: boosting that handles categories itself. | arXiv abstract |
 
 ## The eight leakage types, and where this study meets them
 

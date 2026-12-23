@@ -48,7 +48,7 @@ removes one habit at a time, and shows what is left.
 The notebooks in [`notebooks/`](notebooks) run in order and show aggregates only:
 registry and audit (01), naive replication (02), leakage decomposition (03), model ladder (04), calibration
 (05), error analysis (06), sealed test (07), base rates (08), a second Crunchbase export (09), recent AI
-rounds (10), and follow-up questions asked after the sealed test (11).
+rounds (10), follow-up questions asked after the sealed test (11), and two newer models (12).
 
 ## Run it
 
@@ -72,6 +72,10 @@ startup-outcomes report                                   # rebuild docs/RESULTS
 startup-outcomes html                                     # rebuild docs/report.html
 ```
 
+Notebook 12 on the real data also needs CatBoost and TabICLv2: `python -m pip install -e ".[challengers]"`. This
+brings PyTorch, and TabICLv2 downloads 110 MB of weights on first use. The committed run used an 8 GB
+GPU and took seven minutes; a CPU run was not tried.
+
 To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 
 ## Layout
@@ -82,6 +86,7 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 | `src/startup_outcomes/features.py`, `features_extra.py` | The `view_before` gate and the features |
 | `src/startup_outcomes/labels.py`, `splits.py` | 24-month labels, walk-forward folds, the sealed year |
 | `src/startup_outcomes/models.py`, `ladder.py`, `final.py` | Models, nested tuning, what was chosen |
+| `src/startup_outcomes/challengers.py` | CatBoost and TabICLv2, compared after the sealed test |
 | `src/startup_outcomes/bootstrap.py`, `calibrate.py`, `analysis.py`, `sensitivity.py` | Intervals, calibration, error analysis, robustness |
 | `src/startup_outcomes/naive.py`, `decompose.py`, `survivorship.py` | The leaky recipe, kept to be explained |
 | `src/startup_outcomes/sealed.py` | The sealed test. It refuses to run twice |

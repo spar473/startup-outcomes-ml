@@ -14,7 +14,9 @@ the saved runs; this page repeats only what is needed to use the model safely.
 - **Output:** a score for "raises a new round, is acquired or goes public within 24 months".
 - **Version:** the code is in `src/startup_outcomes/final.py`. No fitted model is published.
 - **Why this one:** neither gradient boosting nor a discrete-time hazard model beat it on the development
-  folds, by the rule fixed in the [evaluation plan](EVALUATION_PLAN.md).
+  folds, by the rule fixed in the [evaluation plan](EVALUATION_PLAN.md). CatBoost and TabICLv2, tried on the same
+  folds after the sealed test, did not clearly beat it either
+  ([notebook 12](../notebooks/12_newer_models.ipynb)).
 
 ## Intended use
 

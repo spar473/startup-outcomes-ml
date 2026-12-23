@@ -238,3 +238,16 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - Read about.crunchbase.com's licensing policy from before 12 December 2013 (CC-BY) and the Creative Commons post
   of 13 December 2013. The official snapshot page still returns 404. No result changes.
 - The branch `overnight/2026-12-23` is now `feature/leakage-aware-study`.
+
+### 23 December, 13:30: two newer models, at the owner's request
+- **Dataset:** `crunchbase2013`, notebook 12, development cutoffs 2007 to 2009. The rules were committed (08fdc11)
+  before either model ran on real data. The sealed year was not used.
+- **Average precision:** CatBoost 0.544 (0.530 to 0.560), TabICLv2 0.559 (0.544 to 0.575), logistic regression 0.552
+  (0.538 to 0.568), gradient boosting 0.542 (0.527 to 0.557). Lead over logistic regression: CatBoost -0.008 (-0.017
+  to 0.001), TabICLv2 +0.007 (-0.003 to 0.016). Neither is clear, so by the rule neither is better.
+- **TabICLv2 against gradient boosting:** clearly ahead on average, +0.017 (0.011 to 0.025), from 2007 and 2008. In
+  2009 it is not. Its first seed, fixed in advance, was the best of five: they run from 0.551 to 0.559.
+- **Second run:** the notebook was run twice. The second run only changed the figure, the seed table and library
+  warnings that showed local paths.
+- **Not verified:** other encodings of sector and country for TabICLv2 (it gets plain numbers), a CPU run, and
+  whether either model would have done better in 2010.

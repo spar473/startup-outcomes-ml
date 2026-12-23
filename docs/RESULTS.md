@@ -462,6 +462,47 @@ On the day of the first round, will the company raise again within 24 months? RO
 | Unknown rows dropped, blank fields filled in | 0.565 (0.556 to 0.576) | 0.589 (0.578 to 0.598) |
 | Unknown rows dropped, only which fields are blank | 0.594 (0.586 to 0.603) | 0.594 (0.586 to 0.603) |
 
+## Two newer models (development folds, after the sealed test)
+
+*Dataset `crunchbase2013` (e29f66a87702); `notebooks/12_newer_models.ipynb`; commit 49000fe; 2026-12-23.*
+
+They choose nothing: the sealed year had been read, so it cannot judge them.
+
+| Mean of three years | Logistic regression | Gradient boosting | CatBoost | TabICLv2 |
+| --- | ---: | ---: | ---: | ---: |
+| Average precision | 0.552 (0.538 to 0.568) | 0.542 (0.527 to 0.557) | 0.544 (0.530 to 0.560) | 0.559 (0.544 to 0.575) |
+| ROC AUC | 0.715 (0.706 to 0.724) | 0.705 (0.696 to 0.713) | 0.706 (0.697 to 0.714) | 0.718 (0.709 to 0.726) |
+| Brier score (lower is better) | 0.209 (0.206 to 0.212) | 0.214 (0.211 to 0.217) | 0.210 (0.207 to 0.213) | 0.205 (0.202 to 0.208) |
+| Precision at k | 0.542 (0.529 to 0.555) | 0.529 (0.516 to 0.541) | 0.526 (0.514 to 0.538) | 0.538 (0.526 to 0.550) |
+| Top-decile lift | 1.940 (1.869 to 2.007) | 1.928 (1.858 to 1.995) | 1.898 (1.833 to 1.976) | 1.966 (1.897 to 2.041) |
+
+Paired difference in average precision, by test year:
+
+| Difference | 2007 | 2008 | 2009 | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Gradient boosting − logistic regression | -0.036 (-0.053 to -0.017) | -0.002 (-0.014 to 0.009) | 0.007 (-0.002 to 0.016) | -0.011 (-0.019 to -0.002) |
+| CatBoost − logistic regression | -0.024 (-0.041 to -0.006) | 0.003 (-0.010 to 0.018) | -0.003 (-0.013 to 0.007) | -0.008 (-0.017 to 0.001) |
+| CatBoost − gradient boosting | 0.013 (0.000 to 0.025) | 0.006 (-0.004 to 0.015) | -0.010 (-0.020 to -0.000) | 0.003 (-0.004 to 0.009) |
+| TabICLv2 − logistic regression | 0.007 (-0.008 to 0.023) | 0.010 (-0.005 to 0.025) | 0.003 (-0.009 to 0.014) | 0.007 (-0.003 to 0.016) |
+| TabICLv2 − gradient boosting | 0.043 (0.031 to 0.057) | 0.012 (0.002 to 0.023) | -0.004 (-0.014 to 0.006) | 0.017 (0.011 to 0.025) |
+
+The same on average, for every metric (for the Brier score, below zero is better):
+
+| Difference | Average precision | ROC AUC | Brier score (lower is better) |
+| --- | ---: | ---: | ---: |
+| Gradient boosting − logistic regression | -0.011 (-0.019 to -0.002) | -0.010 (-0.015 to -0.006) | 0.005 (0.004 to 0.007) |
+| CatBoost − logistic regression | -0.008 (-0.017 to 0.001) | -0.009 (-0.015 to -0.004) | 0.002 (-0.000 to 0.003) |
+| CatBoost − gradient boosting | 0.003 (-0.004 to 0.009) | 0.001 (-0.003 to 0.005) | -0.004 (-0.005 to -0.002) |
+| TabICLv2 − logistic regression | 0.007 (-0.003 to 0.016) | 0.003 (-0.002 to 0.007) | -0.004 (-0.005 to -0.002) |
+| TabICLv2 − gradient boosting | 0.017 (0.011 to 0.025) | 0.013 (0.009 to 0.017) | -0.009 (-0.010 to -0.007) |
+
+Mean average precision of the three years, over five random seeds:
+
+| Model | Seed used above | Mean | Lowest | Highest |
+| --- | ---: | ---: | ---: | ---: |
+| CatBoost | 0.544 | 0.545 | 0.544 | 0.546 |
+| TabICLv2 | 0.559 | 0.555 | 0.551 | 0.559 |
+
 ## Then and now (descriptive only)
 
 *Dataset `crunchbase2013` (e29f66a87702), `ai_rounds_2021_2026` (02cfaf770304); `notebooks/10_then_and_now.ipynb`; commit 9aaeb65; 2026-12-23.*
