@@ -137,7 +137,8 @@ def decomposition(result: dict, dataset_id: str, sealed: dict | None = None, n_s
     auc = path.set_index(["learner", "order"])["estimate"]
     learner = max(heads, key=lambda m: auc[m][0])
     honest = [auc[learner][path["order"].max()]] + ([sealed[learner][0]] if sealed else [])
-    title = (f"The usual recipe scores {auc[learner][0]:.2f}. Tested honestly, the same model scores "
+    # The bars change the question on the way, so the title names the two scores and claims no leak size.
+    title = (f"Removing leaks one at a time: the leaky recipe scores {auc[learner][0]:.2f}, the honest test "
              + " to ".join(f"{x:.2f}" for x in sorted(honest)))
     end = f" Sealed test: the {n_sealed:,} companies at risk in 2010." if sealed else ""
     viz.titled(fig, title, dataset_id, f"First bar: {result['n_replication']:,} companies, one row each. "
@@ -228,6 +229,32 @@ def fold_scores(ci: pd.DataFrame, dataset_id: str, title: str, n_rows: int,
     ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=4, fontsize=9, handletextpad=0.2)
     viz.titled(fig, title, dataset_id,
                f"Development folds, {n_rows:,} test rows. Lines: 95% bootstrap intervals over companies.")
+    return fig
+
+
+def by_year(d: pd.DataFrame, dataset_id: str):
+    """ROC AUC of both tuned learners in each test year, the sealed one last."""
+    years = list(d["year"].drop_duplicates())
+    fig, ax = viz.subplots(8, 4.2)
+    for j, m in enumerate(("logistic", "boosting")):
+        g = d[d["model"] == m].set_index("year").loc[years]
+        x = [i + (j - 0.5) * 0.18 for i in range(len(years))]
+        viz.whiskers(ax, x, g["estimate"], g["lo"], g["hi"], viz.MODEL_COLOURS[m], label=viz.MODEL_NAMES[m],
+                     marker=viz.MODEL_MARKERS[m])
+        for xi, v in zip(x, g["estimate"], strict=True):
+            ax.text(xi + (0.05 if j else -0.05), v, f"{v:.3f}", va="center", ha="left" if j else "right",
+                    fontsize=9)
+    ax.axvline(len(years) - 1.5, color="#BDBDBD", linewidth=1)
+    ax.set_xticks(range(len(years)), [*years[:-1], f"{years[-1]}\n(sealed)"])
+    ax.set_xlim(-0.5, len(years) - 0.5)
+    ax.set_xlabel("Test cutoff (31 December)")
+    ax.set_ylabel("ROC AUC (0.5 = chance)")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=2, fontsize=9, handletextpad=0.2)
+    b = d[d["model"] == "boosting"]["estimate"]
+    title = f"Boosting scores {b.min():.2f} to {b.max():.2f}, depending on the test year"
+    viz.titled(fig, title, dataset_id, "Tuned models with the investors' history. Later years also have more "
+               "training rows. Lines: 95% intervals over companies; they do not cover the choice of year.")
     return fig
 
 
