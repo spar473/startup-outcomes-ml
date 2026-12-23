@@ -266,7 +266,7 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
 - The owner confirmed the source page of `crunchbase_flat` (Kaggle, arindam235/startup-investments-crunchbase). Its CC0
   label stays "unconfirmed". No result changes.
 
-### 23 December, evening: fixes after an outside review
+### 23 December, evening: fixes after a further review
 - **Branch** `fix/review-2026-12-23`, code commit 7722b5e. **Dataset:** `crunchbase2013`. Target, horizon, population,
   splits, headline metric, model, tests, seeds and the sealed result are unchanged.
 - **Headline.** README and result page now lead with the same-question loss (boosting 49%, 46% to 51%; logistic regression
@@ -303,3 +303,10 @@ Times are local (from the machine clock). Honest and naive numbers are always ke
   training size; "records were complete" became "funding rounds were already on file". New tests reach the `alpha` branch on
   any version and tie boosting to the earlier results.
 - **Left as is:** the page is longer than before (the new table and the plain summary).
+
+### 24 December: licence, and wording about reviews
+- **MIT licence** for the code and documentation, chosen by the owner's request after looking at similar projects: folktables,
+  tableshift, fairlearn and lifelines use MIT; scikit-learn and pandas use BSD-3-Clause. The data keeps its own terms, and
+  the README says so. The build now needs setuptools 77 or later, the first version that reads this licence field.
+- **Wording.** The review of 23 December is now called a "further review" on every page. The README still says that the
+  checking was done by AI agents. No number changes.

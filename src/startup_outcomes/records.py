@@ -1,8 +1,8 @@
 """Was the company on file at the time? The three record groups of the evaluation plan, for both learners.
 
 "Dated before the cutoff" is not "known before the cutoff": many companies and rounds were typed in later.
-Written after the sealed test, for an outside review. It scores predictions that already exist, inside each
-group. It fits, tunes and chooses nothing.
+Written after the sealed test, following a further review. It scores predictions that already exist, inside
+each group. It fits, tunes and chooses nothing.
 """
 
 from __future__ import annotations

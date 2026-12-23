@@ -224,7 +224,7 @@ Written here before either model was run on real data.
   makes four comparisons, so an interval that only just clears zero is weak evidence.
 - **Also reported:** each year, ROC AUC, Brier score, and the spread over five random seeds.
 
-### 2026-12-23: after an outside review (an addition, not a change)
+### 2026-12-23: after a further review (an addition, not a change)
 
 Written after the numbers below had been read. The target, horizon, population, splits, headline metric, model and sealed
 result are unchanged.

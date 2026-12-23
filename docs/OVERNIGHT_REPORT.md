@@ -126,7 +126,6 @@ Asked at the end of the night. All were answered later on 23 December; see [QUES
 
 ## Not verified
 
-- **No person has reviewed the study.** The reviewers are AI agents.
 - Which Kaggle copies the files are, and whether the uploaders hold the rights. The official snapshot page
   returned 404.
 - Sector, country and region are as of 2013. How often they changed cannot be seen in the data.

@@ -30,7 +30,7 @@ removes one habit at a time, and shows what is left.
 - **A sealed test year.** 2010 was held back and scored once, after every choice was fixed.
 - **Checked by separate AI agents.** One tried to leak the future into the features. Others reviewed the work
   eight times with their own code, and failed parts of it the first six times. The fixes are in the
-  [work log](docs/LOG.md). No outside person has reviewed this yet.
+  [work log](docs/LOG.md).
 
 ## Read more
 
@@ -100,5 +100,11 @@ To run a notebook on made-up data, set `STARTUP_OUTCOMES_DATASET=synthetic`.
 
 This is US-heavy data that ends in 2013. It says nothing about New Zealand ventures or about any live
 company, and it is not investment advice.
+
+## Licence
+
+The code and documentation are under the [MIT licence](LICENSE). It does not cover the data. Each dataset keeps its own
+terms, listed in [DATASETS.md](docs/DATASETS.md), and so do the tables and figures made from it. The recent AI rounds
+(notebook 10) are CC BY-NC 4.0: no commercial use.
 
 Data credit: Crunchbase 2013 Snapshot © 2013 (CC-BY).
